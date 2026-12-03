@@ -1,0 +1,322 @@
+[
+  {
+    "product": "Devin",
+    "plan": "Team (GA launch)",
+    "price": 500,
+    "unit": "USD per month (team, no seat limits)",
+    "as_of": "2024-12-10",
+    "url": "https://cognition.com/blog/devin-generally-available",
+    "exact_quote": "starting at $500 a month for engineering teams",
+    "notes": "Included ACUs not stated on page; TechCrunch (2025-04-03) says ACUs cost $2 on the $500/month subscription. Secondary sites cite 250 included ACUs (unverified)."
+  },
+  {
+    "product": "Devin",
+    "plan": "Core (entry, pay-as-you-go)",
+    "price": 20,
+    "unit": "USD entry, then ACUs at $2.25 each",
+    "as_of": "2025-04-03",
+    "url": "https://finance.yahoo.com/news/devin-viral-coding-ai-agent-194633884.html",
+    "exact_quote": "ACUs cost $2.25 on the $20 plan, a hike from the $2 they cost on the $500-per-month subscription.",
+    "notes": "TechCrunch syndicated. Cognition's own post (cognition.com/blog/devin-2, 2025-04-03): 'a flexible new plan starting at $20'."
+  },
+  {
+    "product": "Devin",
+    "plan": "ACU definition",
+    "price": null,
+    "unit": "~15 minutes of active Devin work per ACU (company guidance as reported)",
+    "as_of": "2025-04-03",
+    "url": "https://finance.yahoo.com/news/devin-viral-coding-ai-agent-194633884.html",
+    "exact_quote": "Cognition says that 15 minutes of \"active Devin work\" is equivalent to about 1 ACU",
+    "notes": "Implies ~$8-9/hour of agent work at $2.00-$2.25/ACU (D)."
+  },
+  {
+    "product": "Devin",
+    "plan": "Team (ACU rate)",
+    "price": 2.0,
+    "unit": "USD per ACU",
+    "as_of": "2025-04-03",
+    "url": "https://finance.yahoo.com/news/devin-viral-coding-ai-agent-194633884.html",
+    "exact_quote": "ACUs cost $2.25 on the $20 plan, a hike from the $2 they cost on the $500-per-month subscription.",
+    "notes": null
+  },
+  {
+    "product": "Devin",
+    "plan": "Core and Team retired; new self-serve plans",
+    "price": null,
+    "unit": "plan change",
+    "as_of": "2026-04-14",
+    "url": "https://cognition.com/blog/new-self-serve-plans-for-devin",
+    "exact_quote": "The old Team plan’s $500/month entry point was too high for many teams that wanted to use Devin regularly but were not ready to start there.",
+    "notes": "Self-serve overage now 'priced and billed in dollars rather than ACUs'; Ask Devin Deep Mode, DeepWiki higher modes and Devin Review became usage-based."
+  },
+  {
+    "product": "Devin",
+    "plan": "Teams (Apr 2026)",
+    "price": 80,
+    "unit": "USD per month minimum spend, usage-based",
+    "as_of": "2026-04-14",
+    "url": "https://cognition.com/blog/new-self-serve-plans-for-devin",
+    "exact_quote": "Usage based, with a minimum spend of $80/month",
+    "notes": null
+  },
+  {
+    "product": "Devin",
+    "plan": "Enterprise",
+    "price": null,
+    "unit": "ACUs at order-form rate (custom)",
+    "as_of": "2026-12-03",
+    "url": "https://docs.devin.ai/admin/billing",
+    "exact_quote": "Devin Enterprise customers are billed in Agent Compute Units (ACUs) at the rate set in their order form.",
+    "notes": "Enterprise ACU price not public."
+  },
+  {
+    "product": "Devin / Devin Desktop (formerly Windsurf)",
+    "plan": "Free",
+    "price": 0,
+    "unit": "USD per month",
+    "as_of": "2026-12-03",
+    "url": "https://devin.ai/pricing",
+    "exact_quote": "Free $0 Light quota to code with agents",
+    "notes": "windsurf.com/pricing now 308-redirects to devin.ai/pricing."
+  },
+  {
+    "product": "Devin / Devin Desktop (formerly Windsurf)",
+    "plan": "Pro",
+    "price": 20,
+    "unit": "USD per month",
+    "as_of": "2026-12-03",
+    "url": "https://devin.ai/pricing",
+    "exact_quote": "Pro $20 per month Full model availability and cloud agents",
+    "notes": "Extra usage at 'API pricing'."
+  },
+  {
+    "product": "Devin / Devin Desktop (formerly Windsurf)",
+    "plan": "Max",
+    "price": 200,
+    "unit": "USD per month",
+    "as_of": "2026-12-03",
+    "url": "https://devin.ai/pricing",
+    "exact_quote": "Max $200 per month Significantly higher quotas",
+    "notes": null
+  },
+  {
+    "product": "Devin / Devin Desktop (formerly Windsurf)",
+    "plan": "Teams",
+    "price": 80,
+    "unit": "USD per month, shared on-demand credits for up to 100 members (not per seat)",
+    "as_of": "2026-12-03",
+    "url": "https://devin.ai/pricing",
+    "exact_quote": "Teams Recommended $80 per month Shared on-demand credits for up to 100 members",
+    "notes": "Contrast: Windsurf Teams was $40/seat/month (Mar 2026) and $30/user/month (Apr 2025)."
+  },
+  {
+    "product": "Devin / Devin Desktop (formerly Windsurf)",
+    "plan": "Enterprise",
+    "price": null,
+    "unit": "custom",
+    "as_of": "2026-12-03",
+    "url": "https://devin.ai/pricing",
+    "exact_quote": "Enterprise Let's talk",
+    "notes": null
+  },
+  {
+    "product": "Devin / Devin Desktop (formerly Windsurf)",
+    "plan": "Overage",
+    "price": null,
+    "unit": "pass-through at API pricing",
+    "as_of": "2026-12-03",
+    "url": "https://devin.ai/pricing",
+    "exact_quote": "Purchase extra usage at API pricing",
+    "notes": "Suggests third-party model usage above quota is passed through at list API rates."
+  },
+  {
+    "product": "Windsurf (Codeium era)",
+    "plan": "Pro",
+    "price": 15,
+    "unit": "USD per month (500 User Prompt + 1,500 Flow Action credits)",
+    "as_of": "2024-12-06",
+    "url": "https://devin.ai/blog/pricing-windsurf",
+    "exact_quote": "We are changing the pro tier to be $15/mo, but instead of 1000 steps, users will get access to 2000 steps - 500 User Prompt credits and 1500 Flow Action credits.",
+    "notes": null
+  },
+  {
+    "product": "Windsurf (Codeium era)",
+    "plan": "Pro Ultimate",
+    "price": 60,
+    "unit": "USD per month",
+    "as_of": "2024-12-06",
+    "url": "https://devin.ai/blog/pricing-windsurf",
+    "exact_quote": "The Pro Ultimate tier is priced at $60/mo, but with it the user gets an infinite bank of User Prompt credits and 3000 Flow Action credits.",
+    "notes": "Flex add-on: 300 credits for $10 (Pro), 400 for $10 (Pro Ultimate)."
+  },
+  {
+    "product": "Windsurf",
+    "plan": "Pro",
+    "price": 15,
+    "unit": "USD per month (500 prompt credits)",
+    "as_of": "2025-04-21",
+    "url": "https://devin.ai/blog/pricing-v2",
+    "exact_quote": "It is still $15/mo for 500 prompt credits",
+    "notes": "Add-on: 'Additional prompt credits can be purchased at 250 for every $10'. Flow action credits removed. Free plan: 25 credits/month."
+  },
+  {
+    "product": "Windsurf",
+    "plan": "Teams",
+    "price": 30,
+    "unit": "USD per user per month (500 prompt credits/user)",
+    "as_of": "2025-04-21",
+    "url": "https://devin.ai/blog/pricing-v2",
+    "exact_quote": "we will just have a $30/user/mo Teams plan that gives 500 prompt credits, instead of the 300 prompt credits for $35/user/mo under the previous Teams plan",
+    "notes": "Add-on $40 per 1,000 credits (pooled); 200-seat cap."
+  },
+  {
+    "product": "Windsurf",
+    "plan": "Enterprise Base",
+    "price": 60,
+    "unit": "USD per user per month (1,000 prompt credits)",
+    "as_of": "2025-04-21",
+    "url": "https://devin.ai/blog/pricing-v2",
+    "exact_quote": "Enterprise Base ($60/user/mo): 1000 prompt credits.",
+    "notes": "'Enterprise Prompt Credit Add-On: $40 for 1000 pooled prompt credits.'"
+  },
+  {
+    "product": "Windsurf",
+    "plan": "Gemini 2.5 Pro promo (Anthropic capacity cut response)",
+    "price": 0.75,
+    "unit": "credits multiplier (from 1x)",
+    "as_of": "2025-06-03",
+    "url": "https://devin.ai/blog/anthropic-models",
+    "exact_quote": "Gemini 2.5 Pro",
+    "notes": "Per WebFetch summary: 'Gemini 2.5 Pro is discounted to 0.75x its original rate of 1x.' Exact sentence not byte-verified."
+  },
+  {
+    "product": "Windsurf",
+    "plan": "Pro (quota model)",
+    "price": 20,
+    "unit": "USD per month",
+    "as_of": "2026-03-18 (effective 2026-03-19)",
+    "url": "https://devin.ai/blog/windsurf-pricing-plans",
+    "exact_quote": "$0 / mo $20 / mo $40 / seat / mo $200 / mo",
+    "notes": "Columns: Free, Pro, Teams, Max (NEW). Credits replaced by daily/weekly quotas; existing Pro/Teams grandfathered 'indefinitely' at current price."
+  },
+  {
+    "product": "Windsurf",
+    "plan": "Teams (quota model)",
+    "price": 40,
+    "unit": "USD per seat per month",
+    "as_of": "2026-03-18 (effective 2026-03-19)",
+    "url": "https://devin.ai/blog/windsurf-pricing-plans",
+    "exact_quote": "$0 / mo $20 / mo $40 / seat / mo $200 / mo",
+    "notes": "By Dec 2026 Teams shown as $80/month flat for up to 100 members on devin.ai/pricing."
+  },
+  {
+    "product": "Windsurf",
+    "plan": "Max (quota model)",
+    "price": 200,
+    "unit": "USD per month",
+    "as_of": "2026-03-18 (effective 2026-03-19)",
+    "url": "https://devin.ai/blog/windsurf-pricing-plans",
+    "exact_quote": "$0 / mo $20 / mo $40 / seat / mo $200 / mo",
+    "notes": null
+  },
+  {
+    "product": "Windsurf",
+    "plan": "Grandfathering",
+    "price": null,
+    "unit": "policy",
+    "as_of": "2026-03-18",
+    "url": "https://devin.ai/blog/windsurf-pricing-plans",
+    "exact_quote": "If you are a Pro or Teams user, we will grandfather in your current plan price indefinitely , but your plan will migrate to the new usage allowance system.",
+    "notes": "Legacy $15 Pro / $30 Teams subscribers keep price with new quotas - creates a revenue/ARPU drag cohort."
+  },
+  {
+    "product": "SWE-1.6",
+    "plan": "Launch promo",
+    "price": 0,
+    "unit": "free for 3 months (Windsurf)",
+    "as_of": "2026-04-07",
+    "url": "https://cognition.com/blog/swe-1-6",
+    "exact_quote": "SWE 1.6 is available for everyone today in Windsurf, and will be free for the next 3 months.",
+    "notes": "Free tier served by Fireworks (200 tok/s); paid fast tier by Cerebras (950 tok/s)."
+  },
+  {
+    "product": "SWE-2 Flash",
+    "plan": "Relative price",
+    "price": null,
+    "unit": "one-fifth the price of SWE-2",
+    "as_of": "2026-11-04",
+    "url": "https://cognition.com/blog/swe-2-flash",
+    "exact_quote": "It is available today in Devin Desktop and CLI, at one-fifth the price and 3x the speed of its much larger sibling, SWE-2.",
+    "notes": "Page banner: free through 11/30."
+  },
+  {
+    "product": "SWE-2.1",
+    "plan": "Launch promo",
+    "price": null,
+    "unit": "discounted until 1/30; free through 12/8 on Desktop and CLI",
+    "as_of": "2026-11-24",
+    "url": "https://cognition.com/blog/swe-2-1",
+    "exact_quote": "Available in Devin Desktop, Cloud, and CLI at a discounted price until 1/30",
+    "notes": "Banner: 'Free through 12/8 on Desktop and CLI'. Absolute per-token price not published."
+  },
+  {
+    "product": "Devin Enterprise",
+    "plan": "AI Productivity Guarantee",
+    "price": 10000000,
+    "unit": "USD max usage credits per customer (contingent)",
+    "as_of": "2026-06-04",
+    "url": "https://cognition.com/blog/ai-guarantee",
+    "exact_quote": "if Devin delivers less engineering value than you're paying for, Cognition will fund your usage up to $10M until it does.",
+    "notes": "Settled in credits near end of annual contract, using a 'standard global rate' for engineering hours (rate undisclosed). Potential revenue-reduction/contra-revenue exposure - request accounting treatment."
+  },
+  {
+    "product": "Devin (internal cost benchmark)",
+    "plan": "Fable 5 (low) + Sidekick vs Opus 4.8 (medium)",
+    "price": 1.86,
+    "unit": "USD per FrontierCode 1.1 run (avg)",
+    "as_of": "2026-07-13",
+    "url": "https://cognition.com/blog/making-fable-cheaper-than-opus",
+    "exact_quote": "Fable 5 costs twice as much per token as Opus 4.8.",
+    "notes": "Per WebFetch extraction: Fable 5+Sidekick $1.86/run vs Opus 4.8+Sidekick $2.04; Fable 5 alone $4.03; Opus 4.8 alone $3.06. Benchmark cost at list prices, not Cognition's negotiated cost."
+  },
+  {
+    "product": "Devin Fusion",
+    "plan": "Model-routing cost claim",
+    "price": null,
+    "unit": "up to 60% lower cost vs single frontier model (benchmark)",
+    "as_of": "2026-06-29",
+    "url": "https://cognition.com/blog/devin-fusion",
+    "exact_quote": "Devin Fusion : Frontier Performance at 60% Lower Cost",
+    "notes": "Originally reported 35%; Dec 2026 post claims Devin sessions 'up to 40% more cost-efficient'."
+  },
+  {
+    "product": "Windsurf (federal)",
+    "plan": "SSA Windsurf licenses (reseller call order)",
+    "price": 114000,
+    "unit": "USD per 12-month order (license count not stated)",
+    "as_of": "2026-04-08",
+    "url": "https://www.usaspending.gov/award/CONT_AWD_28321326FA0010084_2800_28321321A00040003_2800",
+    "exact_quote": "CALL ORDER FOR WINDSURF LICENSES - BLANKET PURCHASE AGREEMENT 28321321A00040003",
+    "notes": "Via Four Points Technology. At $60/user/month list, ~158 seat-years (D, illustrative only)."
+  },
+  {
+    "product": "Windsurf (federal)",
+    "plan": "Army Enterprise FedRAMP Windsurf",
+    "price": 202830,
+    "unit": "USD per 12-month order",
+    "as_of": "2025-09-10",
+    "url": "https://www.usaspending.gov/award/CONT_AWD_W911NF25FA026_9700_W52P1J20D0061_9700",
+    "exact_quote": "ENTERPRISE-FEDRAMP WINDSURF",
+    "notes": "Via New Tech Solutions, Inc."
+  },
+  {
+    "product": "Codeium (federal)",
+    "plan": "NASA renewal",
+    "price": 16274.52,
+    "unit": "USD per 12-month order",
+    "as_of": "2024-11-20",
+    "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25PA134_8000_-NONE-_-NONE-",
+    "exact_quote": "FY25 CODEIUM RENEWAL 11/11/24 - 11/10/25",
+    "notes": "Via VCloud Tech Inc."
+  }
+]

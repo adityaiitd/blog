@@ -1,0 +1,178 @@
+[
+  {
+    "issuer": "Baseten Labs, Inc.",
+    "jurisdiction": "DELAWARE",
+    "year_of_inc": "None",
+    "industry": "Other Technology",
+    "revenue_range": "Decline to Disclose",
+    "agg_net_asset_range": null,
+    "federal_exemptions": [
+      "06b"
+    ],
+    "date_of_first_sale": "None",
+    "more_than_one_year": "false",
+    "security_types": [
+      "isEquityType"
+    ],
+    "is_business_combination": "false",
+    "min_investment": "0",
+    "total_offering_amount": "1499995892",
+    "total_amount_sold": "1096448855",
+    "total_remaining": "403547037",
+    "investors_count": "41",
+    "non_accredited": "false",
+    "sales_comp": "0",
+    "finders_fees": "0",
+    "gross_proceeds_used_for_insiders": "0",
+    "related_persons": [
+      {
+        "name": "Tuhin Srivastava",
+        "relationship": [
+          "Executive Officer",
+          "Director"
+        ]
+      },
+      {
+        "name": "Sarah Guo",
+        "relationship": [
+          "Executive Officer",
+          "Director"
+        ]
+      },
+      {
+        "name": "Shravan Narayen",
+        "relationship": [
+          "Director"
+        ]
+      },
+      {
+        "name": "Will Reed",
+        "relationship": [
+          "Director"
+        ]
+      },
+      {
+        "name": "Amir Haghighat",
+        "relationship": [
+          "Executive Officer",
+          "Director"
+        ]
+      },
+      {
+        "name": "Philip Howes",
+        "relationship": [
+          "Director"
+        ]
+      },
+      {
+        "name": "Jay Simons",
+        "relationship": [
+          "Director"
+        ]
+      },
+      {
+        "name": "Gabe Stern",
+        "relationship": [
+          "Executive Officer"
+        ]
+      },
+      {
+        "name": "Danielle Herzberg",
+        "relationship": [
+          "Executive Officer"
+        ]
+      }
+    ],
+    "signature_date": "2026-06-29",
+    "legal_name": "Baseten Labs, Inc.",
+    "form": "D",
+    "accession": "0001865393-26-000004",
+    "filing_date": "2026-06-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/1865393/000186539326000004/primary_doc.xml",
+    "doc_id": "2a0d0db9874e"
+  },
+  {
+    "issuer": "Baseten Labs, Inc.",
+    "jurisdiction": "DELAWARE",
+    "year_of_inc": "None",
+    "industry": "Other Technology",
+    "revenue_range": "Decline to Disclose",
+    "agg_net_asset_range": null,
+    "federal_exemptions": [
+      "06b"
+    ],
+    "date_of_first_sale": "None",
+    "more_than_one_year": "false",
+    "security_types": [
+      "isEquityType"
+    ],
+    "is_business_combination": "false",
+    "min_investment": "10000",
+    "total_offering_amount": "5100000",
+    "total_amount_sold": "4800000",
+    "total_remaining": "300000",
+    "investors_count": "32",
+    "non_accredited": "false",
+    "sales_comp": "0",
+    "finders_fees": "0",
+    "gross_proceeds_used_for_insiders": "0",
+    "related_persons": [
+      {
+        "name": "Tuhin Srivastava",
+        "relationship": [
+          "Executive Officer",
+          "Director"
+        ]
+      }
+    ],
+    "signature_date": "2021-06-28",
+    "legal_name": "Baseten Labs, Inc.",
+    "form": "D/A",
+    "accession": "0001865393-21-000004",
+    "filing_date": "2021-06-28",
+    "url": "https://www.sec.gov/Archives/edgar/data/1865393/000186539321000004/primary_doc.xml",
+    "doc_id": "985bf9354082"
+  },
+  {
+    "issuer": "Baseten Labs, Inc.",
+    "jurisdiction": "CALIFORNIA",
+    "year_of_inc": "None",
+    "industry": "Other Technology",
+    "revenue_range": "Decline to Disclose",
+    "agg_net_asset_range": null,
+    "federal_exemptions": [
+      "06b"
+    ],
+    "date_of_first_sale": "None",
+    "more_than_one_year": "false",
+    "security_types": [
+      "isEquityType"
+    ],
+    "is_business_combination": "false",
+    "min_investment": "10000",
+    "total_offering_amount": "5100000",
+    "total_amount_sold": "4800000",
+    "total_remaining": "300000",
+    "investors_count": "32",
+    "non_accredited": "false",
+    "sales_comp": "0",
+    "finders_fees": "0",
+    "gross_proceeds_used_for_insiders": "0",
+    "related_persons": [
+      {
+        "name": "Tuhin Srivastava",
+        "relationship": [
+          "Executive Officer",
+          "Director"
+        ]
+      }
+    ],
+    "signature_date": "2021-06-22",
+    "legal_name": "Baseten Labs, Inc.",
+    "form": "D",
+    "accession": "0001865393-21-000002",
+    "filing_date": "2021-06-24",
+    "url": "https://www.sec.gov/Archives/edgar/data/1865393/000186539321000002/primary_doc.xml",
+    "doc_id": "aeb3eee979a1"
+  }
+]

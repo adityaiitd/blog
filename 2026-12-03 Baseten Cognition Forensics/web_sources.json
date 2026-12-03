@@ -1,0 +1,13 @@
+[
+ {"url":"https://www.baseten.co/pricing/","org":"Baseten","type":"pricing page"},
+ {"url":"https://sacra.com/c/baseten/","org":"Sacra","type":"research profile (estimates)"},
+ {"url":"https://sacra.com/c/cognition/","org":"Sacra","type":"research profile (estimates)"},
+ {"url":"https://sacra.com/c/cognition/filings/","org":"Sacra","type":"filings summary"},
+ {"url":"https://sacra.com/c/baseten/filings/","org":"Sacra","type":"filings summary"},
+ {"url":"https://cognition.com/blog/1b-run-rate","org":"Cognition","type":"company blog"},
+ {"url":"https://www.theinformation.com/articles/inside-cognitions-booming-growth-high-cash-burn","org":"The Information","type":"news (paywalled preview)"},
+ {"url":"https://www.baseten.co/blog/","org":"Baseten","type":"company blog index"},
+ {"url":"https://cognition.com/blog","org":"Cognition","type":"company blog index"},
+ {"url":"https://windsurf.com/pricing","org":"Windsurf (Cognition)","type":"pricing page"},
+ {"url":"https://devin.ai/pricing","org":"Cognition","type":"pricing page"}
+]

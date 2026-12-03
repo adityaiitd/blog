@@ -1,0 +1,170 @@
+{
+ "recipient:Baseten": [
+  {
+   "recipient_name": "BASETEN ASSESTS, LLC",
+   "recipient_level": null,
+   "uei": null,
+   "duns": null
+  },
+  {
+   "recipient_name": "BASETEN ASSETS INC",
+   "recipient_level": null,
+   "uei": null,
+   "duns": null
+  },
+  {
+   "recipient_name": "BASETEN ASSETS, INC.",
+   "recipient_level": null,
+   "uei": null,
+   "duns": null
+  }
+ ],
+ "award_kw:Baseten": [],
+ "recipient:Cognition AI": [
+  {
+   "recipient_name": "COGNITION AI  INC.",
+   "recipient_level": null,
+   "uei": null,
+   "duns": null
+  },
+  {
+   "recipient_name": "COGNITION AI, INC.",
+   "recipient_level": null,
+   "uei": null,
+   "duns": null
+  }
+ ],
+ "award_kw:Cognition AI": [
+  {
+   "internal_id": 367993349,
+   "Award ID": "FA864926P0105",
+   "Recipient Name": "COGNITION AI, INC.",
+   "Award Amount": 74908.0,
+   "Awarding Agency": "Department of Defense",
+   "Description": "AIR FORCE CYBER THREAT INTELLIGENCE EXCHANGE AND RESPONSE PLATFORM",
+   "Start Date": "2026-09-02",
+   "awarding_agency_id": 1173,
+   "agency_slug": "department-of-defense",
+   "generated_internal_id": "CONT_AWD_FA864926P0105_9700_-NONE-_-NONE-"
+  }
+ ],
+ "recipient:Cognition Labs": [],
+ "award_kw:Cognition Labs": [],
+ "recipient:Exafunction": [],
+ "award_kw:Exafunction": [],
+ "recipient:Codeium": [],
+ "award_kw:Codeium": [
+  {
+   "internal_id": 291849925,
+   "Award ID": "80NSSC25PA134",
+   "Recipient Name": "VCLOUD TECH INC",
+   "Award Amount": 16274.52,
+   "Awarding Agency": "National Aeronautics and Space Administration",
+   "Description": "FY25 CODEIUM RENEWAL 11/11/24 - 11/10/25",
+   "Start Date": "2024-11-11",
+   "awarding_agency_id": 862,
+   "agency_slug": "national-aeronautics-and-space-administration",
+   "generated_internal_id": "CONT_AWD_80NSSC25PA134_8000_-NONE-_-NONE-"
+  }
+ ],
+ "recipient:Windsurf": [
+  {
+   "recipient_name": "INLAND SEA WINDSURF COMPANY",
+   "recipient_level": null,
+   "uei": null,
+   "duns": null
+  },
+  {
+   "recipient_name": "WHITECAP WINDSURFING, INC.",
+   "recipient_level": null,
+   "uei": null,
+   "duns": null
+  },
+  {
+   "recipient_name": "BOSTON WINDSURFING INC",
+   "recipient_level": null,
+   "uei": null,
+   "duns": null
+  },
+  {
+   "recipient_name": "BRIANS WINDSURFING SCHOOL",
+   "recipient_level": null,
+   "uei": null,
+   "duns": null
+  },
+  {
+   "recipient_name": "CALEMA WINDSURFING INC",
+   "recipient_level": null,
+   "uei": null,
+   "duns": null
+  },
+  {
+   "recipient_name": "EXTREME WINDSURFING",
+   "recipient_level": null,
+   "uei": null,
+   "duns": null
+  },
+  {
+   "recipient_name": "FLORAS LAKE KITE & WINDSURF",
+   "recipient_level": null,
+   "uei": null,
+   "duns": null
+  },
+  {
+   "recipient_name": "HANALEI WINDSURFING SALES INC",
+   "recipient_level": null,
+   "uei": null,
+   "duns": null
+  },
+  {
+   "recipient_name": "HANALEI WINDSURFING SALES INC.",
+   "recipient_level": null,
+   "uei": null,
+   "duns": null
+  },
+  {
+   "recipient_name": "HST WINDSURFING & KITESURFING SCHOOL",
+   "recipient_level": null,
+   "uei": null,
+   "duns": null
+  }
+ ],
+ "award_kw:Windsurf": [
+  {
+   "internal_id": 353430743,
+   "Award ID": "W911NF25FA026",
+   "Recipient Name": "NEW TECH SOLUTIONS, INC.",
+   "Award Amount": 202830.0,
+   "Awarding Agency": "Department of Defense",
+   "Description": "ENTERPRISE-FEDRAMP WINDSURF",
+   "Start Date": "2025-09-22",
+   "awarding_agency_id": 1173,
+   "agency_slug": "department-of-defense",
+   "generated_internal_id": "CONT_AWD_W911NF25FA026_9700_W52P1J20D0061_9700"
+  },
+  {
+   "internal_id": 362506877,
+   "Award ID": "N0017326P5610",
+   "Recipient Name": "KONIAG EMERGING TECHNOLOGIES LLC",
+   "Award Amount": 35616.0,
+   "Awarding Agency": "Department of Defense",
+   "Description": "WINDSURF ENTERPRISE BASE FEDRAMP",
+   "Start Date": "2026-06-22",
+   "awarding_agency_id": 1173,
+   "agency_slug": "department-of-defense",
+   "generated_internal_id": "CONT_AWD_N0017326P5610_9700_-NONE-_-NONE-"
+  },
+  {
+   "internal_id": 356897041,
+   "Award ID": "28321326FA0010084",
+   "Recipient Name": "FOUR POINTS TECHNOLOGY, L.L.C.",
+   "Award Amount": 114000.0,
+   "Awarding Agency": "Social Security Administration",
+   "Description": "CALL ORDER FOR WINDSURF LICENSES - BLANKET PURCHASE AGREEMENT 28321321A00040003",
+   "Start Date": "2026-04-08",
+   "awarding_agency_id": 539,
+   "agency_slug": "social-security-administration",
+   "generated_internal_id": "CONT_AWD_28321326FA0010084_2800_28321321A00040003_2800"
+  }
+ ]
+}

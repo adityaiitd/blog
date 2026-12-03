@@ -1,0 +1,102 @@
+[
+  {
+    "n": 1,
+    "query": "Baseten $3 billion Series G $30 billion valuation",
+    "result": "Found TNW/Dealroom relays of Bloomberg 2026-10-30 (~$2B at up to $30B, $26B/$30B tranches, Sands lead), Bloomberg Jan-2026 Series E headline, Fortune Sep-2025 Series D."
+  },
+  {
+    "n": 2,
+    "query": "Baseten raises $3 billion Sands Capital Altimeter December 2026",
+    "result": "No Dec results; surfaced Series F coverage (Pulse2 press-release copy, SiliconANGLE 2026-06-18 WSJ relay, Reuters via Zawya, BusinessWire link)."
+  },
+  {
+    "n": 3,
+    "query": "Baseten annualized revenue run rate",
+    "result": "Mostly Sacra $600M (Mar 2026) echoes by aggregators; no independent figure."
+  },
+  {
+    "n": 4,
+    "query": "site:theinformation.com Baseten revenue",
+    "result": "The Information 2026-05-26 'talks to raise $1B at $11B' (paywalled); PYMNTS relay gives $200M->$600M annualized revenue in Q1 2026, 20x Mar 2025."
+  },
+  {
+    "n": 5,
+    "query": "\"Baseten\" Series G $30 billion valuation tripled (extended mode)",
+    "result": "Company Series G press release (GlobeNewswire via Yahoo/General Atlantic), blog, The Inference, Digg: $3B, $26B/$30B tranches, ARR 3x since June, NDR>400%, enterprise 6x QoQ."
+  },
+  {
+    "n": 6,
+    "query": "wsj.com Baseten $1.5 billion $13 billion inference startup",
+    "result": "WSJ 2026-06-18 report relayed by others; Pulse2/latent.space reproduce June press release (87 clusters, 18 clouds, >1B calls/day, 20x revenue)."
+  },
+  {
+    "n": 7,
+    "query": "Baseten gross margin inference",
+    "result": "Only unverified Rednote rumor via Digg/X (17% GM, guide 30%->20%, Cursor 57%->28%); Contrary/Sacra qualitative only."
+  },
+  {
+    "n": 8,
+    "query": "Baseten Cursor largest customer share of revenue",
+    "result": "Same Digg rumor only; Newcomer 2026-05-29 piece (ARR $200M->$600M per The Information)."
+  },
+  {
+    "n": 9,
+    "query": "Tuhin Srivastava B200 renewal quoted $5.10 an hour",
+    "result": "No relevant results; claim remains unsourced."
+  },
+  {
+    "n": 10,
+    "query": "Baseten ARR 2025 annualized revenue million inference startup",
+    "result": "Aggregator echoes (Sacra, Latka-type estimates); nothing new and credible."
+  },
+  {
+    "n": 11,
+    "query": "Tuhin Srivastava interview Baseten revenue growth podcast 2026",
+    "result": "Digg relay of Sources podcast (revenue ~10x, tokens 40x, Sep 2026); TBPN Digest interviews/transcripts (Sep 2025, Jan 2026, Jul 2026)."
+  },
+  {
+    "n": 12,
+    "query": "\"Nvidia-Backed Baseten Raises $3 Billion\" revenue",
+    "result": "No access to Bloomberg Dec 3 text beyond Sacra excerpt; nothing new."
+  },
+  {
+    "n": 13,
+    "query": "Baseten headcount employees 2026 hiring \"employees\"",
+    "result": "Revelio (403 as of Jun 2026), TipRanks (352), Autobound (419), Verdict note on tripling headcount; all third-party estimates."
+  },
+  {
+    "n": 14,
+    "query": "The Information Baseten gross margins Cursor compute costs inference providers 2026",
+    "result": "Nothing new beyond Digg rumor and Sacra/Contrary commentary."
+  },
+  {
+    "n": 15,
+    "query": "Alex Heath Sources podcast Tuhin Srivastava Baseten",
+    "result": "Podwise listing of Sources episode (2026-09-15); pointers to No Priors episode."
+  },
+  {
+    "n": 16,
+    "query": "No Priors Baseten Tuhin Srivastava \"inference crunch\" 30x",
+    "result": "No Priors 2026-05-01: host says 30x growth and >$1B revenue expected this year; podscripts transcript (utilization mid-90s, 90 clusters/18 clouds, B200 3-5yr contracts, no debt)."
+  },
+  {
+    "n": 17,
+    "query": "\"The $13 Billion AI Startup Betting on Cheaper Alternatives\" Baseten revenue",
+    "result": "WSJ article not accessible; echoes of $200M->$600M and 20x; Reuters framing."
+  },
+  {
+    "n": 18,
+    "query": "Baseten Srivastava profitable OR \"cash flow\" OR \"burn\" inference startup margins 2026",
+    "result": "No profitability/burn disclosure found; hint of Sep 2026 $26B talks."
+  },
+  {
+    "n": 19,
+    "query": "Baseten in talks $26 billion valuation September 2026",
+    "result": "Bloomberg 2026-09-23 (Axios Pro first, 2026-09-22): talks at ~$26B; relays by Digg, RuntimeWire, AI Weekly."
+  },
+  {
+    "n": 20,
+    "query": "site:theinformation.com Baseten",
+    "result": "Other TI headlines: Parsed acquisition, Figma exec hire; no new financial numbers visible (paywalled)."
+  }
+]
