@@ -1,0 +1,56 @@
+A Peter Thiel-Backed AI Startup, Cognition Labs, Seeks $2 Billion Valuation - WSJ
+English Edition
+Print EditionVideoAudioLatest HeadlinesMore
+A Peter Thiel-Backed AI Startup, Cognition Labs, Seeks $2 Billion Valuation
+Funding round could increase startup’s valuation nearly sixfold in a matter of weeks, reflecting AI frenzy
+By
+Berber Jin
+March 30, 2024 3:07 pm ET
+Photo: dado ruvic/Reuters
+Cognition Labs, a startup developing an artificial-intelligence tool for writing code, is in talks with investors to raise funding at a valuation of up to $2 billion, in a test of the investor frenzy around new AI technology.
+If completed at that valuation, the funding would increase the startup’s valuation to nearly six times what it was weeks ago. Silicon Valley venture firms including Founders Fund, already a shareholder in Cognition, are in talks to invest in the current round, people familiar with the matter said.
+Cognition only began working on its product last year and doesn’t generate any meaningful revenue. It was valued at $350 million earlier this year in a $21 million deal led by Founders Fund. Peter Thiel, the billionaire investor who started Founders Fund, helped lead its investment in Cognition.
+The new fundraising deal hasn’t been finalized, meaning that the terms could change. The company recently has turned down offers at valuations closer to $1 billion—which would still be nearly triple the prior level.
+Inside the Making of an AI Chip
+You may also like
+Pop out this video
+More screens are more fun. Play this video while you do other things.
+0:00
+ADVERTISEMENT
+Inside the Making of an AI ChipPlay video: Inside the Making of an AI Chip
+Pop out this video
+More screens are more fun. Play this video while you do other things.
+Keep hovering to play
+The technology behind generative AI like ChatGPT has exploded, fueling a demand for chips that can handle the processing power these programs need. WSJ visited Amazon’s chip lab to see how these chips work, and why tech titans think they are the future. Illustration: John McColgan
+Cognition is the latest young startup whose value has soared thanks to a boom in artificial intelligence. In December, the French AI model developer Mistral hit a $2 billion valuation, a roughly sevenfold increase from a funding round the prior summer. Perplexity, a two-year-old AI search startup, was valued at $1 billion in a funding round in recent weeks.
+Cognition, co-founded by Chief Executive Scott Wu, was first conceived as a crypto company but pivoted as AI took over Silicon Valley, launched by a wave of generative-AI applications following the release of ChatGPT.
+Cognition introduced its AI coding tool, Devin, earlier this month and said it is able to autonomously complete complex coding tasks such as creating custom websites. Devin was trained using AI models from OpenAI, in which Founders Fund is also an investor.
+Some investors say that Devin represents a major leap in AI intelligence and could presage the widespread automation of software development.
+Other companies building similar products are seeing an uptick in momentum. Last quarter, Microsoft
+’s coding tool GitHub Copilot grew its subscriber base by 30% to 1.3 million users. Magic AI, a startup competitor to Cognition, received $117 million from venture capitalists in February. Other coding assistant startups are also in the process of raising competitive funding rounds.
+Despite promising signs of growth, the ballooning valuations of new AI startups has stoked fears that the industry is headed into another bubble. So far, few startups have been able to show how they might recoup the steep costs associated with developing generative AI products.
+In a presentation earlier this month, the venture-capital firm Sequoia estimated that the AI industry spent $50 billion on the Nvidia
+chips used to train advanced AI models last year, but brought in only $3 billion in revenue.
+Write to Berber Jin at berber.jin@wsj.com
+The Global AI Race
+Coverage of ChatGPT and other advancements in artificial intelligence, selected by the editors
+Get WSJ's Tech Newsletter
+OpenAI Made Videos That Are Good Enough to Freak Us Out
+European Lawmakers Pass World’s First Comprehensive AI Law
+The New Fight in AI: Musk vs. Everyone
+The AI Startup Challenging Silicon Valley’s Giants
+AI Deepfakes Complicate 2024 Elections
+AI Is Starting to Threaten White-Collar Jobs
+Behind Altman's Showdown at OpenAI
+The Jobs Most Exposed to ChatGPT
+Copyright ©2024 Dow Jones & Company, Inc. All Rights Reserved. 87990cbe856818d5eddac44c7b1cdeb8
+Appeared in the April 1, 2024, print edition as 'AI Startup Seeks $2 Billion Value'.
+Most Popular news
+Most Popular opinion
+Recommended Videos
+1.Trump Now Leads Biden in Six Swing States, Poll Finds: Key Takeaways
+2.How an American Farm Grows $1,700-Per-Pound White Truffles
+3.Jerome Powell Says the Fed Still Expects to Cut Rates This Year
+4.Watch: Taiwan Miners Trapped on Mountain Amid Race to Reach Survivors
+5.Economic Data vs. Consumer Feelings: What the Gap Means for Biden
+0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%

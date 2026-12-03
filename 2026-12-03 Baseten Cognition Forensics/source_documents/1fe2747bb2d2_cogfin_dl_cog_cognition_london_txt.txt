@@ -1,0 +1,30 @@
+Devin crosses the pond: Cognition opens its London office
+Menu
+Close
+Devin crosses the pond: Cognition opens its London office
+By The Cognition Team2026.01.28
+Cognition is opening a London office, where we’ll double down on rolling out autonomous software engineering to the world’s leading European businesses.
+London is one of the world’s finance capitals, and over the past year, finance has emerged as one of the clearest use cases for autonomous coding agents. These teams operate within large, complex codebases, and face high stakes, constant change, and stringent security requirements.
+Over the past year, some of the world's largest financial institutions have adopted Devin for work across the SDLC, from large-scale modernization and migration projects, to security vulnerability remediation, to documenting complex codebases. Cognition partners with Goldman Sachs, Santander, Citi, BNY, HG Capital, The Access Group, and others.
+From the London office, we'll be able to work more closely with customers across EMEA on their home turf. We'll be able to go to their offices, more deeply understand their problems, and build closer relationships with their teams.
+We're building our London customer engineering team, which works with customers on the ground to deploy AI. If you're interested in learning more, our open roles are here.
+Companies interested in deploying Cognition’s AI software engineering platform, can contact our enterprise team to learn more.
+04. ArticlesArticles
+Estimating the Productivity of an Autonomous AI Software Engineer
+2026.06.04
+AI should earn its keep: Introducing the AI Productivity Guarantee
+2026.06.04
+Introducing Devin Desktop
+2026.06.02
+More Devins in More Places
+2026.05.27
+Devin in Windsurf
+2026.04.15
+An Early Preview of SWE-1.6 and Research Update
+2026.03.01
+How Cognition Uses Devin to Build Devin
+2026.02.27
+Introducing Cognition for Government
+2026.02.25
+Introducing Devin 2.2
+2026.02.24

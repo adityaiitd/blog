@@ -1,10 +1,1386 @@
 {
  "entities": [
-  {"entity_id":"BT","name":"Baseten Labs, Inc.","aliases":"Baseten; BaseTen; Baseten Labs; BaseTen Labs, Inc.","type":"target","jurisdiction":"Delaware (2021 Form D listed California; D/A of 2021-06-28 changed to Delaware)","identifiers":"SEC CIK 1865393","address":"560 Davis Street, Suite 250, San Francisco (Form D 2026); 28 2nd Street STE 300, SF (HSBC record, Feb-2026)","verification":"verified (SEC)","source":"https://data.sec.gov/submissions/CIK0001865393.json"},
-  {"entity_id":"BT-UK","name":"Baseten UK Limited (formerly Parsed Limited)","aliases":"Parsed; PARSED LIMITED","type":"subsidiary (acquired)","jurisdiction":"England & Wales","identifiers":"Companies House 16317595","address":"71-75 Shelton Street, London","verification":"verified (Companies House name change + Baseten-nominee directors; Business Wire 2025-12-10 acquisition release)","source":"https://find-and-update.company-information.service.gov.uk/company/16317595"},
-  {"entity_id":"CG","name":"Cognition AI, Inc.","aliases":"Cognition; Cognition Labs; Devin AI; COGNITION AI  INC.","type":"target","jurisdiction":"Delaware (per Sacra COI listing; not independently viewed)","identifiers":"USASpending UEI ZUFVMPJABZQ6; no SEC filer record","address":"San Francisco, CA","verification":"verified (USASpending recipient; fund schedules of investments)","source":"https://api.usaspending.gov/api/v2/awards/CONT_AWD_FA864926P0105_9700_-NONE-_-NONE-/"},
-  {"entity_id":"CG-UK","name":"Cognition Labs AI UK Ltd","aliases":"","type":"probable subsidiary","jurisdiction":"England & Wales","identifiers":"Companies House 17126240 (inc. 2026-03-30, GBP 100 capital)","address":"1 Lackington Street, London EC2A","verification":"UNVERIFIED link: sole director Emily Jill Cohen (US-resident); no PSC registrable; name pattern only","source":"https://find-and-update.company-information.service.gov.uk/company/17126240"},
-  {"entity_id":"EXA","name":"Exafunction, Inc.","aliases":"Codeium; Windsurf; Codeium, Inc.","type":"acquisition counterparty (Windsurf business acquired by Cognition July 2025)","jurisdiction":"Delaware (not independently verified)","identifiers":"no SEC or USASpending record found","address":"Mountain View, CA (reported)","verification":"relationship per Cognition blog 2025-07-14 'Cognition's acquisition of Windsurf'","source":"https://cognition.com/blog/windsurf"}
+  {
+   "entity_id": "BT",
+   "name": "Baseten Labs, Inc.",
+   "aliases": "Baseten; BaseTen; Baseten Labs; BaseTen Labs, Inc.",
+   "type": "target",
+   "jurisdiction": "Delaware (2021 Form D listed California; D/A of 2021-06-28 changed to Delaware)",
+   "identifiers": "SEC CIK 1865393",
+   "address": "560 Davis Street, Suite 250, San Francisco (Form D 2026); 28 2nd Street STE 300, SF (HSBC record, Feb-2026)",
+   "verification": "verified (SEC)",
+   "source": "https://data.sec.gov/submissions/CIK0001865393.json"
+  },
+  {
+   "entity_id": "BT-UK",
+   "name": "Baseten UK Limited (formerly Parsed Limited)",
+   "aliases": "Parsed; PARSED LIMITED",
+   "type": "subsidiary (acquired)",
+   "jurisdiction": "England & Wales",
+   "identifiers": "Companies House 16317595",
+   "address": "71-75 Shelton Street, London",
+   "verification": "verified (Companies House name change + Baseten-nominee directors; Business Wire 2025-12-10 acquisition release)",
+   "source": "https://find-and-update.company-information.service.gov.uk/company/16317595"
+  },
+  {
+   "entity_id": "CG",
+   "name": "Cognition AI, Inc.",
+   "aliases": "Cognition; Cognition Labs; Devin AI; COGNITION AI  INC.",
+   "type": "target",
+   "jurisdiction": "Delaware (per Sacra COI listing; not independently viewed)",
+   "identifiers": "USASpending UEI ZUFVMPJABZQ6; no SEC filer record",
+   "address": "San Francisco, CA",
+   "verification": "verified (USASpending recipient; fund schedules of investments)",
+   "source": "https://api.usaspending.gov/api/v2/awards/CONT_AWD_FA864926P0105_9700_-NONE-_-NONE-/"
+  },
+  {
+   "entity_id": "CG-UK",
+   "name": "Cognition Labs AI UK Ltd",
+   "aliases": "",
+   "type": "probable subsidiary",
+   "jurisdiction": "England & Wales",
+   "identifiers": "Companies House 17126240 (inc. 2026-03-30, GBP 100 capital)",
+   "address": "1 Lackington Street, London EC2A",
+   "verification": "UNVERIFIED link: sole director Emily Jill Cohen (US-resident); no PSC registrable; name pattern only",
+   "source": "https://find-and-update.company-information.service.gov.uk/company/17126240"
+  },
+  {
+   "entity_id": "EXA",
+   "name": "Exafunction, Inc.",
+   "aliases": "Codeium; Windsurf; Codeium, Inc.",
+   "type": "acquisition counterparty (Windsurf business acquired by Cognition July 2025)",
+   "jurisdiction": "Delaware (not independently verified)",
+   "identifiers": "no SEC or USASpending record found",
+   "address": "Mountain View, CA (reported)",
+   "verification": "relationship per Cognition blog 2025-07-14 'Cognition's acquisition of Windsurf'",
+   "source": "https://cognition.com/blog/windsurf"
+  },
+  {
+   "entity_id": "WYFI",
+   "name": "WhiteFiber, Inc.",
+   "aliases": "",
+   "type": "supplier (GPU cloud)",
+   "jurisdiction": "",
+   "identifiers": "SEC CIK 2042022; NASDAQ WYFI",
+   "address": "",
+   "verification": "verified (SEC)",
+   "source": "https://www.sec.gov/Archives/edgar/data/2042022/000121390026088026/ea0300877-10q_whitefiber.htm"
+  },
+  {
+   "entity_id": "BTBT",
+   "name": "Bit Digital, Inc.",
+   "aliases": "",
+   "type": "parent of WhiteFiber",
+   "jurisdiction": "",
+   "identifiers": "SEC CIK 1710350; NASDAQ BTBT",
+   "address": "",
+   "verification": "verified (SEC)",
+   "source": "https://www.sec.gov/Archives/edgar/data/1710350/000121390026088709/ea0300693-10q_bitdigital.htm"
+  },
+  {
+   "entity_id": "CHRN",
+   "name": "ChronoScale Holdings Corp (fka Ekso Bionics Holdings)",
+   "aliases": "",
+   "type": "supplier (AI compute capacity)",
+   "jurisdiction": "",
+   "identifiers": "SEC CIK 1549084; NASDAQ CHRN",
+   "address": "",
+   "verification": "verified (SEC)",
+   "source": "https://www.sec.gov/Archives/edgar/data/1549084/000162828026065876/chrn-20260831.htm"
+  },
+  {
+   "entity_id": "NBIS",
+   "name": "Nebius Group N.V.",
+   "aliases": "",
+   "type": "supplier (GPU cloud)",
+   "jurisdiction": "",
+   "identifiers": "SEC CIK 1513845; NASDAQ NBIS",
+   "address": "",
+   "verification": "verified (SEC)",
+   "source": "https://www.sec.gov/Archives/edgar/data/1513845/000110465925075028/tm2522866d1_ex99-2.htm"
+  },
+  {
+   "entity_id": "CRWV",
+   "name": "CoreWeave, Inc.",
+   "aliases": "",
+   "type": "supplier (GPU cloud)",
+   "jurisdiction": "",
+   "identifiers": "NASDAQ CRWV",
+   "address": "",
+   "verification": "verified (SEC 8-K, per agent extraction)",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "CBRS",
+   "name": "Cerebras Systems Inc.",
+   "aliases": "",
+   "type": "supplier (inference capacity)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "verified (SEC 8-K, per agent extraction)",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "FW",
+   "name": "Fireworks AI",
+   "aliases": "",
+   "type": "supplier (inference) and Devin customer",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "AWS",
+   "name": "Amazon Web Services, Inc.",
+   "aliases": "",
+   "type": "supplier / partner (SCA, Marketplace)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "GCP",
+   "name": "Google Cloud / Google LLC",
+   "aliases": "",
+   "type": "supplier (Baseten); Windsurf license counterparty",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "MSFT",
+   "name": "Microsoft Corporation (Azure / Foundry)",
+   "aliases": "",
+   "type": "partner / billing intermediary",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "OAI",
+   "name": "OpenAI",
+   "aliases": "",
+   "type": "partner (Baseten B2B marketplace); model supplier (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "ANTH",
+   "name": "Anthropic",
+   "aliases": "",
+   "type": "model supplier (Cognition/Windsurf)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "MOON",
+   "name": "Moonshot AI (Kimi)",
+   "aliases": "",
+   "type": "base-model licensor (Cognition SWE-1.7 / SWE-2)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "TML",
+   "name": "Thinking Machines Lab",
+   "aliases": "",
+   "type": "base-model licensor (SWE-2 Flash)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "NVDA",
+   "name": "NVIDIA Corporation",
+   "aliases": "",
+   "type": "investor (Baseten Series E, reported $150M) / GPU vendor / partner",
+   "jurisdiction": "",
+   "identifiers": "SEC CIK 1045810",
+   "address": "",
+   "verification": "verified (SEC 8-K names Baseten)",
+   "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm"
+  },
+  {
+   "entity_id": "HSBC-MMF",
+   "name": "HSBC U.S. Government Money Market Fund (Intermediary Service Class)",
+   "aliases": "",
+   "type": "cash custodian (money-market fund)",
+   "jurisdiction": "",
+   "identifiers": "N-MFP3 0001410368-26-010391",
+   "address": "",
+   "verification": "verified (SEC)",
+   "source": "source_documents"
+  },
+  {
+   "entity_id": "NAYYA",
+   "name": "Nayya Health Inc.",
+   "aliases": "",
+   "type": "sublessor (215 Park Ave South, NYC)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "verified (SEC CMBS FWP)",
+   "source": "https://www.sec.gov/Archives/edgar/data/2121298/000153949726001224/n5850_x5-annexa.htm"
+  },
+  {
+   "entity_id": "TROW",
+   "name": "T. Rowe Price Science & Technology Fund / New Horizons Fund",
+   "aliases": "",
+   "type": "investor (Baseten Series F)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "verified (SEC N-PORT)",
+   "source": "work/nport_holdings.json"
+  },
+  {
+   "entity_id": "FTAOF",
+   "name": "First Trust Alternative Opportunities Fund (via Sapphire Opportunity Fund IV Baseten LP)",
+   "aliases": "",
+   "type": "indirect investor (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "verified (SEC N-PORT)",
+   "source": "work/nport_holdings.json"
+  },
+  {
+   "entity_id": "RVI",
+   "name": "Robinhood Ventures Fund I",
+   "aliases": "",
+   "type": "investor (Cognition Series E)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "verified (SEC N-CSR)",
+   "source": "https://www.sec.gov (RVI N-CSR)"
+  },
+  {
+   "entity_id": "IAF",
+   "name": "Innovation Access Fund",
+   "aliases": "",
+   "type": "investor (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "verified (SEC filing)",
+   "source": "work/nport_holdings.json"
+  },
+  {
+   "entity_id": "IVP",
+   "name": "IVP",
+   "aliases": "",
+   "type": "investor (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "SPARK",
+   "name": "Spark Capital",
+   "aliases": "",
+   "type": "investor (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "BOND",
+   "name": "BOND",
+   "aliases": "",
+   "type": "investor (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "CAPG",
+   "name": "CapitalG",
+   "aliases": "",
+   "type": "investor (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "ALT",
+   "name": "Altimeter Capital",
+   "aliases": "",
+   "type": "investor (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "CONV",
+   "name": "Conviction Partners",
+   "aliases": "",
+   "type": "investor (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "SANDS",
+   "name": "Sands Capital",
+   "aliases": "",
+   "type": "investor (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "WELL",
+   "name": "Wellington Management (reported)",
+   "aliases": "",
+   "type": "investor (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "GRL",
+   "name": "Greylock",
+   "aliases": "",
+   "type": "investor (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "FF",
+   "name": "Founders Fund",
+   "aliases": "",
+   "type": "investor (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "LUX",
+   "name": "Lux Capital",
+   "aliases": "",
+   "type": "investor (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "8VC",
+   "name": "8VC",
+   "aliases": "",
+   "type": "investor (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "GC",
+   "name": "General Catalyst",
+   "aliases": "",
+   "type": "investor (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "A16Z",
+   "name": "Andreessen Horowitz",
+   "aliases": "",
+   "type": "investor (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "ACCEL",
+   "name": "Accel",
+   "aliases": "",
+   "type": "investor (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "LSVP",
+   "name": "Lightspeed Venture Partners",
+   "aliases": "",
+   "type": "investor (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "KV",
+   "name": "Khosla Ventures",
+   "aliases": "",
+   "type": "investor (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "AVENIR",
+   "name": "Avenir Growth",
+   "aliases": "",
+   "type": "investor (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "PARSED",
+   "name": "Parsed (acquired by Baseten Dec-2025)",
+   "aliases": "",
+   "type": "acquisition (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "INFERLESS",
+   "name": "Inferless (acquihire Feb-2026)",
+   "aliases": "",
+   "type": "acquisition (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "BLAXEL",
+   "name": "Blaxel (acquired Sep-2026)",
+   "aliases": "",
+   "type": "acquisition (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "evidence.csv"
+  },
+  {
+   "entity_id": "CORRIDOR",
+   "name": "Corridor",
+   "aliases": "",
+   "type": "acquisition (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "POKE",
+   "name": "The Interaction Company of California (Poke)",
+   "aliases": "",
+   "type": "acquisition (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "TIERZERO",
+   "name": "TierZero",
+   "aliases": "",
+   "type": "acquisition (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "DIOXUS",
+   "name": "Dioxus",
+   "aliases": "",
+   "type": "acquisition (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "CURSOR",
+   "name": "Anysphere, Inc. (Cursor)",
+   "aliases": "",
+   "type": "customer (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "WRITER",
+   "name": "Writer",
+   "aliases": "",
+   "type": "customer (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "OPENEV",
+   "name": "OpenEvidence",
+   "aliases": "",
+   "type": "customer (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "CANVA",
+   "name": "Canva",
+   "aliases": "",
+   "type": "customer (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "DDOG",
+   "name": "Datadog",
+   "aliases": "",
+   "type": "customer (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "HUBS",
+   "name": "HubSpot",
+   "aliases": "",
+   "type": "customer (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "COIN",
+   "name": "Coinbase",
+   "aliases": "",
+   "type": "customer (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "NOTION",
+   "name": "Notion",
+   "aliases": "",
+   "type": "customer (Baseten)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "CITI",
+   "name": "Citigroup Inc.",
+   "aliases": "",
+   "type": "customer (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "GS",
+   "name": "The Goldman Sachs Group, Inc.",
+   "aliases": "",
+   "type": "customer (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "MBG",
+   "name": "Mercedes-Benz",
+   "aliases": "",
+   "type": "customer (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "USAF",
+   "name": "U.S. Department of the Air Force (AFRL)",
+   "aliases": "",
+   "type": "customer (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "INFY",
+   "name": "Infosys Ltd",
+   "aliases": "",
+   "type": "partner (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "CTSH",
+   "name": "Cognizant",
+   "aliases": "",
+   "type": "partner (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "MDB",
+   "name": "MongoDB, Inc.",
+   "aliases": "",
+   "type": "partner (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "DAVA",
+   "name": "Endava plc",
+   "aliases": "",
+   "type": "partner (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "entity_id": "CARAH",
+   "name": "Carahsoft Technology Corp.",
+   "aliases": "",
+   "type": "partner (Cognition)",
+   "jurisdiction": "",
+   "identifiers": "",
+   "address": "",
+   "verification": "named in source",
+   "source": "counterparty_contracts.csv"
+  }
  ],
- "edges": []
+ "edges": [
+  {
+   "source_id": "BT",
+   "target_id": "BT-UK",
+   "relationship": "owns",
+   "detail": "Parsed Limited renamed Baseten UK Limited 2026-11-04; Baseten nominee directors 2026-10-07",
+   "classification": "A",
+   "source": "Companies House 16317595"
+  },
+  {
+   "source_id": "BT",
+   "target_id": "PARSED",
+   "relationship": "acquired",
+   "detail": "announced 2025-12-10; price undisclosed",
+   "classification": "B",
+   "source": "Business Wire 2025-12-10"
+  },
+  {
+   "source_id": "BT",
+   "target_id": "INFERLESS",
+   "relationship": "acquired",
+   "detail": "acquihire 2026-02; price undisclosed",
+   "classification": "B",
+   "source": "evidence.csv"
+  },
+  {
+   "source_id": "BT",
+   "target_id": "BLAXEL",
+   "relationship": "acquired",
+   "detail": "2026-09-10; price undisclosed",
+   "classification": "B",
+   "source": "evidence.csv"
+  },
+  {
+   "source_id": "WYFI",
+   "target_id": "BT",
+   "relationship": "supplies",
+   "detail": "order #1: 1,392 B300 GPUs, 36 mo, ~$165.2M (~$4.51/GPU-hr); start Q4-2026",
+   "classification": "A",
+   "source": "WhiteFiber 10-Q 2026-08-12"
+  },
+  {
+   "source_id": "WYFI",
+   "target_id": "BT",
+   "relationship": "supplies (inferred)",
+   "detail": "order #2: 968 B300 GPUs, 36 mo, same 'new customer'; value undisclosed (~$114.9M E)",
+   "classification": "D",
+   "source": "WhiteFiber 10-Q 2026-11-10"
+  },
+  {
+   "source_id": "BTBT",
+   "target_id": "WYFI",
+   "relationship": "controls",
+   "detail": "Bit Digital is WhiteFiber's controlling shareholder; repeats the Baseten disclosure (count once)",
+   "classification": "A",
+   "source": "Bit Digital 10-Q"
+  },
+  {
+   "source_id": "CHRN",
+   "target_id": "BT",
+   "relationship": "supplies (planned)",
+   "detail": "3-yr partnership 2026-08-28, ~4 MW, completion Q1-2027, subject to ChronoScale financing",
+   "classification": "A",
+   "source": "ChronoScale 10-Q 2026-10-14"
+  },
+  {
+   "source_id": "NBIS",
+   "target_id": "BT",
+   "relationship": "supplies",
+   "detail": "platform integration Q2-2025; Baseten runs internal workloads on Nebius",
+   "classification": "A",
+   "source": "Nebius 6-K Q2-2025"
+  },
+  {
+   "source_id": "GCP",
+   "target_id": "BT",
+   "relationship": "supplies",
+   "detail": "GPU capacity partner (no terms disclosed)",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "AWS",
+   "target_id": "BT",
+   "relationship": "supplies",
+   "detail": "GPU capacity partner (no terms disclosed)",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "CRWV",
+   "target_id": "BT",
+   "relationship": "supplies",
+   "detail": "GPU capacity partner (no terms disclosed)",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "AWS",
+   "target_id": "BT",
+   "relationship": "partners",
+   "detail": "Strategic Collaboration Agreement 2025-12-03; AWS Marketplace",
+   "classification": "B",
+   "source": "Business Wire 2025-12-03"
+  },
+  {
+   "source_id": "MSFT",
+   "target_id": "BT",
+   "relationship": "resells/bills",
+   "detail": "Baseten models as first-party Foundry service billed via Azure (MACC), preview 2026-11-17",
+   "classification": "B",
+   "source": "Baseten blog 2026-11-17"
+  },
+  {
+   "source_id": "OAI",
+   "target_id": "BT",
+   "relationship": "resells/bills",
+   "detail": "OpenAI B2B Marketplace: OpenAI commitments usable on Baseten-served models",
+   "classification": "B",
+   "source": "Baseten blog 2026-09-29"
+  },
+  {
+   "source_id": "NVDA",
+   "target_id": "BT",
+   "relationship": "invests",
+   "detail": "reported $150M in $300M Series E (WSJ via SiliconANGLE)",
+   "classification": "C",
+   "source": "evidence.csv"
+  },
+  {
+   "source_id": "NVDA",
+   "target_id": "BT",
+   "relationship": "names",
+   "detail": "FY26 Q4 8-K: Baseten among inference providers on Blackwell",
+   "classification": "A",
+   "source": "NVIDIA 8-K 2026-02-25"
+  },
+  {
+   "source_id": "BT",
+   "target_id": "HSBC-MMF",
+   "relationship": "holds cash in",
+   "detail": "'HSBC FBO Baseten Labs' 9.38% of class (~$386M) as of 2026-02-01",
+   "classification": "A/D",
+   "source": "HSBC MMF 497 + N-MFP3"
+  },
+  {
+   "source_id": "NAYYA",
+   "target_id": "BT",
+   "relationship": "subleases to",
+   "detail": "12,660 sq ft at $72/sq ft to 2029-12-30",
+   "classification": "A",
+   "source": "Benchmark 2026-B42 CMBS FWP"
+  },
+  {
+   "source_id": "TROW",
+   "target_id": "BT",
+   "relationship": "invests",
+   "detail": "Series F 31,275 shares at $268.0863 (2026-06-15)",
+   "classification": "A",
+   "source": "T. Rowe Price N-PORT"
+  },
+  {
+   "source_id": "FTAOF",
+   "target_id": "BT",
+   "relationship": "invests (indirect)",
+   "detail": "Sapphire Opportunity Fund IV Baseten LP, $3.51M at 2026-09-30",
+   "classification": "A",
+   "source": "N-PORT"
+  },
+  {
+   "source_id": "IVP",
+   "target_id": "BT",
+   "relationship": "invests",
+   "detail": "Series B lead (2024-03)",
+   "classification": "B",
+   "source": "Baseten blog"
+  },
+  {
+   "source_id": "SPARK",
+   "target_id": "BT",
+   "relationship": "invests",
+   "detail": "Series B lead (2024-03)",
+   "classification": "B",
+   "source": "Baseten blog"
+  },
+  {
+   "source_id": "BOND",
+   "target_id": "BT",
+   "relationship": "invests",
+   "detail": "Series D lead (2025-09)",
+   "classification": "B",
+   "source": "Baseten blog"
+  },
+  {
+   "source_id": "IVP",
+   "target_id": "BT",
+   "relationship": "invests",
+   "detail": "Series E lead (2026-01)",
+   "classification": "B",
+   "source": "Baseten blog"
+  },
+  {
+   "source_id": "CAPG",
+   "target_id": "BT",
+   "relationship": "invests",
+   "detail": "Series E lead (2026-01)",
+   "classification": "B",
+   "source": "Baseten blog"
+  },
+  {
+   "source_id": "ALT",
+   "target_id": "BT",
+   "relationship": "invests",
+   "detail": "Series F lead/co-lead (2026-06)",
+   "classification": "B",
+   "source": "Baseten release"
+  },
+  {
+   "source_id": "CONV",
+   "target_id": "BT",
+   "relationship": "invests",
+   "detail": "Series F lead/co-lead (2026-06)",
+   "classification": "B",
+   "source": "Baseten release"
+  },
+  {
+   "source_id": "SPARK",
+   "target_id": "BT",
+   "relationship": "invests",
+   "detail": "Series F lead/co-lead (2026-06)",
+   "classification": "B",
+   "source": "Baseten release"
+  },
+  {
+   "source_id": "SANDS",
+   "target_id": "BT",
+   "relationship": "invests",
+   "detail": "Series F lead/co-lead (2026-06)",
+   "classification": "B",
+   "source": "Baseten release"
+  },
+  {
+   "source_id": "WELL",
+   "target_id": "BT",
+   "relationship": "invests",
+   "detail": "Series F co-lead per TNW (conflicts with company list)",
+   "classification": "C",
+   "source": "TNW"
+  },
+  {
+   "source_id": "SANDS",
+   "target_id": "BT",
+   "relationship": "invests",
+   "detail": "Series G lead (2026-12-03)",
+   "classification": "B",
+   "source": "Baseten release"
+  },
+  {
+   "source_id": "ALT",
+   "target_id": "BT",
+   "relationship": "invests",
+   "detail": "Series G lead (2026-12-03)",
+   "classification": "B",
+   "source": "Baseten release"
+  },
+  {
+   "source_id": "CURSOR",
+   "target_id": "BT",
+   "relationship": "customer of",
+   "detail": "named by Baseten; spend undisclosed",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "WRITER",
+   "target_id": "BT",
+   "relationship": "customer of",
+   "detail": "named by Baseten; spend undisclosed",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "OPENEV",
+   "target_id": "BT",
+   "relationship": "customer of",
+   "detail": "named by Baseten; spend undisclosed",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "CANVA",
+   "target_id": "BT",
+   "relationship": "customer of",
+   "detail": "named by Baseten; spend undisclosed",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "DDOG",
+   "target_id": "BT",
+   "relationship": "customer of",
+   "detail": "named by Baseten; spend undisclosed",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "HUBS",
+   "target_id": "BT",
+   "relationship": "customer of",
+   "detail": "named by Baseten; spend undisclosed",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "COIN",
+   "target_id": "BT",
+   "relationship": "customer of",
+   "detail": "named by Baseten; spend undisclosed",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "NOTION",
+   "target_id": "BT",
+   "relationship": "customer of",
+   "detail": "named by Baseten; spend undisclosed",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "CG",
+   "target_id": "BT",
+   "relationship": "customer of",
+   "detail": "named in Baseten Series G post 2026-12-03",
+   "classification": "B",
+   "source": "Baseten blog"
+  },
+  {
+   "source_id": "CG",
+   "target_id": "EXA",
+   "relationship": "acquired",
+   "detail": "Windsurf IP/brand/remaining staff, 2025-07-14; ~$250M (two TechCrunch sources, C); >$100M cash left in entity (C)",
+   "classification": "B/C",
+   "source": "Cognition blog; TechCrunch"
+  },
+  {
+   "source_id": "GCP",
+   "target_id": "EXA",
+   "relationship": "licenses",
+   "detail": "~$2.4B non-exclusive license + hires (2025-07-11); paid to Windsurf investors/employees, not to Cognition",
+   "classification": "C",
+   "source": "Bloomberg/TechCrunch"
+  },
+  {
+   "source_id": "CG",
+   "target_id": "CORRIDOR",
+   "relationship": "acquired",
+   "detail": "terms undisclosed",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "CG",
+   "target_id": "POKE",
+   "relationship": "acquired",
+   "detail": "terms undisclosed",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "CG",
+   "target_id": "TIERZERO",
+   "relationship": "acquired",
+   "detail": "terms undisclosed",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "CG",
+   "target_id": "DIOXUS",
+   "relationship": "acquired",
+   "detail": "terms undisclosed",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "CG",
+   "target_id": "CG-UK",
+   "relationship": "probably owns",
+   "detail": "UNVERIFIED (name only)",
+   "classification": "F",
+   "source": "Companies House 17126240"
+  },
+  {
+   "source_id": "CRWV",
+   "target_id": "CG",
+   "relationship": "supplies",
+   "detail": "training, RL and inference; first production Vera Rubin NVL72 workloads; 'thousands of GPUs'",
+   "classification": "A/B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "NBIS",
+   "target_id": "CG",
+   "relationship": "supplies",
+   "detail": "first at-scale Vera Rubin clusters; customer advisory board",
+   "classification": "A",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "CBRS",
+   "target_id": "CG",
+   "relationship": "supplies",
+   "detail": "capacity agreement(s) Q2-2026; fast tiers of SWE models",
+   "classification": "A/B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "FW",
+   "target_id": "CG",
+   "relationship": "supplies",
+   "detail": "free tier of SWE-1.6",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "AWS",
+   "target_id": "CG",
+   "relationship": "supplies",
+   "detail": "multi-year SCA; new agreement Q3-2026",
+   "classification": "A/B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "ANTH",
+   "target_id": "CG",
+   "relationship": "supplies",
+   "detail": "frontier model API supplier; cut Windsurf capacity 2025-06",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "OAI",
+   "target_id": "CG",
+   "relationship": "supplies",
+   "detail": "frontier model API supplier",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "MOON",
+   "target_id": "CG",
+   "relationship": "supplies",
+   "detail": "Kimi K2.7/K3 base models for SWE-1.7/SWE-2",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "TML",
+   "target_id": "CG",
+   "relationship": "supplies",
+   "detail": "Inkling-Small base for SWE-2 Flash",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "BT",
+   "target_id": "CG",
+   "relationship": "supplies",
+   "detail": "Cognition named as Baseten customer (workload undisclosed)",
+   "classification": "B",
+   "source": "Baseten blog 2026-12-03"
+  },
+  {
+   "source_id": "RVI",
+   "target_id": "CG",
+   "relationship": "invests",
+   "detail": "Series E 37,679 shares for $7,999,998 (2026-09-04) => $212.32/share",
+   "classification": "A",
+   "source": "RVI N-CSR"
+  },
+  {
+   "source_id": "IAF",
+   "target_id": "CG",
+   "relationship": "invests",
+   "detail": "14,129 shares valued $212.07 (Level 2) at 2026-09-30",
+   "classification": "A",
+   "source": "fund filing"
+  },
+  {
+   "source_id": "FF",
+   "target_id": "CG",
+   "relationship": "invests",
+   "detail": "Series A (2024-03), Series B (2024-04), Series C (2025-09), Dec-2026 round co-lead",
+   "classification": "B/C",
+   "source": "evidence.csv"
+  },
+  {
+   "source_id": "LUX",
+   "target_id": "CG",
+   "relationship": "invests",
+   "detail": "~$4B round (2025-03) and Series D (2026-05) leads",
+   "classification": "B/C",
+   "source": "evidence.csv"
+  },
+  {
+   "source_id": "8VC",
+   "target_id": "CG",
+   "relationship": "invests",
+   "detail": "~$4B round (2025-03) and Series D (2026-05) leads",
+   "classification": "B/C",
+   "source": "evidence.csv"
+  },
+  {
+   "source_id": "GC",
+   "target_id": "CG",
+   "relationship": "invests",
+   "detail": "Series D lead (2026-05); Dec-2026 co-lead",
+   "classification": "B",
+   "source": "evidence.csv"
+  },
+  {
+   "source_id": "A16Z",
+   "target_id": "CG",
+   "relationship": "invests",
+   "detail": "Series E leads (2026-09, $48B)",
+   "classification": "B",
+   "source": "evidence.csv"
+  },
+  {
+   "source_id": "ACCEL",
+   "target_id": "CG",
+   "relationship": "invests",
+   "detail": "Series E leads (2026-09, $48B)",
+   "classification": "B",
+   "source": "evidence.csv"
+  },
+  {
+   "source_id": "LSVP",
+   "target_id": "CG",
+   "relationship": "invests",
+   "detail": "Dec-2026 round ($78B) co-leads",
+   "classification": "B",
+   "source": "evidence.csv"
+  },
+  {
+   "source_id": "KV",
+   "target_id": "CG",
+   "relationship": "invests",
+   "detail": "Dec-2026 round ($78B) co-leads",
+   "classification": "B",
+   "source": "evidence.csv"
+  },
+  {
+   "source_id": "AVENIR",
+   "target_id": "CG",
+   "relationship": "invests",
+   "detail": "Dec-2026 round ($78B) co-leads",
+   "classification": "B",
+   "source": "evidence.csv"
+  },
+  {
+   "source_id": "CITI",
+   "target_id": "CG",
+   "relationship": "customer of",
+   "detail": "Devin across 14,000 engineers (company claim)",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "GS",
+   "target_id": "CG",
+   "relationship": "customer of",
+   "detail": "Devin deployment (CIO, CNBC 2025-07)",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "MBG",
+   "target_id": "CG",
+   "relationship": "customer of",
+   "detail": "expanded partnership 2026-04-27",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "USAF",
+   "target_id": "CG",
+   "relationship": "customer of",
+   "detail": "$74,908 purchase order (only direct federal award)",
+   "classification": "A",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "INFY",
+   "target_id": "CG",
+   "relationship": "partners",
+   "detail": "partnership 2026-01 (the 100,000-engineer quote is about Cursor, not Cognition)",
+   "classification": "A",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "CTSH",
+   "target_id": "CG",
+   "relationship": "partners",
+   "detail": "partnership 8-K 2026-02; Windsurf used internally",
+   "classification": "A",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "MDB",
+   "target_id": "CG",
+   "relationship": "partners",
+   "detail": "Devin for MongoDB Modernizations; MCP integration",
+   "classification": "A",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "DAVA",
+   "target_id": "CG",
+   "relationship": "partners",
+   "detail": "strategic partnership",
+   "classification": "A",
+   "source": "counterparty_contracts.csv"
+  },
+  {
+   "source_id": "CARAH",
+   "target_id": "CG",
+   "relationship": "partners",
+   "detail": "government aggregator",
+   "classification": "B",
+   "source": "counterparty_contracts.csv"
+  }
+ ]
 }

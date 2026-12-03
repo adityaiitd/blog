@@ -1,0 +1,92 @@
+Cognition went from its first dollar to a $1B run rate in under two years and expects about $1.6B by the end of January, says Scott Wu | Dealroom News
+News › Cognition went from its first dollar to a $1B run rate in un…
+NewsNov 21, 2026, 17:55 UTC
+Cognition went from its first dollar to a $1B run rate in under two years and expects about $1.6B by the end of January, says Scott Wu
+What did he say? Cognition CEO Scott Wu told the TomorrowX Summit in Austin, in conversation with Atreides Management's Gavin Baker and Fidelity Investments' Karin Fronczke, that the company made its first dollar of revenue on 20 September 2024 and crossed a $1 billion run rate on 16 September 2026, "from 0 to a billion in just under two years." At the end of September it passed on a roughly 35% price cut for Devin Cloud to all customers. Revenue dropped at first, but it is now well above where it was in September, and he expects it to be around $1.6 billion by the end of January.
+Devin Bots: Cognition had released Devin Bots the day before: Devins that can be given outcomes, projects or goals rather than single tasks, and own entire pieces of work. Wu said a Devin bot built and shipped Cognition's entire Android app with no human touching the code. The point of going from 98% to 99% of the work done by an agent, he said, is that it lets a person do twice as much.
+Customers: Wu named Goldman Sachs, Lowe's, Nvidia, Verizon and Citi as customers. He said Citi CEO Jane Fraser told investors on Citi's third-quarter earnings call that the bank expects to save about $1.5 billion from Devin in 2026. Customers' own analyses typically show a return of 6 to 15 times on what they spend, and Cognition relies on a heavy forward-deployed model, embedding with customers to deliver results.
+On the compute debate: Wu dismissed fears of a compute surplus in 2027. He said he has not met a single customer that has done everything it can with AI, and that most organizations are "not even 10% of the way there". He also warned that attackers are already running AI agent swarms: "You can't fight AI agents with human response times."
+Sources: TomorrowX Summit: Scott Wu with Gavin Baker and Karin Fronczke (YouTube)
+Image credit: TomorrowX Summit / iConnections
+Knowledge graph
+Companies and investors this story names, and Dealroom research on the same subject.
+In this story
+CitiSignal 32→Scott WuiConnectionsSignal 45→Cognition | Devin AI$3.7B raised·Signal 95→
+Go deeper
+AI Tech Stack: Agents & Orchestration Landscape 2026
+A live map of the companies building the agent stack, the frameworks, execution runtimes, tool and MCP layers…
+AI Deployment Firms Market Map 2026
+A living market map of the firms that get AI working inside organisations: consultancies, data and AI enginee…
+The Rise of the Agentic Workforce
+Artificial intelligence has arrived in the workplace and has the potential to be as transformative as the ste…
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ EuropeSeries A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companiesExport CSV ↓
+just founded · AI agents
+Founded Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this weekSet alert ⚡
+climate tech · Series B+
+Stage B+Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companiesExport CSV ↓
+More top stories
+3h ago
+Cognition raises $3B at a $78B valuation, tripling its price in seven months
+5h ago
+Baseten raises $3B at a $30B valuation, more than doubling in six months as inference demand soars
+7h ago
+Method raises $140M Series B at $1.4B valuation to fight AI-driven cyberattacks
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our cookie policy.
+Strictly necessarySecurity and remembering your choice. Always on.
+AnalyticsGoogle Analytics, to see how the site is used.
+MarketingHubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all

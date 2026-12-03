@@ -1,0 +1,107 @@
+[
+ {
+  "n": 1,
+  "query": "The Information Cognition cash burn gross margin Devin Windsurf",
+  "result": "Found TI 'Inside Cognition's Booming Growth, High Cash Burn' (Efrati/Palazzolo, paywalled) and Crypto Briefing 2026-08-28 recap ($900M ARR, $800M 2026 burn, ~$200M Q2 burn, ~50% enterprise GM)."
+ },
+ {
+  "n": 2,
+  "query": "\"Cognition\" \"$800 million\" burn \"The Information\" August 2026 ARR $1.5 billion",
+  "result": "TechCrunch 2026-09-08 cites TI for $800M burn and '$4-5B annualized revenue by end of 2026'; KuCoin repost of Crypto Briefing (>$1.5B end-2026, $4-5B 2027)."
+ },
+ {
+  "n": 3,
+  "query": "Cognition Labs $175 million $2 billion valuation Founders Fund April 2024",
+  "result": "TI 2024-04-24 ($175M led by Founders Fund at $2B), WSJ 2024-03-30 ($350M Series A valuation, $2B talks), AIM recap."
+ },
+ {
+  "n": 4,
+  "query": "Cognition Devin raises valuation nearly $4 billion 8VC Lux Capital March 2025",
+  "result": "Bloomberg 2025-03-18 ('hundreds of millions' at close to $4B, led by 8VC); TechCrunch 2026-05-27 ($25B pre/$26B post)."
+ },
+ {
+  "n": 5,
+  "query": "Cognition lays off Windsurf employees buyout offers 200 July 2025",
+  "result": "TechCrunch 2025-08-05 citing TI: 30 laid off, ~200 offered 9-month-salary buyouts, deadline Aug 10."
+ },
+ {
+  "n": 6,
+  "query": "Windsurf annualized revenue $100 million OpenAI $3 billion deal Codeium ARR 2025",
+  "result": "No support for $100M Windsurf ARR; TechCrunch 2025-04-16 (~$40M ARR, OpenAI ~$3B talks), Sacra Codeium page."
+ },
+ {
+  "n": 7,
+  "query": "Cognition AI talks raise valuation $75 billion November 2026",
+  "result": "TNW 2026-11-21 citing Bloomberg 2026-11-20: talks for $2B+ at $75B."
+ },
+ {
+  "n": 8,
+  "query": "Cognition Devin number of employees headcount 2026 Scott Wu interview revenue",
+  "result": "Dealroom summaries of Wu (ILTB: ~500 people, >100 of F500; TomorrowX: first revenue 2024-09-20, $1B on 2026-09-16, ~$1.6B by end-Jan), Contrary report (Feb 2026)."
+ },
+ {
+  "n": 9,
+  "query": "Cognition revenue Windsurf share Devin enterprise ARR 2026 report",
+  "result": "Bloomberg 2026-09-25 (via Digg) on-track $1B; no Devin vs Windsurf revenue split found."
+ },
+ {
+  "n": 10,
+  "query": "\"Devin 2.0\" Core plan $20 \"$2.25\" ACU price cut from $500",
+  "result": "TechCrunch 2025-04-03: $20 ~9 ACUs at $2.25/ACU vs $2.00 on $500 plan."
+ },
+ {
+  "n": 11,
+  "query": "Windsurf \"gross margin\" negative Anthropic costs Cognition coding startups 2025",
+  "result": "TechCrunch 2025-08-07 'very negative' Windsurf gross margins; Ethan Ding Substack rumor ($250M price, -300% to -500% margins, unsourced)."
+ },
+ {
+  "n": 12,
+  "query": "Cognition AI employee tender offer secondary share sale Devin 2026",
+  "result": "No Cognition tender offer found; Nasdaq Private Market secondary price data ($206.17 NPM price 2026-11-19, last trade $234)."
+ },
+ {
+  "n": 13,
+  "query": "Cognition $78 billion valuation $3 billion round Founders Fund Khosla Lightspeed December 2026",
+  "result": "Not yet indexed; found GCN 2026-09-13 (Bloomberg $47B talks) and TNW Series E multiple piece. $78B confirmed separately via cognition.com blog 2026-12-03."
+ },
+ {
+  "n": 14,
+  "query": "Codeium Series C $150 million $1.25 billion valuation General Catalyst August 2024",
+  "result": "TechCrunch 2024-08-29 + BusinessWire: $150M Series C at $1.25B post; Series B $65M Jan 2024 at ~$500M; 80 employees."
+ },
+ {
+  "n": 15,
+  "query": "\"Cognition\" Devin \"gross margin\" OR \"gross margins\" 50% enterprise Nvidia servers lease model training",
+  "result": "Only Crypto Briefing reports ~50% enterprise GM; Forkast cites TI on ~$800M compute."
+ },
+ {
+  "n": 16,
+  "query": "Cognition Devin compute deal GPU cluster lease 2026 Nebius OR CoreWeave OR Oracle Cognition AI",
+  "result": "CoreWeave: Cognition first Vera Rubin NVL72 customer (blog 2026-10-22); no $ terms."
+ },
+ {
+  "n": 17,
+  "query": "Windsurf ARR after Cognition acquisition growth enterprise customers Devin Desktop users Jeff Wang",
+  "result": "No post-acquisition Windsurf-only ARR found; only Cognition's Jul/Sep 2025 statements."
+ },
+ {
+  "n": 18,
+  "query": "Cognition AI how many employees after Windsurf acquisition 2025 \"employees\" Scott Wu 80-hour weeks extreme performance culture",
+  "result": "No total headcount; Bloomberg 2025-07-14 (undisclosed sum after Google $2.4B deal)."
+ },
+ {
+  "n": 19,
+  "query": "Devin price cut September 2026 cheaper sessions Cognition passes savings customers ACU",
+  "result": "Cognition X post (via Digg, ~2026-09-28): 30-40% cheaper Fusion/Normal, 15-20% Ultra, up to 70% Devin Review."
+ },
+ {
+  "n": 20,
+  "query": "Cognition Devin \"net revenue retention\" OR \"net dollar retention\" OR \"NRR\" enterprise customers",
+  "result": "No NRR/NDR disclosure found."
+ },
+ {
+  "n": 21,
+  "query": "Cognition annualized revenue end of 2025 December 2025 Devin Windsurf combined ARR million January 2026",
+  "result": "No company end-2025 figure found (only Sacra $203M estimate; Crypto Briefing/KuCoin $280M start-2026)."
+ }
+]

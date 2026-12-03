@@ -1,0 +1,80 @@
+source_id,target_id,relationship,detail,classification,source
+BT,BT-UK,owns,Parsed Limited renamed Baseten UK Limited 2026-11-04; Baseten nominee directors 2026-10-07,A,Companies House 16317595
+BT,PARSED,acquired,announced 2025-12-10; price undisclosed,B,Business Wire 2025-12-10
+BT,INFERLESS,acquired,acquihire 2026-02; price undisclosed,B,evidence.csv
+BT,BLAXEL,acquired,2026-09-10; price undisclosed,B,evidence.csv
+WYFI,BT,supplies,"order #1: 1,392 B300 GPUs, 36 mo, ~$165.2M (~$4.51/GPU-hr); start Q4-2026",A,WhiteFiber 10-Q 2026-08-12
+WYFI,BT,supplies (inferred),"order #2: 968 B300 GPUs, 36 mo, same 'new customer'; value undisclosed (~$114.9M E)",D,WhiteFiber 10-Q 2026-11-10
+BTBT,WYFI,controls,Bit Digital is WhiteFiber's controlling shareholder; repeats the Baseten disclosure (count once),A,Bit Digital 10-Q
+CHRN,BT,supplies (planned),"3-yr partnership 2026-08-28, ~4 MW, completion Q1-2027, subject to ChronoScale financing",A,ChronoScale 10-Q 2026-10-14
+NBIS,BT,supplies,platform integration Q2-2025; Baseten runs internal workloads on Nebius,A,Nebius 6-K Q2-2025
+GCP,BT,supplies,GPU capacity partner (no terms disclosed),B,counterparty_contracts.csv
+AWS,BT,supplies,GPU capacity partner (no terms disclosed),B,counterparty_contracts.csv
+CRWV,BT,supplies,GPU capacity partner (no terms disclosed),B,counterparty_contracts.csv
+AWS,BT,partners,Strategic Collaboration Agreement 2025-12-03; AWS Marketplace,B,Business Wire 2025-12-03
+MSFT,BT,resells/bills,"Baseten models as first-party Foundry service billed via Azure (MACC), preview 2026-11-17",B,Baseten blog 2026-11-17
+OAI,BT,resells/bills,OpenAI B2B Marketplace: OpenAI commitments usable on Baseten-served models,B,Baseten blog 2026-09-29
+NVDA,BT,invests,reported $150M in $300M Series E (WSJ via SiliconANGLE),C,evidence.csv
+NVDA,BT,names,FY26 Q4 8-K: Baseten among inference providers on Blackwell,A,NVIDIA 8-K 2026-02-25
+BT,HSBC-MMF,holds cash in,'HSBC FBO Baseten Labs' 9.38% of class (~$386M) as of 2026-02-01,A/D,HSBC MMF 497 + N-MFP3
+NAYYA,BT,subleases to,"12,660 sq ft at $72/sq ft to 2029-12-30",A,Benchmark 2026-B42 CMBS FWP
+TROW,BT,invests,"Series F 31,275 shares at $268.0863 (2026-06-15)",A,T. Rowe Price N-PORT
+FTAOF,BT,invests (indirect),"Sapphire Opportunity Fund IV Baseten LP, $3.51M at 2026-09-30",A,N-PORT
+IVP,BT,invests,Series B lead (2024-03),B,Baseten blog
+SPARK,BT,invests,Series B lead (2024-03),B,Baseten blog
+BOND,BT,invests,Series D lead (2025-09),B,Baseten blog
+IVP,BT,invests,Series E lead (2026-01),B,Baseten blog
+CAPG,BT,invests,Series E lead (2026-01),B,Baseten blog
+ALT,BT,invests,Series F lead/co-lead (2026-06),B,Baseten release
+CONV,BT,invests,Series F lead/co-lead (2026-06),B,Baseten release
+SPARK,BT,invests,Series F lead/co-lead (2026-06),B,Baseten release
+SANDS,BT,invests,Series F lead/co-lead (2026-06),B,Baseten release
+WELL,BT,invests,Series F co-lead per TNW (conflicts with company list),C,TNW
+SANDS,BT,invests,Series G lead (2026-12-03),B,Baseten release
+ALT,BT,invests,Series G lead (2026-12-03),B,Baseten release
+CURSOR,BT,customer of,named by Baseten; spend undisclosed,B,counterparty_contracts.csv
+WRITER,BT,customer of,named by Baseten; spend undisclosed,B,counterparty_contracts.csv
+OPENEV,BT,customer of,named by Baseten; spend undisclosed,B,counterparty_contracts.csv
+CANVA,BT,customer of,named by Baseten; spend undisclosed,B,counterparty_contracts.csv
+DDOG,BT,customer of,named by Baseten; spend undisclosed,B,counterparty_contracts.csv
+HUBS,BT,customer of,named by Baseten; spend undisclosed,B,counterparty_contracts.csv
+COIN,BT,customer of,named by Baseten; spend undisclosed,B,counterparty_contracts.csv
+NOTION,BT,customer of,named by Baseten; spend undisclosed,B,counterparty_contracts.csv
+CG,BT,customer of,named in Baseten Series G post 2026-12-03,B,Baseten blog
+CG,EXA,acquired,"Windsurf IP/brand/remaining staff, 2025-07-14; ~$250M (two TechCrunch sources, C); >$100M cash left in entity (C)",B/C,Cognition blog; TechCrunch
+GCP,EXA,licenses,"~$2.4B non-exclusive license + hires (2025-07-11); paid to Windsurf investors/employees, not to Cognition",C,Bloomberg/TechCrunch
+CG,CORRIDOR,acquired,terms undisclosed,B,counterparty_contracts.csv
+CG,POKE,acquired,terms undisclosed,B,counterparty_contracts.csv
+CG,TIERZERO,acquired,terms undisclosed,B,counterparty_contracts.csv
+CG,DIOXUS,acquired,terms undisclosed,B,counterparty_contracts.csv
+CG,CG-UK,probably owns,UNVERIFIED (name only),F,Companies House 17126240
+CRWV,CG,supplies,"training, RL and inference; first production Vera Rubin NVL72 workloads; 'thousands of GPUs'",A/B,counterparty_contracts.csv
+NBIS,CG,supplies,first at-scale Vera Rubin clusters; customer advisory board,A,counterparty_contracts.csv
+CBRS,CG,supplies,capacity agreement(s) Q2-2026; fast tiers of SWE models,A/B,counterparty_contracts.csv
+FW,CG,supplies,free tier of SWE-1.6,B,counterparty_contracts.csv
+AWS,CG,supplies,multi-year SCA; new agreement Q3-2026,A/B,counterparty_contracts.csv
+ANTH,CG,supplies,frontier model API supplier; cut Windsurf capacity 2025-06,B,counterparty_contracts.csv
+OAI,CG,supplies,frontier model API supplier,B,counterparty_contracts.csv
+MOON,CG,supplies,Kimi K2.7/K3 base models for SWE-1.7/SWE-2,B,counterparty_contracts.csv
+TML,CG,supplies,Inkling-Small base for SWE-2 Flash,B,counterparty_contracts.csv
+BT,CG,supplies,Cognition named as Baseten customer (workload undisclosed),B,Baseten blog 2026-12-03
+RVI,CG,invests,"Series E 37,679 shares for $7,999,998 (2026-09-04) => $212.32/share",A,RVI N-CSR
+IAF,CG,invests,"14,129 shares valued $212.07 (Level 2) at 2026-09-30",A,fund filing
+FF,CG,invests,"Series A (2024-03), Series B (2024-04), Series C (2025-09), Dec-2026 round co-lead",B/C,evidence.csv
+LUX,CG,invests,~$4B round (2025-03) and Series D (2026-05) leads,B/C,evidence.csv
+8VC,CG,invests,~$4B round (2025-03) and Series D (2026-05) leads,B/C,evidence.csv
+GC,CG,invests,Series D lead (2026-05); Dec-2026 co-lead,B,evidence.csv
+A16Z,CG,invests,"Series E leads (2026-09, $48B)",B,evidence.csv
+ACCEL,CG,invests,"Series E leads (2026-09, $48B)",B,evidence.csv
+LSVP,CG,invests,Dec-2026 round ($78B) co-leads,B,evidence.csv
+KV,CG,invests,Dec-2026 round ($78B) co-leads,B,evidence.csv
+AVENIR,CG,invests,Dec-2026 round ($78B) co-leads,B,evidence.csv
+CITI,CG,customer of,"Devin across 14,000 engineers (company claim)",B,counterparty_contracts.csv
+GS,CG,customer of,"Devin deployment (CIO, CNBC 2025-07)",B,counterparty_contracts.csv
+MBG,CG,customer of,expanded partnership 2026-04-27,B,counterparty_contracts.csv
+USAF,CG,customer of,"$74,908 purchase order (only direct federal award)",A,counterparty_contracts.csv
+INFY,CG,partners,"partnership 2026-01 (the 100,000-engineer quote is about Cursor, not Cognition)",A,counterparty_contracts.csv
+CTSH,CG,partners,partnership 8-K 2026-02; Windsurf used internally,A,counterparty_contracts.csv
+MDB,CG,partners,Devin for MongoDB Modernizations; MCP integration,A,counterparty_contracts.csv
+DAVA,CG,partners,strategic partnership,A,counterparty_contracts.csv
+CARAH,CG,partners,government aggregator,B,counterparty_contracts.csv

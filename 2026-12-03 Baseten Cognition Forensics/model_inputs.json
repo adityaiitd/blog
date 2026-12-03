@@ -1,0 +1,918 @@
+{
+ "Baseten": {
+  "valuation": {
+   "value": 30000000000.0,
+   "note": "Series G 2026-12-03: $3B in two tranches at $26B and $30B (company/Bloomberg, B/C). Headline $30B; blended ~$28B."
+  },
+  "scalars": {
+   "haircut": {
+    "low": 0.15,
+    "base": 0.05,
+    "high": 0.0,
+    "unit": "%",
+    "class": "E",
+    "note": "Run-rate -> recognized revenue. Anchors use The Information's definition (prior month revenue x12), so small haircut; bear case covers gross-vs-net booking of marketplace / Foundry / model-lab revenue share.",
+    "key": true
+   },
+   "loaded_cost": {
+    "low": 380000.0,
+    "base": 330000.0,
+    "high": 300000.0,
+    "unit": "USD",
+    "class": "E",
+    "note": "Cash cost per head per year (salary, benefits, payroll tax, T&E, recruiting) for SF/NYC AI-infra staff."
+   },
+   "sbc_per_head": {
+    "low": 400000.0,
+    "base": 250000.0,
+    "high": 150000.0,
+    "unit": "USD",
+    "class": "E",
+    "note": "Non-cash; valuation rose ~15x in 15 months, so grant-date fair values are high."
+   },
+   "nonpayroll_opex_pct": {
+    "low": 0.1,
+    "base": 0.06,
+    "high": 0.04,
+    "unit": "%",
+    "class": "E",
+    "note": "Software, marketing programs, legal, rent (NYC sublease ~$0.9M/yr is A), insurance; % of revenue."
+   },
+   "capex_pct": {
+    "low": 0.15,
+    "base": 0.08,
+    "high": 0.04,
+    "unit": "%",
+    "class": "E",
+    "note": "Self-built 'basemetal' clusters (job posts 2026-11, B) add owned-hardware capex; earlier years asset-light. Owned capacity would also lower COGS (not modelled - conservative)."
+   },
+   "wc_pct": {
+    "low": -0.1,
+    "base": -0.05,
+    "high": 0.0,
+    "unit": "%",
+    "class": "E",
+    "note": "Net prepayments per $ of run-rate growth. CEO (May-2026, C): new B200 capacity needs 3-5 yr contracts with 20-30% TCV prepaid -> net supplier prepayments.",
+    "key": true
+   },
+   "interest_yield": {
+    "low": 0.035,
+    "base": 0.04,
+    "high": 0.045,
+    "unit": "%",
+    "class": "E",
+    "note": "Yield on cash (Baseten held ~$386M in an HSBC government money-market fund, Feb-2026, D)."
+   },
+   "opening_cash": {
+    "low": 12000000.0,
+    "base": 12000000.0,
+    "high": 12000000.0,
+    "unit": "USD",
+    "class": "E",
+    "note": "Cash at Jan-2024 before the $40M Series B; ~$20M raised 2019-22 (company blog, B)."
+   },
+   "payroll_rd": {
+    "low": 0.6,
+    "base": 0.6,
+    "high": 0.6,
+    "unit": "%",
+    "class": "E",
+    "note": "Share of payroll in R&D."
+   },
+   "payroll_sm": {
+    "low": 0.25,
+    "base": 0.25,
+    "high": 0.25,
+    "unit": "%",
+    "class": "E",
+    "note": "Share of payroll in S&M (rest G&A)."
+   }
+  },
+  "rr": [
+   {
+    "month": "2024-01",
+    "low": 4000000.0,
+    "base": 5000000.0,
+    "high": 6000000.0,
+    "class": "C",
+    "note": "Forbes 2024-03-04 (via SiliconANGLE): revenue in the 'mid single-digit millions' for 2023; treated as the Jan-2024 run-rate."
+   },
+   {
+    "month": "2025-03",
+    "low": 25000000.0,
+    "base": 30000000.0,
+    "high": 35000000.0,
+    "class": "D",
+    "note": "The Information 2026-05-26: end-Q1-2026 run-rate ~20x March 2025 -> ~$30M."
+   },
+   {
+    "month": "2025-12",
+    "low": 180000000.0,
+    "base": 200000000.0,
+    "high": 220000000.0,
+    "class": "C",
+    "note": "The Information 2026-05-26 (via PYMNTS): ~$200M at the start of Q1 2026; definition = prior month revenue x12.",
+    "key": true
+   },
+   {
+    "month": "2026-03",
+    "low": 540000000.0,
+    "base": 600000000.0,
+    "high": 660000000.0,
+    "class": "C",
+    "note": "The Information 2026-05-26: ~$600M at end of Q1 2026. Sacra's $600M repeats this source (not independent).",
+    "key": true
+   },
+   {
+    "month": "2026-05",
+    "low": 750000000.0,
+    "base": 900000000.0,
+    "high": 1100000000.0,
+    "class": "D/E",
+    "note": "Series F release 2026-06-22 (B): revenue ~20x y/y; applied to modelled May/Jun-2025 base of ~$45-57M. Pre-Series-F level for the 3x claim.",
+    "key": true
+   },
+   {
+    "month": "2026-11",
+    "low": 2000000000.0,
+    "base": 2700000000.0,
+    "high": 3500000000.0,
+    "class": "D/E",
+    "note": "Series G 2026-12-03 (B): 'ARR 3x since our last fundraise'. Lower bound 3 x $600M = $1.8B. No absolute figure disclosed.",
+    "key": true
+   },
+   {
+    "month": "2027-12",
+    "low": 4000000000.0,
+    "base": 6500000000.0,
+    "high": 10000000000.0,
+    "class": "E",
+    "note": "Projection. Fleet 'will more than double over the next six months' (job post 2026-11-25, B); capacity-constrained (529 Overloaded from 2026-12-03, B); concentration risk caps bear case.",
+    "key": true
+   }
+  ],
+  "gm": [
+   {
+    "month": "2024-01",
+    "low": 0.25,
+    "base": 0.35,
+    "high": 0.5,
+    "class": "E",
+    "note": "No disclosure. GPU resale + software at small scale."
+   },
+   {
+    "month": "2025-06",
+    "low": 0.25,
+    "base": 0.35,
+    "high": 0.45,
+    "class": "E",
+    "note": "No disclosure."
+   },
+   {
+    "month": "2026-03",
+    "low": 0.15,
+    "base": 0.25,
+    "high": 0.35,
+    "class": "E",
+    "note": "Unit economics (D): WhiteFiber B300 at $4.51/GPU-hr vs B200 list $9.98; see GPU_Unit_Econ.",
+    "key": true
+   },
+   {
+    "month": "2026-09",
+    "low": 0.12,
+    "base": 0.2,
+    "high": 0.3,
+    "class": "E",
+    "note": "GPU_Unit_Econ base ~19%. Unverified rumor (F, not an anchor): 17% latest quarter, guidance cut 30%->20%.",
+    "key": true
+   },
+   {
+    "month": "2027-12",
+    "low": 0.15,
+    "base": 0.28,
+    "high": 0.4,
+    "class": "E",
+    "note": "Owned 'basemetal' clusters and custom-model mix could lift margin; price competition could cap it.",
+    "key": true
+   }
+  ],
+  "hc": [
+   {
+    "month": "2024-01",
+    "low": 22,
+    "base": 22,
+    "high": 22,
+    "class": "E",
+    "note": "Interpolated toward Sep-2024."
+   },
+   {
+    "month": "2024-09",
+    "low": 30,
+    "base": 30,
+    "high": 30,
+    "class": "B",
+    "note": "CEO on TBPN (auto-transcript): ~30 employees."
+   },
+   {
+    "month": "2025-02",
+    "low": 55,
+    "base": 55,
+    "high": 55,
+    "class": "B",
+    "note": "CNBC 2025-02-19: ~60; press release: 50."
+   },
+   {
+    "month": "2025-09",
+    "low": 104,
+    "base": 104,
+    "high": 104,
+    "class": "B",
+    "note": "CEO on TBPN 2025-09: 104."
+   },
+   {
+    "month": "2026-02",
+    "low": 200,
+    "base": 200,
+    "high": 200,
+    "class": "E",
+    "note": "Contrary Research (Feb-2026): ~200."
+   },
+   {
+    "month": "2026-06",
+    "low": 403,
+    "base": 403,
+    "high": 403,
+    "class": "E",
+    "note": "Revelio Labs estimate (Jun-2026): 403."
+   },
+   {
+    "month": "2026-12",
+    "low": 600,
+    "base": 600,
+    "high": 600,
+    "class": "B/E",
+    "note": "Series F release: plans to triple headcount in 2026 (~200 -> ~600)."
+   },
+   {
+    "month": "2027-12",
+    "low": 1000,
+    "base": 1100,
+    "high": 1300,
+    "class": "E",
+    "note": "Projection."
+   }
+  ],
+  "rd_compute": [
+   {
+    "month": "2024-01",
+    "low": 100000.0,
+    "base": 100000.0,
+    "high": 100000.0,
+    "class": "E",
+    "note": "Internal research / benchmarking compute, USD per month."
+   },
+   {
+    "month": "2025-06",
+    "low": 1500000.0,
+    "base": 1000000.0,
+    "high": 700000.0,
+    "class": "E",
+    "note": "Training product launch (May-2025); Applied Research team."
+   },
+   {
+    "month": "2026-06",
+    "low": 6000000.0,
+    "base": 4000000.0,
+    "high": 3000000.0,
+    "class": "E",
+    "note": "Parsed (RL post-training) team acquired Dec-2025."
+   },
+   {
+    "month": "2027-12",
+    "low": 15000000.0,
+    "base": 10000000.0,
+    "high": 7000000.0,
+    "class": "E",
+    "note": "Projection."
+   }
+  ],
+  "financing": [
+   {
+    "month": "2024-03",
+    "amount": 40000000.0,
+    "class": "B",
+    "note": "Series B $40M (IVP, Spark), 2024-03-04."
+   },
+   {
+    "month": "2025-02",
+    "amount": 75000000.0,
+    "class": "B",
+    "note": "Series C $75M, 2025-02-19 (valuation $825M, C)."
+   },
+   {
+    "month": "2025-09",
+    "amount": 150000000.0,
+    "class": "B",
+    "note": "Series D $150M (BOND), 2025-09-05 (valuation $2.15B, C)."
+   },
+   {
+    "month": "2026-01",
+    "amount": 300000000.0,
+    "class": "B",
+    "note": "Series E $300M at $5B (IVP, CapitalG; NVIDIA reportedly $150M, C)."
+   },
+   {
+    "month": "2026-06",
+    "amount": 1096448855,
+    "class": "A",
+    "note": "Series F: Form D (2026-06-30) total sold $1,096,448,855 of $1,499,995,892 offered; first sale 2026-06-15."
+   },
+   {
+    "month": "2026-09",
+    "amount": 403547037,
+    "class": "E",
+    "note": "Remaining Form D offering amount; timing of second tranche assumed (no D/A filing found)."
+   },
+   {
+    "month": "2026-12",
+    "amount": 3000000000.0,
+    "class": "B/E",
+    "note": "Series G $3B announced 2026-12-03 (two tranches, $26B/$30B). Amount B; assumed fully primary and funded in Dec-2026 (E)."
+   }
+  ],
+  "acq_cash": [
+   {
+    "month": "2025-12",
+    "amount": 10000000.0,
+    "class": "E",
+    "note": "Parsed acquisition (announced 2025-12-10, B); price undisclosed - assumption."
+   },
+   {
+    "month": "2026-02",
+    "amount": 5000000.0,
+    "class": "E",
+    "note": "Inferless acquihire (2026-02); price undisclosed - assumption."
+   },
+   {
+    "month": "2026-09",
+    "amount": 15000000.0,
+    "class": "E",
+    "note": "Blaxel acquisition (2026-09-10); price undisclosed - assumption."
+   }
+  ]
+ },
+ "Cognition": {
+  "valuation": {
+   "value": 78000000000.0,
+   "note": "2026-12-03: >$3B at $78B (company blog B; Bloomberg C: valuation includes new money)."
+  },
+  "scalars": {
+   "haircut": {
+    "low": 0.2,
+    "base": 0.1,
+    "high": 0.03,
+    "unit": "%",
+    "class": "E",
+    "note": "Company 'revenue run-rate' is undefined; likely includes contracted enterprise ARR and annualized usage at a peak month. Haircut converts to recognized revenue.",
+    "key": true
+   },
+   "loaded_cost": {
+    "low": 420000.0,
+    "base": 350000.0,
+    "high": 300000.0,
+    "unit": "USD",
+    "class": "E",
+    "note": "Cash cost per head per year (SF), incl. Windsurf retention cash."
+   },
+   "sbc_per_head": {
+    "low": 500000.0,
+    "base": 350000.0,
+    "high": 200000.0,
+    "unit": "USD",
+    "class": "E",
+    "note": "Non-cash; valuation $10.2B -> $78B in 15 months; Windsurf staff received accelerated vesting (B)."
+   },
+   "nonpayroll_opex_pct": {
+    "low": 0.25,
+    "base": 0.15,
+    "high": 0.1,
+    "unit": "%",
+    "class": "E",
+    "note": "Enterprise S&M, marketing, free-tier and promotional credits (e.g. 0x-credit launches), G&A; % of revenue.",
+    "key": true
+   },
+   "capex_pct": {
+    "low": 0.02,
+    "base": 0.01,
+    "high": 0.005,
+    "unit": "%",
+    "class": "E",
+    "note": "Compute is leased (CoreWeave, Nebius, AWS, Cerebras) - asset-light."
+   },
+   "wc_pct": {
+    "low": 0.0,
+    "base": 0.05,
+    "high": 0.12,
+    "unit": "%",
+    "class": "E",
+    "note": "Net customer prepayments (enterprise annual prepay / committed credits) per $ of run-rate growth. Kept small: Devin moved to usage-based ACU pricing; calibrated so 2026 burn respects the reported 'up to $800M' (C).",
+    "key": true
+   },
+   "interest_yield": {
+    "low": 0.035,
+    "base": 0.04,
+    "high": 0.045,
+    "unit": "%",
+    "class": "E",
+    "note": "Yield on cash."
+   },
+   "opening_cash": {
+    "low": 5000000.0,
+    "base": 5000000.0,
+    "high": 5000000.0,
+    "unit": "USD",
+    "class": "E",
+    "note": "Cash at Jan-2024 before the $21M Series A (no disclosure)."
+   },
+   "payroll_rd": {
+    "low": 0.6,
+    "base": 0.6,
+    "high": 0.6,
+    "unit": "%",
+    "class": "E",
+    "note": "Share of payroll in R&D."
+   },
+   "payroll_sm": {
+    "low": 0.25,
+    "base": 0.25,
+    "high": 0.25,
+    "unit": "%",
+    "class": "E",
+    "note": "Share of payroll in S&M (rest G&A)."
+   }
+  },
+  "rr": [
+   {
+    "month": "2024-08",
+    "low": 50000.0,
+    "base": 50000.0,
+    "high": 50000.0,
+    "class": "E",
+    "note": "Pre-revenue placeholder; first dollar of revenue 2024-09-20 (CEO via Dealroom, B)."
+   },
+   {
+    "month": "2024-09",
+    "low": 1000000.0,
+    "base": 1000000.0,
+    "high": 1000000.0,
+    "class": "B",
+    "note": "Company: $1M ARR in Sep-2024 (Devin GA Dec-2024)."
+   },
+   {
+    "month": "2025-06",
+    "low": 73000000.0,
+    "base": 73000000.0,
+    "high": 73000000.0,
+    "class": "B",
+    "note": "Company: Devin $73M ARR in Jun-2025 (Devin only)."
+   },
+   {
+    "month": "2025-07",
+    "low": 150000000.0,
+    "base": 155000000.0,
+    "high": 165000000.0,
+    "class": "D",
+    "note": "Devin ~$73-80M + Windsurf $82M ARR at acquisition 2025-07-14 (B)."
+   },
+   {
+    "month": "2025-12",
+    "low": 203000000.0,
+    "base": 250000000.0,
+    "high": 280000000.0,
+    "class": "E/F",
+    "note": "Sacra estimate $203M end-2025 (E) vs '$280M at start of 2026' (aggregator, F). Conflicting.",
+    "key": true
+   },
+   {
+    "month": "2026-05",
+    "low": 492000000.0,
+    "base": 492000000.0,
+    "high": 492000000.0,
+    "class": "B",
+    "note": "Company 2026-05-27: $492M run-rate."
+   },
+   {
+    "month": "2026-07",
+    "low": 500000000.0,
+    "base": 550000000.0,
+    "high": 650000000.0,
+    "class": "B/E",
+    "note": "Company 2026-07-14: '$500M+' (floor)."
+   },
+   {
+    "month": "2026-08",
+    "low": 850000000.0,
+    "base": 875000000.0,
+    "high": 900000000.0,
+    "class": "C/B",
+    "note": "~$900M in Aug-2026 (The Information via aggregators, C); 'almost $900M' at 2026-09-08 (company, B)."
+   },
+   {
+    "month": "2026-09",
+    "low": 1000000000.0,
+    "base": 1000000000.0,
+    "high": 1000000000.0,
+    "class": "B",
+    "note": "Company: crossed $1B run-rate (blog 2026-09-25; CEO says 2026-09-16)."
+   },
+   {
+    "month": "2026-10",
+    "low": 850000000.0,
+    "base": 950000000.0,
+    "high": 1000000000.0,
+    "class": "E",
+    "note": "Usage pricing cut 30-40% ~2026-09-28 (B); CEO: 'revenue dropped at first' (B)."
+   },
+   {
+    "month": "2026-11",
+    "low": 1400000000.0,
+    "base": 1400000000.0,
+    "high": 1400000000.0,
+    "class": "B",
+    "note": "Company 2026-12-03: 'over $1.4B' run-rate.",
+    "key": true
+   },
+   {
+    "month": "2027-01",
+    "low": 1500000000.0,
+    "base": 1600000000.0,
+    "high": 1700000000.0,
+    "class": "B (projection)",
+    "note": "CEO expects ~$1.6B by end-Jan-2027 (via Dealroom) - projection, not observation."
+   },
+   {
+    "month": "2027-12",
+    "low": 2400000000.0,
+    "base": 3500000000.0,
+    "high": 5000000000.0,
+    "class": "C (projection)/E",
+    "note": "Internal forecast '$4-5B in 2027' (as reported, Aug-2026); base haircut for forecast optimism and post-price-cut growth.",
+    "key": true
+   }
+  ],
+  "gm": [
+   {
+    "month": "2024-09",
+    "low": 0.0,
+    "base": 0.2,
+    "high": 0.4,
+    "class": "E",
+    "note": "Devin at launch: heavy third-party LLM API usage."
+   },
+   {
+    "month": "2025-06",
+    "low": 0.05,
+    "base": 0.25,
+    "high": 0.4,
+    "class": "E",
+    "note": "Devin only."
+   },
+   {
+    "month": "2025-08",
+    "low": -0.2,
+    "base": 0.0,
+    "high": 0.15,
+    "class": "E",
+    "note": "Windsurf merged: pre-deal gross margins 'very negative' (TechCrunch, C).",
+    "key": true
+   },
+   {
+    "month": "2026-06",
+    "low": 0.2,
+    "base": 0.35,
+    "high": 0.45,
+    "class": "E",
+    "note": "Enterprise GM ~50% excl. training (aggregator, F - not an anchor); blended lower with self-serve; own SWE models on Cerebras/Fireworks/CoreWeave.",
+    "key": true
+   },
+   {
+    "month": "2026-10",
+    "low": 0.15,
+    "base": 0.3,
+    "high": 0.45,
+    "class": "E",
+    "note": "Usage price cut 30-40% (B) partly offset by own-model serving and Vera Rubin throughput (CoreWeave: 4.8x, A).",
+    "key": true
+   },
+   {
+    "month": "2027-12",
+    "low": 0.25,
+    "base": 0.45,
+    "high": 0.6,
+    "class": "E",
+    "note": "Projection.",
+    "key": true
+   }
+  ],
+  "hc": [
+   {
+    "month": "2024-01",
+    "low": 12,
+    "base": 12,
+    "high": 12,
+    "class": "E",
+    "note": "Founding team (no disclosure)."
+   },
+   {
+    "month": "2024-06",
+    "low": 25,
+    "base": 25,
+    "high": 25,
+    "class": "E",
+    "note": "No disclosure."
+   },
+   {
+    "month": "2025-06",
+    "low": 44,
+    "base": 44,
+    "high": 44,
+    "class": "B",
+    "note": "Company: 'grew from 44 to 350 people' since the merger (2026-07-14)."
+   },
+   {
+    "month": "2025-08",
+    "low": 200,
+    "base": 200,
+    "high": 200,
+    "class": "C/E",
+    "note": "44 + ~200 Windsurf staff - ~30 laid off; 9-month buyouts offered (The Information via secondary, C). Net of buyout takers unknown."
+   },
+   {
+    "month": "2026-07",
+    "low": 350,
+    "base": 350,
+    "high": 350,
+    "class": "B",
+    "note": "Company 2026-07-14: 350 people."
+   },
+   {
+    "month": "2026-11",
+    "low": 500,
+    "base": 500,
+    "high": 500,
+    "class": "B",
+    "note": "CEO (Invest Like the Best, via Dealroom): ~500 people."
+   },
+   {
+    "month": "2027-12",
+    "low": 900,
+    "base": 1000,
+    "high": 1300,
+    "class": "E",
+    "note": "Projection."
+   }
+  ],
+  "rd_compute": [
+   {
+    "month": "2024-01",
+    "low": 300000.0,
+    "base": 300000.0,
+    "high": 300000.0,
+    "class": "E",
+    "note": "Training/research compute, USD per month."
+   },
+   {
+    "month": "2025-06",
+    "low": 3000000.0,
+    "base": 2000000.0,
+    "high": 1500000.0,
+    "class": "E",
+    "note": "SWE-1 family post-training (Windsurf trained SWE-1.5 on 'thousands of GB200' from Jun-2025, B)."
+   },
+   {
+    "month": "2025-12",
+    "low": 28000000.0,
+    "base": 20000000.0,
+    "high": 14000000.0,
+    "class": "E",
+    "note": "CoreWeave bridge capacity -> 'thousands of GPUs' within 9 months (A/B)."
+   },
+   {
+    "month": "2026-06",
+    "low": 65000000.0,
+    "base": 50000000.0,
+    "high": 35000000.0,
+    "class": "E",
+    "note": "Leased NVIDIA cluster 'costs hundreds of millions of dollars annually' (The Information via TechCrunch, C).",
+    "key": true
+   },
+   {
+    "month": "2026-12",
+    "low": 80000000.0,
+    "base": 60000000.0,
+    "high": 45000000.0,
+    "class": "E",
+    "note": "Calibrated: base 2026 cash burn ~$0.5-0.6B, bear ~$0.8B (reported 'could push total cash burn to $800M', C).",
+    "key": true
+   },
+   {
+    "month": "2027-12",
+    "low": 130000000.0,
+    "base": 90000000.0,
+    "high": 60000000.0,
+    "class": "E",
+    "note": "SWE-2 line on Kimi K3 (2.8T) bases; Vera Rubin clusters (CoreWeave, Nebius)."
+   }
+  ],
+  "financing": [
+   {
+    "month": "2024-03",
+    "amount": 21000000.0,
+    "class": "B",
+    "note": "Series A $21M (Founders Fund), 2024-03-12."
+   },
+   {
+    "month": "2024-04",
+    "amount": 175000000.0,
+    "class": "C",
+    "note": "Series B $175M at $2B (The Information 2024-04-24; NPM series data C)."
+   },
+   {
+    "month": "2025-03",
+    "amount": 200000000.0,
+    "class": "E",
+    "note": "Round at ~$4B led by Lux/8VC: 'hundreds of millions' (Bloomberg, C); amount undisclosed and absent from NPM series data -> $200M assumption."
+   },
+   {
+    "month": "2025-09",
+    "amount": 400000000.0,
+    "class": "B",
+    "note": "Series C 'over $400M' at $10.2B post (company)."
+   },
+   {
+    "month": "2026-05",
+    "amount": 1000000000.0,
+    "class": "B",
+    "note": "Series D 'over $1B' at $26B post (company 2026-05-27)."
+   },
+   {
+    "month": "2026-09",
+    "amount": 2000000000.0,
+    "class": "B",
+    "note": "Series E 'over $2B' at $48B (company 2026-09-08); RVI bought Series E at $212.32/share 2026-09-04 (A)."
+   },
+   {
+    "month": "2026-12",
+    "amount": 3000000000.0,
+    "class": "B/E",
+    "note": "'Over $3B' at $78B (company 2026-12-03). Assumed fully primary and funded in Dec-2026 (E)."
+   }
+  ],
+  "acq_cash": [
+   {
+    "month": "2025-07",
+    "amount": 0,
+    "class": "E",
+    "note": "Windsurf: price undisclosed; ~$250M per two TechCrunch sources (C) with >$100M cash left in the entity (C); consideration mix unknown -> modelled as net-zero cash (stock deal plus acquired cash)."
+   },
+   {
+    "month": "2026-07",
+    "amount": 25000000.0,
+    "class": "E",
+    "note": "Interaction Co. (Poke) 2026-07-23 and TierZero 2026-07-20; terms undisclosed - assumption."
+   },
+   {
+    "month": "2026-10",
+    "amount": 25000000.0,
+    "class": "E",
+    "note": "Dioxus (2026-09-10) and Corridor (2026-10-28); terms undisclosed - assumption."
+   }
+  ]
+ },
+ "_scale": {
+  "Baseten": [
+   {
+    "label": "$5B - bear",
+    "revenue": 5000000000.0,
+    "gm": 0.2,
+    "opex_pct": 0.18,
+    "sbc_pct": 0.06,
+    "note": "GPU-resale economics persist (WhiteFiber $4.51/hr cost vs ~$6.5/hr realized). Opex ~1,500 heads x $350k (~10.5%) + non-payroll 5% + research compute 2.5%."
+   },
+   {
+    "label": "$5B - base",
+    "revenue": 5000000000.0,
+    "gm": 0.3,
+    "opex_pct": 0.17,
+    "sbc_pct": 0.06,
+    "note": "Mix shift to owned clusters (depreciation would sit in COGS) and software (Model APIs, Training, Grid)."
+   },
+   {
+    "label": "$5B - bull",
+    "revenue": 5000000000.0,
+    "gm": 0.45,
+    "opex_pct": 0.15,
+    "sbc_pct": 0.05,
+    "note": "Software-like margin on custom-model inference; pricing power on fast tiers."
+   },
+   {
+    "label": "$10B - bear",
+    "revenue": 10000000000.0,
+    "gm": 0.2,
+    "opex_pct": 0.12,
+    "sbc_pct": 0.04,
+    "note": "Scale leverage on people; margin still capped by GPU cost."
+   },
+   {
+    "label": "$10B - base",
+    "revenue": 10000000000.0,
+    "gm": 0.3,
+    "opex_pct": 0.11,
+    "sbc_pct": 0.04,
+    "note": "~2,500 heads x $380k (~9.5%) + non-payroll/research 1.5%."
+   },
+   {
+    "label": "$10B - bull",
+    "revenue": 10000000000.0,
+    "gm": 0.45,
+    "opex_pct": 0.1,
+    "sbc_pct": 0.035,
+    "note": "Comparable to mature infrastructure software with owned hardware."
+   }
+  ],
+  "Cognition": [
+   {
+    "label": "Dec-2026 run-rate, with model training",
+    "revenue": 1260000000.0,
+    "gm": 0.3,
+    "opex_pct": 0.78,
+    "sbc_pct": 0.14,
+    "note": "Annualized Dec-2026: $1.4B run-rate less 10% haircut. Opex = people ~$175M (14%) + non-payroll 15% + training compute ~$600M/yr (~48%). E."
+   },
+   {
+    "label": "Dec-2026 run-rate, ex model training",
+    "revenue": 1260000000.0,
+    "gm": 0.3,
+    "opex_pct": 0.3,
+    "sbc_pct": 0.14,
+    "note": "Same, without discretionary training/research compute (product business on bought or open models)."
+   },
+   {
+    "label": "$5B - base, with training",
+    "revenue": 5000000000.0,
+    "gm": 0.45,
+    "opex_pct": 0.48,
+    "sbc_pct": 0.07,
+    "note": "Training compute ~$1.0B/yr (20%) + people/S&M/G&A 28%."
+   },
+   {
+    "label": "$5B - base, ex training",
+    "revenue": 5000000000.0,
+    "gm": 0.45,
+    "opex_pct": 0.28,
+    "sbc_pct": 0.07,
+    "note": "Without proprietary model development; COGS would rise if frontier APIs replace own models (bear GM)."
+   },
+   {
+    "label": "$5B - bear, ex training",
+    "revenue": 5000000000.0,
+    "gm": 0.25,
+    "opex_pct": 0.3,
+    "sbc_pct": 0.08,
+    "note": "Reliance on third-party frontier APIs (Anthropic/OpenAI margins stacked) - cf. Windsurf's 'very negative' pre-deal GM."
+   },
+   {
+    "label": "$10B - base, with training",
+    "revenue": 10000000000.0,
+    "gm": 0.5,
+    "opex_pct": 0.37,
+    "sbc_pct": 0.05,
+    "note": "Training compute ~$1.5B/yr (15%) + opex 22%."
+   },
+   {
+    "label": "$10B - base, ex training",
+    "revenue": 10000000000.0,
+    "gm": 0.5,
+    "opex_pct": 0.22,
+    "sbc_pct": 0.05,
+    "note": "Mature enterprise-software opex ratio."
+   },
+   {
+    "label": "$10B - bull, ex training",
+    "revenue": 10000000000.0,
+    "gm": 0.65,
+    "opex_pct": 0.2,
+    "sbc_pct": 0.04,
+    "note": "Own efficient models served on owned/leased capacity at scale."
+   }
+  ]
+ },
+ "_gpu": {
+  "cost_per_hr": 4.51,
+  "other_cost_per_hr": 0.35,
+  "list_price": 9.98,
+  "discount": 0.35,
+  "utilization": 0.92,
+  "gpus": 2360
+ }
+}

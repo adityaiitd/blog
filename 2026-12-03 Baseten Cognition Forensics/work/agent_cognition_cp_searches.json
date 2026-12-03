@@ -1,0 +1,191 @@
+{
+  "websearch_calls_used": 21,
+  "websearch_budget": 25,
+  "searches": [
+    {
+      "n": 1,
+      "tool": "WebSearch",
+      "query": "Google Windsurf $2.4 billion licensing deal Varun Mohan investors payout employees Cognition",
+      "purpose": "Google deal terms / who got paid",
+      "key_result": "TechCrunch 2025-08-01: ~$1.2B investors / ~$1.2B ~40 hires; Cognition terms undisclosed",
+      "date": "2026-12-03"
+    },
+    {
+      "n": 2,
+      "tool": "WebSearch",
+      "query": "Windsurf Anthropic cut off Claude 3.x model access June 2025 capacity",
+      "purpose": "Anthropic access loss",
+      "key_result": "Windsurf statement 2025-06-03 (devin.ai/blog/anthropic-models); Kaplan comments",
+      "date": "2026-12-03"
+    },
+    {
+      "n": 3,
+      "tool": "WebSearch",
+      "query": "Cerebras Cognition SWE-1.5 partnership press release",
+      "purpose": "Cerebras serving terms",
+      "key_result": "No standalone PR; Cerebras customer spotlight (May 2026)",
+      "date": "2026-12-03"
+    },
+    {
+      "n": 4,
+      "tool": "WebSearch",
+      "query": "Nebius Cognition Vera Rubin contract billion deal Devin compute",
+      "purpose": "Nebius deal size",
+      "key_result": "Nothing Cognition-specific; Meta $27B deal only",
+      "date": "2026-12-03"
+    },
+    {
+      "n": 5,
+      "tool": "WebSearch",
+      "query": "Goldman Sachs Devin Marco Argenti hundreds thousands of Devins hybrid workforce",
+      "purpose": "Goldman scale",
+      "key_result": "Fortune/CNBC July 2025: hundreds, maybe thousands; ~12,000 engineers",
+      "date": "2026-12-03"
+    },
+    {
+      "n": 6,
+      "tool": "WebSearch",
+      "query": "Cognition offers buyouts Windsurf employees after acquisition",
+      "purpose": "Windsurf retention/buyouts",
+      "key_result": "The Information (paywalled) via secondaries: ~30 layoffs, 9-month buyouts to ~200 staff",
+      "date": "2026-12-03"
+    },
+    {
+      "n": 7,
+      "tool": "WebSearch",
+      "query": "Citi Devin rollout developers Cognition agentic AI Citigroup engineers",
+      "purpose": "Citi seats",
+      "key_result": "American Banker 2025-07-14; Citi perspective 2026-09-22; conflicting 40k vs 14k claims",
+      "date": "2026-12-03"
+    },
+    {
+      "n": 8,
+      "tool": "WebSearch",
+      "query": "Devin pricing Core $20 $2.25 per ACU Team $500 250 ACUs",
+      "purpose": "Devin pricing history",
+      "key_result": "TechCrunch 2025-04-03 ($2.25/ACU Core, $2/ACU Team)",
+      "date": "2026-12-03"
+    },
+    {
+      "n": 9,
+      "tool": "WebSearch",
+      "query": "Windsurf pricing change Pro $15 500 prompt credits Teams $30 Enterprise $60 per user",
+      "purpose": "Windsurf pricing history",
+      "key_result": "devin.ai/blog/pricing-v2 (2025-04-21), windsurf-pricing-plans (2026-03-18), pricing-windsurf (2024-12-06)",
+      "date": "2026-12-03"
+    },
+    {
+      "n": 10,
+      "tool": "WebSearch",
+      "query": "GSA OneGov Cognition Devin Windsurf agreement federal agencies discount",
+      "purpose": "GSA OneGov",
+      "key_result": "No Cognition OneGov deal found (Anthropic, OpenAI, CORAS, Snowflake only)",
+      "date": "2026-12-03"
+    },
+    {
+      "n": 11,
+      "tool": "WebSearch",
+      "query": "Cognition Devin gross margin inference costs Anthropic spend The Information 2026",
+      "purpose": "Model-provider spend / margins",
+      "key_result": "No Anthropic spend figure; ~50% enterprise GM in unattributed secondary",
+      "date": "2026-12-03"
+    },
+    {
+      "n": 12,
+      "tool": "WebSearch",
+      "query": "Cognition acquires Corridor security startup price TierZero Interaction Company deal value",
+      "purpose": "Acquisition prices",
+      "key_result": "All undisclosed; Poke 'low nine figures' (CryptoBriefing)",
+      "date": "2026-12-03"
+    },
+    {
+      "n": 13,
+      "tool": "WebSearch",
+      "query": "Cerebras Cognition cloud capacity agreement August 2026 Lovable value",
+      "purpose": "Cerebras contract value",
+      "key_result": "Q2-2026 release mentions agreement; no value",
+      "date": "2026-12-03"
+    },
+    {
+      "n": 14,
+      "tool": "WebSearch",
+      "query": "Nebius Cognition Devin Vera Rubin partnership announcement November 2026",
+      "purpose": "Nebius announcement",
+      "key_result": "Found CoreWeave-Cognition Vera Rubin release (2026-09-30) instead",
+      "date": "2026-12-03"
+    },
+    {
+      "n": 15,
+      "tool": "WebSearch",
+      "query": "Windsurf GPT-5 launch partner OpenAI free for paid users August 2025",
+      "purpose": "OpenAI relationship",
+      "key_result": "GPT-5/5-Codex/5.1/5.2 promos in Windsurf; no launch-partner deal confirmed",
+      "date": "2026-12-03"
+    },
+    {
+      "n": 16,
+      "tool": "WebSearch",
+      "query": "\"Fable 5\" access suspended June 12 2026 government directive",
+      "purpose": "Anthropic model-supply disruption",
+      "key_result": "Anthropic statement 2026-06-12 (export-control directive)",
+      "date": "2026-12-03"
+    },
+    {
+      "n": 17,
+      "tool": "WebSearch",
+      "query": "Cognition AI Army Navy Devin contract enterprise license 2026 Carahsoft",
+      "purpose": "Public-sector vehicles",
+      "key_result": "Carahsoft MGA partnership 2026-06-03 (SEWP V, NASPO, OMNIA)",
+      "date": "2026-12-03"
+    },
+    {
+      "n": 18,
+      "tool": "WebSearch",
+      "query": "\"Inkling-Small\" model 276B 12B active",
+      "purpose": "Identify SWE-2 Flash base model",
+      "key_result": "Thinking Machines Lab Inkling-Small (HF apache-2.0)",
+      "date": "2026-12-03"
+    },
+    {
+      "n": 19,
+      "tool": "WebSearch",
+      "query": "Cognition Microsoft partnership Devin Azure Marketplace compute",
+      "purpose": "Azure relationship",
+      "key_result": "2024 partnership; Azure Marketplace; MS customer story 2025-05-29; no commitment disclosed",
+      "date": "2026-12-03"
+    },
+    {
+      "n": 20,
+      "tool": "WebSearch",
+      "query": "The Information Cognition cash burn 2026 Windsurf revenue compute spending Devin",
+      "purpose": "Burn/compute spend",
+      "key_result": "Paywalled headline only",
+      "date": "2026-12-03"
+    },
+    {
+      "n": 21,
+      "tool": "WebSearch",
+      "query": "Cognition AI compute commitment billion GPUs CoreWeave Nebius contract reported 2026",
+      "purpose": "Compute contract $ value",
+      "key_result": "None found; CoreWeave/NVIDIA blog only",
+      "date": "2026-12-03"
+    }
+  ],
+  "other_retrieval": [
+    {
+      "tool": "USASpending API (curl, not WebSearch)",
+      "query": "recipient autocomplete + spending_by_award: 'COGNITION AI', 'Exafunction', 'Codeium', 'Windsurf', 'Devin Enterprise', 'Devin license(s)', 'Cognition Devin', 'Cognition'; contracts + IDVs 2022-2026",
+      "key_result": "1 prime award to Cognition (USAF FA864926P0105, $74,908); 4 reseller awards naming Windsurf/Codeium; total $443,628.52"
+    },
+    {
+      "tool": "EDGAR full-text search (curl, not WebSearch)",
+      "query": "'Exafunction','Codeium','Windsurf'+'Google','Cognition AI'+'Anthropic','SWE-1.5','Cognition' by CIK (Cerebras, Nebius, CoreWeave, Alphabet, Anthropic, SpaceX, Nscale) and by form (8-K/6-K/10-Q/10-K/S-1)",
+      "key_result": "New A-class hits: CoreWeave 8-Ks (2026-02-26, 2026-04-09, 2026-08-11, 2026-11-10), Cerebras Q2-2026 8-K, Nebius Q2-2026 6-K, Cognizant 10-K, Endava 6-K; Anthropic S-1/424B4 do not name Cognition"
+    },
+    {
+      "tool": "WebFetch (not WebSearch)",
+      "query": "cognition.com/blog index + ~35 posts; devin.ai pricing/blog; docs.devin.ai; cerebras.ai spotlight; coreweave.com news/blog; press.aboutamazon.com; microsoft.com customer story; carahsoft.com; anthropic.com; huggingface.co (Kimi K2/K2.7/K3, Inkling-Small licenses); techcrunch; finance.yahoo; americanbanker; citigroup.com; forkast; cryptobriefing",
+      "key_result": "See counterparties/pricing files; web.archive.org unreachable through proxy (no historical pricing snapshots)"
+    }
+  ]
+}

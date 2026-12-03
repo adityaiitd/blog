@@ -1,0 +1,2 @@
+{"filters":{"keywords":["Cognition"],"time_period":[{"start_date":"2022-01-01","end_date":"2026-12-31"}],"award_type_codes":["A","B","C","D"]},
+"fields":["Award ID","Recipient Name","Start Date","Award Amount","Description","Awarding Agency","Awarding Sub Agency","generated_internal_id"],"page":1,"limit":40,"sort":"Award Amount","order":"desc","subawards":false}

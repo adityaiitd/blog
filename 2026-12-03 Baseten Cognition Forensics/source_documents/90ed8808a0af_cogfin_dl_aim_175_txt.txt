@@ -1,0 +1,50 @@
+Six Months Old Cognition Labs Raises $175 Mn from Founders Fund at $2 Bn ValuationSkip to content
+Subscribe
+SubscribeSign In
+Six Months Old Cognition Labs Raises $175 Mn from Founders Fund at $2 Bn Valuation
+Listen2 minShare
+Article complete
+AI News
+Six Months Old Cognition Labs Raises $175 Mn from Founders Fund at $2 Bn Valuation
+The six-month-old company, which recently launched an AI-powered coding assistant called Devin, is now valued at $2 billion.
+K L KrithikaPublished 24 Apr 2024Updated 25 Nov 2024
+Follow
+Listen2 minShareSaveText sizeMedium
+Follow AIMPreferred SourceGoogle NewsWhatsAppTelegram
+Key takeaways
+Cognition Labs raises $175 million, achieving a $2 billion valuation in just six months.
+Launch of AI-powered coding assistant Devin demonstrates significant potential in automating software development.
+Devin's performance surpasses previous models, achieving 13.86% accuracy in unassisted issue resolution.
+Founders Fund's investment follows a rapid valuation increase from $350 million to $2 billion.
+Skepticism around Devin's capabilities exists despite its promising results in software engineering tasks.
+Takeaways drafted with AI from the article text.
+San Francisco-based AI startup Cognition Labs has raised $175 million in a funding round led by Founders Fund, according to a report by The Information. The six-month-old company, which recently launched an AI-powered coding assistant called Devin, is now valued at $2 billion.
+With this latest fund, the company is most likely to use it to fuel further development, alongside enhancing its product.
+Cognition's latest funding comes just a month after Founders Fund led the startup's Series A round at a $350 million valuation. The rapid increase in valuation is in line with the growing interest in AI-powered tools that can assist or even automate software development tasks.
+Devin, Cognition's AI software engineer, was shown to handle entire development projects independently, potentially reducing the need for human developers on certain tasks. The tool's launch in March went viral on social media, but some users on social media questioned the company's claims about Devin's capabilities.
+Despite the skepticism surrounding Devin's launch, the AI coding assistant has shown promising results. According to the SWE-Bench benchmark, which evaluates AI models on software engineering tasks, Devin achieved a 13.86% accuracy in resolving issues unassisted, surpassing the previous best model's 1.96% unassisted accuracy.
+The company, founded in November 2023 by coding wizards, Scott Wu, Walden Yan, and Steven Hao, is one of several players in the growing field of AI-assisted software development. Unlike their competitors, GitHub Copilot, Amazon Code Whisperer or Replit which assist developers by providing code snippets and recommendations, Devin works as an agent and handles the entire projects independently.
+The company had previously turned down offers that would have valued it at $1 billion, according to sources familiar with the matter. This trend of AI startups attracting massive investments is evident in other recent funding rounds.
+Perplexity, an AI search startup challenging Google Search, also secured funding of $63 million at a billion dollar valuation this week. Similarly, Mistral, a French AI startup founded just over a year ago, reached a $2 billion valuation in December.
+Get the next big AI story the minute we publish it.
+Notify mePublished 24 Apr 2024Updated 25 Nov 2024
+Spotted an error? Tell our editors. Read our editorial standards and corrections.
+From AIM · Cypher 2027India's flagship AI conferenceThree days with the people building AI in India. 15–17 September 2027.See Cypher 2027 →Selling to AI teams? Put your brand in front of the 5M+ people who read AIM every month. Plan a campaign →
+Follow AIMPreferred SourceGoogle NewsWhatsAppTelegram
+More in this story
+Fund Raising · 5 storiesFollow
+8 Jan 2024GalaxEye Space Secures $6.5 Million in Funding Round Led by Mela Ventures and Speciale Invest
+24 Apr 2024You are here: Six Months Old Cognition Labs Raises $175 Mn from Founders Fund at $2 Bn Valuation
+29 Apr 2024Azim Premji Investment Firm to Invest Portion of $10 Billion Fund in AI, Says CIO
+15 Jul 2024UptimeAI Secures $14 Million in Series A Funding to Revolutionise Manufacturing with AI
+22 Oct 2024CrewAI Secures $18 Million Funding and Launches Enterprise Cloud Platform for AI Agents
+KAbout the authorK L Krithika
+Contributor
+Follow KAll stories
+Belamy · DailyThe day’s AI news, before your first meeting.
+Subscribe
+Related
+Koo, India's Twitter Rival, Succumbs to Funding Winter
+7 Mar 2024
+Cohere Reaches $5.5 Billion Valuation in Latest Funding Round
+22 Jul 2024

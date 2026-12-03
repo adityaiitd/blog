@@ -88,7 +88,10 @@ def build(inputs: dict, mc_summary: dict[str, pd.DataFrame], evidence: pd.DataFr
         ("Recognized revenue (month) = run-rate / 12 x (1 - haircut). Run-rate claims are NOT annual revenue.", BLACK),
         ("Gross margin, headcount and training compute: linear interpolation between dated anchors.", BLACK),
         ("EBITDA here excludes stock-based comp (cash view). Operating income = EBITDA - SBC - D&A.", BLACK),
-        ("Cash = prior cash + primary equity + EBITDA + interest - capex - cash acquisitions. Working capital not modelled.", BLACK),
+        ("Cash = prior cash + primary equity + EBITDA + interest + working capital - capex - cash acquisitions.", BLACK),
+        ("Working capital = wc_pct x change in run-rate (+ = net customer prepayments; - = net prepayments to GPU suppliers).", BLACK),
+        ("Scenario columns: Low = bear case (lower revenue/margin, higher costs), High = bull case. Not statistical bounds.", BLACK),
+        ("Calibration sheet compares model outputs with the dated evidence they must respect.", BLACK),
         ("Evidence classes: A primary filing; B company/exec statement; C credible reporting of non-public data;", BLACK),
         ("   D calculated from verified data; E modelled estimate; F unverified.", BLACK),
         ("MonteCarlo sheet holds static outputs of model.py (10,000 iterations); re-run model.py to refresh.", BLACK),
@@ -130,7 +133,7 @@ def build(inputs: dict, mc_summary: dict[str, pd.DataFrame], evidence: pd.DataFr
         row += 1
         # scalars
         hdr_row = row
-        for j, lab in enumerate(["Parameter", "Unit", "Low", "Base", "High", "Selected", "Class", "Source / rationale"], 1):
+        for j, lab in enumerate(["Parameter", "Unit", "Low (bear)", "Base", "High (bull)", "Selected", "Class", "Source / rationale"], 1):
             c = wa.cell(row=hdr_row, column=j, value=lab)
             c.font = HEAD
             c.fill = HEADFILL
@@ -159,7 +162,7 @@ def build(inputs: dict, mc_summary: dict[str, pd.DataFrame], evidence: pd.DataFr
             wa.cell(row=row, column=1, value=label).font = BOLD
             wa.cell(row=row, column=1).fill = SUBFILL
             row += 1
-            for j, lab in enumerate(["Month", "Month idx", "Low", "Base", "High", "Selected", "Class", "Source / rationale"], 1):
+            for j, lab in enumerate(["Month", "Month idx", "Low (bear)", "Base", "High (bull)", "Selected", "Class", "Source / rationale"], 1):
                 c = wa.cell(row=row, column=j, value=lab)
                 c.font = HEAD
                 c.fill = HEADFILL
@@ -184,7 +187,7 @@ def build(inputs: dict, mc_summary: dict[str, pd.DataFrame], evidence: pd.DataFr
             refs[comp][tab] = (f"Assumptions!$B${start}:$B${end}", f"Assumptions!$F${start}:$F${end}")
             row += 1
         # cash events
-        for tab, label in [("financing", "Primary equity financing (cash in)"), ("acq_cash", "Cash paid for acquisitions")]:
+        for tab, label in [("financing", "Primary equity financing (cash in; same in all scenarios)"), ("acq_cash", "Cash paid for acquisitions (same in all scenarios)")]:
             wa.cell(row=row, column=1, value=label).font = BOLD
             wa.cell(row=row, column=1).fill = SUBFILL
             row += 1
@@ -214,7 +217,7 @@ def build(inputs: dict, mc_summary: dict[str, pd.DataFrame], evidence: pd.DataFr
             "COGS", "Headcount", "Payroll (cash)", "SBC (non-cash)", "Non-payroll opex", "Training/research compute",
             "R&D (cash)", "S&M (cash)", "G&A (cash)", "Total opex (cash)", "EBITDA (pre-SBC)", "Capex", "D&A",
             "Operating income", "Equity raised", "Acquisitions (cash)", "Interest income", "Net income",
-            "Operating cash flow", "Free cash flow", "Cash (end of month)"]
+            "Working capital", "Operating cash flow", "Free cash flow", "Cash (end of month)"]
     L = {name: get_column_letter(i) for i, name in enumerate(cols, start=1)}
 
     def interp(xr, yr, m, log=True):
@@ -268,7 +271,9 @@ def build(inputs: dict, mc_summary: dict[str, pd.DataFrame], evidence: pd.DataFr
             prev_cash = r["opening_cash"] if i == 0 else f"{L['Cash (end of month)']}{rr_ - 1}"
             f["Interest income"] = f"=MAX({prev_cash},0)*{r['interest_yield']}/12"
             f["Net income"] = f"={L['Operating income']}{rr_}+{L['Interest income']}{rr_}"
-            f["Operating cash flow"] = f"={L['EBITDA (pre-SBC)']}{rr_}+{L['Interest income']}{rr_}"
+            RRc = L["Run-rate (annualized)"]
+            f["Working capital"] = "=0" if i == 0 else f"={r['wc_pct']}*({RRc}{rr_}-{RRc}{rr_ - 1})"
+            f["Operating cash flow"] = f"={L['EBITDA (pre-SBC)']}{rr_}+{L['Interest income']}{rr_}+{L['Working capital']}{rr_}"
             f["Free cash flow"] = f"={L['Operating cash flow']}{rr_}-{L['Capex']}{rr_}"
             f["Cash (end of month)"] = (f"={prev_cash}+{L['Equity raised']}{rr_}+{L['Free cash flow']}{rr_}"
                                         f"-{L['Acquisitions (cash)']}{rr_}")
@@ -294,7 +299,7 @@ def build(inputs: dict, mc_summary: dict[str, pd.DataFrame], evidence: pd.DataFr
     years = ["2024", "2025", "2026", "2027"]
     flow_rows = ["Recognized revenue", "COGS", "Gross profit", "Payroll (cash)", "SBC (non-cash)", "R&D (cash)",
                  "S&M (cash)", "G&A (cash)", "Training/research compute", "Total opex (cash)", "EBITDA (pre-SBC)",
-                 "D&A", "Operating income", "Interest income", "Net income", "Operating cash flow", "Capex",
+                 "D&A", "Operating income", "Interest income", "Net income", "Working capital", "Operating cash flow", "Capex",
                  "Free cash flow", "Equity raised", "Acquisitions (cash)"]
     row = 4
     for comp in companies:
@@ -495,9 +500,76 @@ def build(inputs: dict, mc_summary: dict[str, pd.DataFrame], evidence: pd.DataFr
             for j, v in enumerate(rec.values, start=2):
                 c = mc.cell(row=row, column=j, value=float(v))
                 c.font = BLUE
-                c.number_format = PCT if name.startswith("gm") else USD
+                c.number_format = PCT if name.startswith("gm") else ('0.0' if name.startswith("runway") else USD)
             row += 1
         row += 2
+
+    # ------------------------------------------------------------ Calibration
+    cb = wb.create_sheet("Calibration")
+    cb["A1"] = "Calibration: model outputs vs dated evidence (live formulas; change the scenario on Assumptions!C3)"
+    cb["A1"].font = TITLE
+    hdr(cb, 3, ["Company", "Check", "Evidence (class)", "Evidence value", "Model value", "Test", "Result"],
+        [11, 62, 58, 16, 16, 10, 16])
+
+    def mref(comp, col, idx):
+        sheet, fr, lr, LL = refs[comp]["monthly"]
+        return f"{sheet}!{LL[col]}{fr + idx}"
+
+    def msum(comp, col, i0, i1):
+        sheet, fr, lr, LL = refs[comp]["monthly"]
+        return f"SUM({sheet}!{LL[col]}{fr + i0}:{LL[col]}{fr + i1})"
+
+    checks = []
+    if "Baseten" in refs:
+        checks += [
+            ("Baseten", "Cash at end of Jan-2026 >= cash held in one HSBC money-market fund (Feb-1-2026)",
+             "D: 9.38% x $4,116.9M class net assets (HSBC 497 / N-MFP3)", 386_161_054, "=" + mref("Baseten", "Cash (end of month)", 24), ">="),
+            ("Baseten", "Calendar-2026 recognized revenue > $1B",
+             "B-: Sarah Guo (investor/director), No Priors, May-2026", 1_000_000_000, "=" + msum("Baseten", "Recognized revenue", 24, 35), ">="),
+            ("Baseten", "FY Feb-2024..Jan-2025 revenue vs '6x prior fiscal year' on a ~$5M base",
+             "B: CEO to CNBC Feb-2025 (6x); C: Forbes ~$5M 2023", 30_000_000, "=" + msum("Baseten", "Recognized revenue", 1, 12), "ratio"),
+            ("Baseten", "Run-rate growth Sep-2024 -> Sep-2025 (x)", "B: Fortune Sep-2025 '10x'", 10,
+             "=" + mref("Baseten", "Run-rate (annualized)", 20) + "/" + mref("Baseten", "Run-rate (annualized)", 8), "ratio"),
+            ("Baseten", "Run-rate growth Jun-2025 -> Jun-2026 (x)", "B: Series F release '~20x y/y'", 20,
+             "=" + mref("Baseten", "Run-rate (annualized)", 29) + "/" + mref("Baseten", "Run-rate (annualized)", 17), "ratio"),
+            ("Baseten", "Run-rate growth Apr-2025 -> Apr-2026 (x)", "B-: No Priors May-2026 '30x in the last 12 months'", 30,
+             "=" + mref("Baseten", "Run-rate (annualized)", 27) + "/" + mref("Baseten", "Run-rate (annualized)", 15), "ratio"),
+            ("Baseten", "Run-rate growth May-2026 -> Nov-2026 (x)", "B: Series G 'ARR 3x since our last fundraise'", 3,
+             "=" + mref("Baseten", "Run-rate (annualized)", 34) + "/" + mref("Baseten", "Run-rate (annualized)", 28), "ratio"),
+        ]
+    if "Cognition" in refs:
+        checks += [
+            ("Cognition", "Cumulative free cash flow Jan-2024..Sep-2025 vs 'total net burn under $20M across the company's entire history'",
+             "B: Cognition blog 2025-09-08 (self-reported)", -20_000_000, "=" + msum("Cognition", "Free cash flow", 0, 20), ">="),
+            ("Cognition", "2026 free cash flow vs 'could push total cash burn to $800 million this year'",
+             "C: The Information 2026-08-27 via TechCrunch (projection)", -800_000_000, "=" + msum("Cognition", "Free cash flow", 24, 35), ">="),
+            ("Cognition", "Q2-2026 free cash flow vs 'burned roughly $200 million in Q2 2026'",
+             "F: single unattributed aggregator", -200_000_000, "=" + msum("Cognition", "Free cash flow", 27, 29), "ratio"),
+            ("Cognition", "Nov-2026 run-rate vs 'over $1.4B' (2026-12-03)", "B: company blog", 1_400_000_000,
+             "=" + mref("Cognition", "Run-rate (annualized)", 34), ">="),
+            ("Cognition", "2026 recognized revenue / Dec-2026 exit run-rate", "D: arithmetic - shows how far a run-rate overstates trailing revenue", 1,
+             "=" + msum("Cognition", "Recognized revenue", 24, 35) + "/" + mref("Cognition", "Run-rate (annualized)", 35), "info"),
+        ]
+    for i, (comp, lab, evd, val, fml, test) in enumerate(checks, start=4):
+        cb.cell(row=i, column=1, value=comp).font = BLACK
+        cb.cell(row=i, column=2, value=lab).font = BLACK
+        cb.cell(row=i, column=3, value=evd).font = BLACK
+        c = cb.cell(row=i, column=4, value=val)
+        c.font = BLUE
+        c.number_format = USD if abs(val) > 1000 else "0.0x"
+        c = cb.cell(row=i, column=5, value=fml)
+        c.font = GREEN
+        c.number_format = USD if abs(val) > 1000 else "0.0x"
+        cb.cell(row=i, column=6, value=test).font = BLACK
+        if test == ">=":
+            res = f'=IF(E{i}>=D{i},"consistent","INCONSISTENT")'
+        elif test == "ratio":
+            res = f'=IF(D{i}=0,"n/a",IF(AND(E{i}/D{i}>=0.67,E{i}/D{i}<=1.5),"consistent",IF(E{i}/D{i}<0.67,"model LOWER","model HIGHER")))'
+        else:
+            res = '="info"'
+        cb.cell(row=i, column=7, value=res).font = BLACK
+    cb.cell(row=len(checks) + 6, column=1,
+            value="'ratio' test: consistent if model/evidence is within 0.67x-1.5x (growth multiples and podcast figures are approximate).").font = BLACK
 
     # --------------------------------------------------------------- Evidence
     ev = wb.create_sheet("Evidence")

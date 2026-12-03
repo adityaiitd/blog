@@ -10,8 +10,9 @@ Method (identical logic is written as live formulas into financial_model.xlsx):
   * Opex = headcount x fully loaded cash cost / 12 + non-payroll opex (% of revenue)
            + discretionary model-training compute (Cognition) / R&D compute (Baseten).
   * SBC is shown separately (non-cash), so EBITDA (pre-SBC) and GAAP-like operating income differ.
-  * Cash: opening cash + primary financing - operating burn - capex + interest income
-          (+ customer prepayments / - supplier prepayments where evidenced).
+  * Working capital: change in net prepayments = wc_pct x change in run-rate (positive = customers
+    prepay more than the company prepays suppliers; negative = net supplier prepayments).
+  * Cash: opening cash + primary financing + EBITDA + interest + working capital - capex - acquisitions.
 Every input that is not source-backed is a labeled assumption with a low/base/high range.
 """
 from __future__ import annotations
@@ -63,6 +64,7 @@ class Scenario:
     acq_cash: list[tuple[str, float]] = field(default_factory=list)  # cash paid for acquisitions
     interest_yield: float = 0.04
     payroll_split: tuple[float, float, float] = (0.6, 0.25, 0.15)  # R&D, S&M, G&A
+    wc_pct: float = 0.0                    # net prepayment balance change per $ of run-rate change
 
 
 def run(s: Scenario) -> pd.DataFrame:
@@ -91,22 +93,23 @@ def run(s: Scenario) -> pd.DataFrame:
     acq = np.zeros(n)
     for m, v in s.acq_cash:
         acq[mi(m)] += v
+    wc = np.concatenate([[0.0], np.diff(rr)]) * s.wc_pct
     cash = np.zeros(n)
     interest = np.zeros(n)
     c = s.opening_cash
     for i in range(n):
         interest[i] = max(c, 0) * s.interest_yield / 12
-        c = c + fin[i] + ebitda[i] + interest[i] - capex[i] - acq[i]
+        c = c + fin[i] + ebitda[i] + interest[i] + wc[i] - capex[i] - acq[i]
         cash[i] = c
     net_income = op_inc + interest
-    ocf = ebitda + interest
+    ocf = ebitda + interest + wc
     fcf = ocf - capex
     df = pd.DataFrame({
         "month": MONTHS.astype(str), "run_rate": rr, "revenue": rev, "cogs": cogs, "gross_profit": gp,
         "gross_margin": gm, "headcount": hc, "payroll_cash": payroll, "sbc": sbc, "rd": rd, "sm": sm,
         "ga": ga, "rd_compute": rdc, "opex_cash": opex_cash, "ebitda": ebitda, "da": da,
         "operating_income": op_inc, "interest": interest, "net_income": net_income,
-        "ocf": ocf, "capex": capex, "fcf": fcf, "financing": fin, "acquisitions": acq, "cash": cash,
+        "working_capital": wc, "ocf": ocf, "capex": capex, "fcf": fcf, "financing": fin, "acquisitions": acq, "cash": cash,
     })
     return df
 
@@ -115,8 +118,8 @@ def annual(df: pd.DataFrame) -> pd.DataFrame:
     d = df.copy()
     d["year"] = d["month"].str[:4]
     flows = ["revenue", "cogs", "gross_profit", "payroll_cash", "sbc", "rd", "sm", "ga", "rd_compute",
-             "opex_cash", "ebitda", "da", "operating_income", "interest", "net_income", "ocf", "capex",
-             "fcf", "financing", "acquisitions"]
+             "opex_cash", "ebitda", "da", "operating_income", "interest", "net_income", "working_capital",
+             "ocf", "capex", "fcf", "financing", "acquisitions"]
     a = d.groupby("year")[flows].sum()
     a["exit_run_rate"] = d.groupby("year")["run_rate"].last()
     a["gross_margin"] = a["gross_profit"] / a["revenue"]
@@ -150,26 +153,40 @@ def monte_carlo(scen: dict[str, Scenario], n: int = 10_000, seed: int = 7,
         return res
 
     scal = {k: tri(rng, getattr(lo, k), getattr(ba, k), getattr(hi, k), n)
-            for k in ["loaded_cost", "sbc_per_head", "nonpayroll_opex_pct", "capex_pct", "haircut"]}
+            for k in ["loaded_cost", "sbc_per_head", "nonpayroll_opex_pct", "capex_pct", "haircut", "wc_pct"]}
     for i in range(n):
         s = Scenario(
             rr=anchor_draw("rr", i), gm=anchor_draw("gm", i), hc=anchor_draw("hc", i),
             loaded_cost=scal["loaded_cost"][i], sbc_per_head=scal["sbc_per_head"][i],
             nonpayroll_opex_pct=scal["nonpayroll_opex_pct"][i], rd_compute=anchor_draw("rd_compute", i),
             capex_pct=scal["capex_pct"][i], haircut=scal["haircut"][i], financing=ba.financing,
-            opening_cash=ba.opening_cash, acq_cash=ba.acq_cash,
+            opening_cash=ba.opening_cash, acq_cash=ba.acq_cash, interest_yield=ba.interest_yield,
+            payroll_split=ba.payroll_split, wc_pct=scal["wc_pct"][i],
         )
-        a = annual(run(s))
-        out.append({
-            "rev_2025": a.loc["2025", "revenue"], "rev_2026": a.loc["2026", "revenue"],
-            "rev_2027": a.loc["2027", "revenue"], "exit_rr_2026": a.loc["2026", "exit_run_rate"],
-            "gp_2026": a.loc["2026", "gross_profit"], "gm_2026": a.loc["2026", "gross_margin"],
-            "ebitda_2026": a.loc["2026", "ebitda"], "opinc_2026": a.loc["2026", "operating_income"],
-            "ni_2026": a.loc["2026", "net_income"], "fcf_2026": a.loc["2026", "fcf"],
-            "fcf_2027": a.loc["2027", "fcf"], "ye_cash_2026": a.loc["2026", "ye_cash"],
-            "ye_cash_2027": a.loc["2027", "ye_cash"],
-        })
+        out.append(metrics(run(s)))
     return pd.DataFrame(out)
+
+
+def metrics(df: pd.DataFrame) -> dict:
+    """Headline outputs used in the comparison table (one dict per run)."""
+    a = annual(df)
+    dec26 = df[df.month == "2026-12"].iloc[0]
+    burn_dec26 = -dec26["fcf"]
+    return {
+        "rev_2024": a.loc["2024", "revenue"], "rev_2025": a.loc["2025", "revenue"],
+        "rev_2026": a.loc["2026", "revenue"], "rev_2027": a.loc["2027", "revenue"],
+        "exit_rr_2026": a.loc["2026", "exit_run_rate"], "exit_rr_2027": a.loc["2027", "exit_run_rate"],
+        "gp_2026": a.loc["2026", "gross_profit"], "gm_2026": a.loc["2026", "gross_margin"],
+        "gm_2027": a.loc["2027", "gross_margin"],
+        "opex_cash_2026": a.loc["2026", "opex_cash"], "sbc_2026": a.loc["2026", "sbc"],
+        "ebitda_2026": a.loc["2026", "ebitda"], "opinc_2026": a.loc["2026", "operating_income"],
+        "ni_2026": a.loc["2026", "net_income"], "ni_2027": a.loc["2027", "net_income"],
+        "ocf_2026": a.loc["2026", "ocf"], "capex_2026": a.loc["2026", "capex"],
+        "fcf_2026": a.loc["2026", "fcf"], "fcf_2027": a.loc["2027", "fcf"],
+        "burn_monthly_avg_2026": -a.loc["2026", "fcf"] / 12, "burn_dec_2026": burn_dec26,
+        "ye_cash_2026": a.loc["2026", "ye_cash"], "ye_cash_2027": a.loc["2027", "ye_cash"],
+        "runway_months_dec26": (dec26["cash"] / burn_dec26) if burn_dec26 > 0 else np.inf,
+    }
 
 
 def summarize_mc(mc: pd.DataFrame) -> pd.DataFrame:
@@ -177,3 +194,85 @@ def summarize_mc(mc: pd.DataFrame) -> pd.DataFrame:
     q.columns = ["p05", "p25", "p50", "p75", "p95"]
     q["mean"] = mc.mean()
     return q
+
+
+# --------------------------------------------------------------------------------------
+# Driver: model_inputs.json -> scenarios, Monte Carlo, revenue_history.csv, summaries
+# --------------------------------------------------------------------------------------
+def scenario_from_inputs(spec: dict, which: str) -> Scenario:
+    sc = {k: v[which] for k, v in spec["scalars"].items()}
+    anc = lambda tab: [(a["month"], float(a[which])) for a in spec[tab]]
+    return Scenario(
+        rr=anc("rr"), gm=anc("gm"), hc=anc("hc"), rd_compute=anc("rd_compute"),
+        loaded_cost=sc["loaded_cost"], sbc_per_head=sc["sbc_per_head"],
+        nonpayroll_opex_pct=sc["nonpayroll_opex_pct"], capex_pct=sc["capex_pct"], haircut=sc["haircut"],
+        financing=[(e["month"], float(e["amount"])) for e in spec.get("financing", [])],
+        acq_cash=[(e["month"], float(e["amount"])) for e in spec.get("acq_cash", [])],
+        opening_cash=sc["opening_cash"], interest_yield=sc["interest_yield"],
+        payroll_split=(sc["payroll_rd"], sc["payroll_sm"], 1 - sc["payroll_rd"] - sc["payroll_sm"]),
+        wc_pct=sc["wc_pct"],
+    )
+
+
+def revenue_history(comp: str, spec: dict, runs: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """Monthly + quarterly run-rate and recognized revenue, flagging observed vs interpolated months."""
+    obs = {a["month"]: a for a in spec["rr"]}
+    rows = []
+    for i, m in enumerate(MONTHS.astype(str)):
+        a = obs.get(m)
+        rows.append({
+            "company": comp, "period_type": "month", "period": m,
+            "run_rate_low": runs["low"].run_rate[i], "run_rate_base": runs["base"].run_rate[i],
+            "run_rate_high": runs["high"].run_rate[i],
+            "recognized_revenue_low": runs["low"].revenue[i], "recognized_revenue_base": runs["base"].revenue[i],
+            "recognized_revenue_high": runs["high"].revenue[i],
+            "run_rate_status": ("anchor: " + a["class"]) if a else "interpolated (E)",
+            "anchor_note": a["note"] if a else "",
+            "recognized_revenue_status": "modelled (E): run-rate/12 x (1 - haircut); no recognized revenue is public",
+        })
+    df = pd.DataFrame(rows)
+    df["q"] = pd.PeriodIndex(df.period, freq="M").asfreq("Q").astype(str)
+    qa = df.groupby("q").agg(
+        run_rate_low=("run_rate_low", "last"), run_rate_base=("run_rate_base", "last"),
+        run_rate_high=("run_rate_high", "last"), recognized_revenue_low=("recognized_revenue_low", "sum"),
+        recognized_revenue_base=("recognized_revenue_base", "sum"),
+        recognized_revenue_high=("recognized_revenue_high", "sum"),
+        anchors=("run_rate_status", lambda x: "; ".join(v for v in x if v.startswith("anchor"))),
+    ).reset_index().rename(columns={"q": "period"})
+    qa["company"], qa["period_type"] = comp, "quarter"
+    qa["run_rate_status"] = "quarter-end month run-rate (E unless anchored)"
+    qa["anchor_note"] = qa.pop("anchors")
+    qa["recognized_revenue_status"] = "sum of modelled months (E)"
+    return pd.concat([df.drop(columns="q"), qa], ignore_index=True)
+
+
+def main() -> None:
+    inputs = json.loads((ROOT / "model_inputs.json").read_text())
+    comps = [k for k in inputs if not k.startswith("_")]
+    (ROOT / "work").mkdir(exist_ok=True)
+    hist, summary = [], {}
+    for comp in comps:
+        spec = inputs[comp]
+        scen = {w: scenario_from_inputs(spec, w) for w in SCEN}
+        runs = {w: run(s) for w, s in scen.items()}
+        for w, df in runs.items():
+            df.to_csv(ROOT / "work" / f"monthly_{comp.lower()}_{w}.csv", index=False)
+            annual(df).to_csv(ROOT / "work" / f"annual_{comp.lower()}_{w}.csv")
+        hist.append(revenue_history(comp, spec, runs))
+        mc = monte_carlo(scen, n=10_000, seed=7)
+        mc.to_csv(ROOT / "work" / f"mc_draws_{comp.lower()}.csv", index=False)
+        sm = summarize_mc(mc.replace(np.inf, np.nan))
+        sm.to_csv(ROOT / "work" / f"mc_{comp.lower()}.csv")
+        summary[comp] = {"deterministic": {w: metrics(df) for w, df in runs.items()},
+                         "monte_carlo": sm.to_dict(orient="index"),
+                         "p_cash_negative_2027": float((mc.ye_cash_2027 < 0).mean())}
+    pd.concat(hist, ignore_index=True).to_csv(ROOT / "revenue_history.csv", index=False)
+    (ROOT / "work" / "model_summary.json").write_text(json.dumps(summary, indent=1, default=float))
+    for comp in comps:
+        b = summary[comp]["deterministic"]["base"]
+        print(f"{comp}: rev2026 {b['rev_2026']/1e6:,.0f}M  gm {b['gm_2026']:.1%}  ebitda {b['ebitda_2026']/1e6:,.0f}M  "
+              f"fcf {b['fcf_2026']/1e6:,.0f}M  ye cash {b['ye_cash_2026']/1e6:,.0f}M")
+
+
+if __name__ == "__main__":
+    main()

@@ -379,7 +379,7 @@ def index() -> None:
 # --------------------------------------------------------------------------------------
 EVIDENCE_COLS = ["id", "company", "metric", "value", "unit", "as_of", "published", "source_org", "url",
                  "exact_quote", "definition_note", "methodology", "classification", "confidence",
-                 "underlying_source", "dedup_group", "status"]
+                 "underlying_source", "dedup_group", "status", "review_ref"]
 
 
 def build_tables() -> None:
@@ -404,6 +404,237 @@ def build_tables() -> None:
     df[EVIDENCE_COLS].to_csv(ROOT / "evidence.csv", index=False)
     print(f"evidence.csv: {len(df)} rows")
     log("build_evidence", rows=len(df))
+
+
+# --------------------------------------------------------------------------------------
+# Stage 6a: ingest files the research agents downloaded (hash, recover canonical URL,
+# record provenance). Text twins of an HTML file are skipped (the HTML is the original).
+# --------------------------------------------------------------------------------------
+AGENT_DL_ROOT = Path("/tmp/claude-0/s/283491293501/scratchpad")
+AGENT_DL_DIRS = ["dl", "dl_3p", "dl_bt", "dl_jobs", "dl_posts", "dl_pr", "dl_models", "dl_pricing", "dl_img",
+                 "pages", "sec", "cogfin_dl", "usa"]
+
+
+def ingest_downloads() -> None:
+    n = 0
+    for d in AGENT_DL_DIRS:
+        folder = AGENT_DL_ROOT / d
+        if not folder.exists():
+            continue
+        for f in sorted(folder.iterdir()):
+            if f.suffix in {".py"} or not f.is_file():
+                continue
+            if f.suffix == ".txt" and any((folder / (f.stem + e)).exists() for e in (".html", ".htm")):
+                continue
+            raw = f.read_bytes()
+            url = None
+            if f.suffix in {".html", ".htm", ".bin"}:
+                m = re.search(rb'<link[^>]+rel="canonical"[^>]+href="([^"]+)"', raw) or \
+                    re.search(rb'<meta[^>]+property="og:url"[^>]+content="([^"]+)"', raw)
+                if m:
+                    url = m.group(1).decode("utf-8", "ignore")
+            if not url and d == "dl_models":
+                stem = f.stem
+                url = ("https://www.baseten.co/resources/changelog/" + stem.removeprefix("resources_changelog_") + "/"
+                       if stem.startswith("resources_changelog_") else
+                       "https://www.baseten.co/blog/" + stem.removeprefix("blog_") + "/")
+            note = f"downloaded by research agent ({d}/{f.name}); URL " + ("from canonical/og tag or filename" if url else "not recoverable from file")
+            store_document(url or f"agent-download://{d}/{f.name}", raw, "research agent download",
+                           f"agent:{d}", note=note)
+            n += 1
+    print(f"ingested {n} agent-downloaded files")
+
+
+# --------------------------------------------------------------------------------------
+# Stage 6b: reviewer curation of research-agent outputs -> curated_secondary.json and
+# counterparty_contracts.csv. Every override below records a reviewer judgement and why.
+# --------------------------------------------------------------------------------------
+# (file, index) -> overrides. Classes are only ever DOWN-graded or kept; never upgraded
+# because a claim is repeated elsewhere.
+REVIEW_OVERRIDES: dict[tuple[str, int], dict] = {
+    # ---- Baseten
+    ("agent_baseten_fin", 4): {"status": "accepted - wording 'annual revenue' may be a run-rate; base for 2024 anchor"},
+    ("agent_baseten_fin", 12): {"status": "accepted - in tension with Forbes 2023 base and Mar-2025 run-rate (contradictions.md C-B2)"},
+    ("agent_baseten_fin", 24): {"dedup_group": "BT-RR-2025-12 (The Information 2026-05-26)"},
+    ("agent_baseten_fin", 25): {"dedup_group": "BT-RR-2025-12 (The Information 2026-05-26)",
+                                "status": "duplicate - Sacra repeats The Information; not independent confirmation"},
+    ("agent_baseten_fin", 36): {"dedup_group": "BT-RR-2026-03 (The Information 2026-05-26)"},
+    ("agent_baseten_fin", 37): {"dedup_group": "BT-RR-2026-03 (The Information 2026-05-26)",
+                                "status": "duplicate - Sacra repeats The Information; not independent confirmation"},
+    ("agent_baseten_fin", 18): {"dedup_group": "BT-RR-2026-03 (The Information 2026-05-26)"},
+    ("agent_baseten_fin", 28): {"dedup_group": "BT-VAL-SeriesE"},
+    ("agent_baseten_fin", 29): {"dedup_group": "BT-VAL-SeriesE"},
+    ("agent_baseten_fin", 45): {"dedup_group": "BT-VAL-SeriesF"},
+    ("agent_baseten_fin", 47): {"dedup_group": "BT-VAL-SeriesF"},
+    ("agent_baseten_fin", 48): {"dedup_group": "BT-VAL-SeriesF"},
+    ("agent_baseten_fin", 56): {"dedup_group": "BT-VAL-SeriesF"},
+    ("agent_baseten_fin", 39): {"status": "accepted - statement by investor/director (Sarah Guo, listed on Form D), not company guidance"},
+    ("agent_baseten_fin", 59): {"status": "unverified - podcast summary by AI tool"},
+    ("agent_baseten_fin", 61): {"status": "unverified rumor - anonymous Rednote post relayed on X; not used as a model anchor"},
+    ("agent_baseten_fin", 62): {"status": "unverified rumor - anonymous Rednote post relayed on X; not used as a model anchor"},
+    ("agent_baseten_fin", 63): {"status": "unverified rumor - anonymous Rednote post relayed on X"},
+    ("agent_baseten_fin", 64): {"status": "unverified rumor - anonymous Rednote post relayed on X"},
+    ("agent_baseten_fin", 65): {"status": "unverified rumor - anonymous Rednote post relayed on X"},
+    ("agent_baseten_fin", 66): {"dedup_group": "BT-SeriesG"},
+    ("agent_baseten_fin", 67): {"dedup_group": "BT-SeriesG"},
+    ("agent_baseten_fin", 68): {"dedup_group": "BT-SeriesG"},
+    ("agent_baseten_fin", 69): {"dedup_group": "BT-SeriesG"},
+    ("agent_baseten_fin", 70): {"dedup_group": "BT-SeriesG"},
+    ("agent_baseten_fin", 79): {"dedup_group": "BT-SeriesG"},
+    ("agent_baseten_fin", 71): {"dedup_group": "BT-ARR-3x"},
+    ("agent_baseten_fin", 78): {"dedup_group": "BT-ARR-3x"},
+    ("agent_baseten_fin", 80): {"status": "derived lower bound (>= $600M x 3); not a point estimate"},
+    # ---- Cognition
+    ("agent_cognition_fin", 13): {"status": "unverified - single unattributed aggregator"},
+    ("agent_cognition_fin", 20): {"status": "unverified - single unattributed aggregator; superseded by D-class sum"},
+    ("agent_cognition_fin", 36): {"dedup_group": "CG-RR-start-2026", "status": "estimate - conflicts with $280M (F)"},
+    ("agent_cognition_fin", 37): {"dedup_group": "CG-RR-start-2026", "status": "unverified - conflicts with Sacra $203M (E)"},
+    ("agent_cognition_fin", 40): {"dedup_group": "CG-RR-2026-08 (The Information 2026-08-27, via aggregator)"},
+    ("agent_cognition_fin", 42): {"dedup_group": "CG-RR-1B"},
+    ("agent_cognition_fin", 43): {"dedup_group": "CG-RR-1B"},
+    ("agent_cognition_fin", 44): {"dedup_group": "CG-RR-1B", "status": "accepted - crossing date 2026-09-16 conflicts with blog 2026-09-25"},
+    ("agent_cognition_fin", 45): {"dedup_group": "CG-RR-2026-11"},
+    ("agent_cognition_fin", 46): {"dedup_group": "CG-RR-2026-11", "status": "duplicate - Sacra repeats the company figure"},
+    ("agent_cognition_fin", 47): {"status": "projection - CEO expectation, not an observation"},
+    ("agent_cognition_fin", 48): {"classification": "F", "status": "projection - single unattributed aggregator (down-graded C->F)"},
+    ("agent_cognition_fin", 49): {"dedup_group": "CG-PROJ-4-5B", "status": "projection - internal forecast as reported; year disputed"},
+    ("agent_cognition_fin", 50): {"dedup_group": "CG-PROJ-4-5B", "status": "disputed - very likely TechCrunch misstated the year (actual run-rate >$1.4B at 2026-12-03)"},
+    ("agent_cognition_fin", 51): {"status": "calculated multiple - not a revenue estimate"},
+    ("agent_cognition_fin", 52): {"status": "calculated multiple - not a revenue estimate"},
+    ("agent_cognition_fin", 53): {"status": "calculated multiple - not a revenue estimate"},
+    ("agent_cognition_fin", 54): {"status": "company claim - unverifiable; in tension with modelled history (contradictions.md C-C4)"},
+    ("agent_cognition_fin", 55): {"dedup_group": "CG-BURN-2026 (The Information 2026-08-27)", "status": "projection ('could'), as reported"},
+    ("agent_cognition_fin", 56): {"dedup_group": "CG-BURN-2026 (The Information 2026-08-27)"},
+    ("agent_cognition_fin", 57): {"dedup_group": "CG-BURN-2026 (The Information 2026-08-27)", "status": "unverified - single unattributed aggregator"},
+    ("agent_cognition_fin", 58): {"status": "unverified - single unattributed aggregator; enterprise segment only"},
+    ("agent_cognition_fin", 69): {"status": "accepted - scope conflicts with Wu '~70 -> ~500' and ~200 Windsurf staff"},
+    ("agent_cognition_fin", 70): {"status": "accepted - scope conflicts with Wu '~70 -> ~500' and ~200 Windsurf staff"},
+    ("agent_cognition_fin", 71): {"status": "accepted - CEO via podcast summary"},
+    ("agent_cognition_fin", 72): {"status": "accepted - scope unclear"},
+    ("agent_cognition_fin", 92): {"status": "unverified rumor - see TechCrunch two-source ~$250M (counterparty_contracts)"},
+}
+
+
+def _company_label(raw: str) -> tuple[str, str]:
+    raw = raw or ""
+    if "Windsurf" in raw or "Codeium" in raw or "Exafunction" in raw:
+        return "Cognition", "[Windsurf/Codeium] "
+    if "Cognition" in raw:
+        return "Cognition", ""
+    return "Baseten", ""
+
+
+def _to_number(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def curate() -> None:
+    import pandas as pd
+    W = ROOT / "work"
+    out: list[dict] = []
+
+    def add(rec: dict, key: tuple[str, int]):
+        ov = REVIEW_OVERRIDES.get(key, {})
+        rec.update({k: v for k, v in ov.items()})
+        rec.setdefault("status", "accepted" if rec.get("classification") != "F" else "unverified")
+        rec["review_ref"] = f"{key[0]}#{key[1]}"
+        out.append(rec)
+
+    for fn in ["agent_baseten_fin", "agent_cognition_fin"]:
+        for i, r in enumerate(json.loads((W / f"{fn}.json").read_text())):
+            comp, prefix = _company_label(r.get("company"))
+            rec = {k: r.get(k) for k in ["value", "unit", "as_of", "published", "source_org", "url", "exact_quote",
+                                         "definition_note", "classification", "confidence", "underlying_source"]}
+            rec["company"], rec["metric"] = comp, prefix + str(r.get("metric"))
+            if r.get("quote_check"):
+                rec["definition_note"] = f"{rec.get('definition_note') or ''} [quote_check: {r['quote_check']}]".strip()
+            rec["methodology"] = {"A": "direct extraction (filing)", "B": "direct extraction (company/executive)",
+                                  "C": "direct extraction (reporting)", "D": "calculation from verified inputs",
+                                  "E": "third-party estimate / model", "F": "unverified"}.get(r.get("classification"), "")
+            add(rec, (fn, i))
+
+    # pricing: Baseten
+    for i, r in enumerate(json.loads((W / "agent_baseten_pricing.json").read_text())):
+        rec = {"company": "Baseten", "metric": f"price: {r.get('product')} - {r.get('sku_model')} ({r.get('price_type') or ''})",
+               "value": r.get("price"), "unit": r.get("unit"), "as_of": r.get("as_of"), "published": r.get("as_of"),
+               "source_org": "Baseten (pricing page / changelog)" if r.get("classification") == "B" else "third-party",
+               "url": r.get("url"), "exact_quote": r.get("exact_quote"), "definition_note": r.get("notes"),
+               "classification": r.get("classification"), "confidence": r.get("confidence"),
+               "methodology": "direct extraction (price card)" if r.get("classification") == "B" else "third-party tracker / calc"}
+        add(rec, ("agent_baseten_pricing", i))
+    # pricing: Cognition (company domains -> B; others -> C)
+    from urllib.parse import urlparse
+    for i, r in enumerate(json.loads((W / "agent_cognition_pricing.json").read_text())):
+        host = urlparse(str(r.get("url")).split(" ")[0]).netloc
+        cls = "B" if host.endswith(("devin.ai", "cognition.com", "cognition.ai", "windsurf.com")) else ("A" if "usaspending" in host else "C")
+        rec = {"company": "Cognition", "metric": f"price: {r.get('product')} - {r.get('plan')}", "value": r.get("price"),
+               "unit": r.get("unit"), "as_of": r.get("as_of"), "published": r.get("as_of"), "source_org": host,
+               "url": r.get("url"), "exact_quote": r.get("exact_quote"), "definition_note": r.get("notes"),
+               "classification": cls, "confidence": "high" if cls in ("A", "B") else "medium",
+               "methodology": "direct extraction (price card / award record)"}
+        add(rec, ("agent_cognition_pricing", i))
+
+    # automatic dedup groups for identical (company, metric, value) observations without an explicit group
+    seen: dict[tuple, str] = {}
+    for r in out:
+        if r.get("dedup_group"):
+            continue
+        k = (r["company"], str(r["metric"]).lower().strip(), str(r.get("value")))
+        seen.setdefault(k, f"AUTO-{len(seen) + 1:03d}")
+        r["dedup_group"] = seen[k]
+    (W / "curated_secondary.json").write_text(json.dumps(out, indent=1, default=str))
+    print(f"curated_secondary.json: {len(out)} records")
+
+    # ---------------------------------------------------------- counterparty contracts
+    rows = []
+    for i, r in enumerate(json.loads((W / "agent_baseten_infra_contracts.json").read_text())):
+        rows.append({"target": "Baseten", "counterparty": r["counterparty"], "role": r["counterparty_role"],
+                     "parent_entity": r["parent_entity"], "description": r["description"], "gpu_type": r["gpu_type"],
+                     "gpu_count": r["gpu_count"], "power_mw": r["power_mw"], "tcv_usd": r["tcv_usd"],
+                     "term_months": r["term_months"], "start_date": r["start_date"], "announced_date": r["announced_date"],
+                     "take_or_pay": r["take_or_pay"], "exact_quote": r["exact_quote"], "url": r["url"],
+                     "classification": r["classification"], "confidence": r["confidence"], "notes": r["notes"],
+                     "review_ref": f"agent_baseten_infra_contracts#{i}"})
+    for i, r in enumerate(json.loads((W / "agent_cognition_counterparties.json").read_text())):
+        term = r.get("term")
+        rows.append({"target": "Cognition", "counterparty": r["counterparty"], "role": r["role"],
+                     "parent_entity": r["parent_entity"], "description": r["description"], "gpu_type": None,
+                     "gpu_count": r.get("units"), "power_mw": None, "tcv_usd": r["contract_value_usd"],
+                     "term_months": None, "term_text": term, "start_date": r["start_date"],
+                     "announced_date": r["announced_date"], "take_or_pay": None, "exact_quote": r["exact_quote"],
+                     "url": r["url"], "classification": r["classification"], "confidence": r["confidence"],
+                     "notes": r["notes"], "review_ref": f"agent_cognition_counterparties#{i}"})
+    df = pd.DataFrame(rows)
+    # reviewer additions: modelled values where the filing gives quantity but not price (E), and
+    # an explicit flag for what enters the committed-compute total (no double counting parent/sub).
+    df["tcv_estimate_usd"] = None
+    df["annual_value_usd"] = None
+    df["value_basis"] = None
+    df["counted_in_commitment_total"] = "N"
+    df["dedup_note"] = None
+    wf1 = df.index[(df.review_ref == "agent_baseten_infra_contracts#0")][0]
+    wf2 = df.index[(df.review_ref == "agent_baseten_infra_contracts#1")][0]
+    chr_ = df.index[(df.review_ref == "agent_baseten_infra_contracts#2")][0]
+    df.loc[wf1, ["tcv_estimate_usd", "annual_value_usd", "value_basis", "counted_in_commitment_total", "dedup_note"]] = [
+        165_200_000, 165_200_000 / 3, "A: disclosed TCV / 3 years", "Y",
+        "Also in Bit Digital 10-Q (parent of WhiteFiber) - counted once"]
+    df.loc[wf2, ["tcv_estimate_usd", "annual_value_usd", "value_basis", "counted_in_commitment_total", "dedup_note"]] = [
+        round(968 * 165_200_000 / 1392), round(968 * 165_200_000 / 1392 / 3),
+        "E: 968 GPUs x order-1 price per GPU (customer identity D)", "Y",
+        "Same text in Bit Digital 10-Q - counted once; identity inferred"]
+    est_gpus = 2000
+    df.loc[chr_, ["tcv_estimate_usd", "annual_value_usd", "value_basis", "counted_in_commitment_total", "dedup_note"]] = [
+        round(est_gpus * 165_200_000 / 1392), round(est_gpus * 165_200_000 / 1392 / 3),
+        "E (low confidence): ~4 MW IT / ~1.9 kW per GPU ~ 2,000 GPUs x WhiteFiber price per GPU; conditional on ChronoScale financing", "Y",
+        "Not yet built (completion projected Q1-2027)"]
+    df.insert(0, "contract_id", [f"K{i + 1:03d}" for i in range(len(df))])
+    df.to_csv(ROOT / "counterparty_contracts.csv", index=False)
+    tot = df.loc[df.counted_in_commitment_total == "Y", "tcv_estimate_usd"].astype(float).sum()
+    print(f"counterparty_contracts.csv: {len(df)} rows; identifiable Baseten committed compute TCV ~${tot / 1e6:,.0f}M")
+    log("curate", secondary=len(out), contracts=len(df), baseten_identified_tcv=tot)
 
 
 # --------------------------------------------------------------------------------------
@@ -480,6 +711,8 @@ STAGES = {
     "counterparty": counterparty,
     "web": web,
     "index": index,
+    "ingest": ingest_downloads,
+    "curate": curate,
     "build": build_tables,
     "graph_db": graph_and_db,
     "retain": lambda: retain("/tmp/claude-0/s/283491293501/scratchpad/full_archive"),

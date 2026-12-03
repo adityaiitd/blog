@@ -260,8 +260,8 @@
   "published": "2026-12-01",
   "source_org": "Infosys 6-K (Jan/Apr 2026), Cognizant 8-K (Feb/Oct 2026), MongoDB 8-K (Sep/Dec 2026)",
   "url": "https://www.sec.gov/Archives/edgar/data/1441816/000162828026076462/mdb-103126xex991xrelease.htm",
-  "exact_quote": "MongoDB and Cognition launched Devin for MongoDB Modernizations ... Infosys ... enable over 100,000 software engineers at Infosys with agentic coding platforms",
-  "definition_note": "Channel/partner relationships; no contract values disclosed.",
+  "exact_quote": "MongoDB and Cognition launched Devin for MongoDB Modernizations ... (Infosys 6-K Apr-2026): 'Infosys and Cognition announced strategic collaboration to accelerate the AI value journey for global enterprises with advanced agentic and autonomous engineering capabilities.'",
+  "definition_note": "Channel/partner relationships; no contract values. CORRECTION: the adjacent Infosys quote about enabling 100,000+ engineers on agentic coding platforms refers to Infosys's Cursor deal, not Cognition.",
   "classification": "A",
   "confidence": "high"
  },

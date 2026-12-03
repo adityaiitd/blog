@@ -186,8 +186,8 @@
     "unit": "credits multiplier (from 1x)",
     "as_of": "2025-06-03",
     "url": "https://devin.ai/blog/anthropic-models",
-    "exact_quote": "Gemini 2.5 Pro",
-    "notes": "Per WebFetch summary: 'Gemini 2.5 Pro is discounted to 0.75x its original rate of 1x.' Exact sentence not byte-verified."
+    "exact_quote": "We will launch a promo rate for Gemini 2.5 Pro of 0.75x (originally 1x) as it is a strong alternative within Windsurf to help with this period.",
+    "notes": "Credit multiplier per prompt, not a USD price."
   },
   {
     "product": "Windsurf",

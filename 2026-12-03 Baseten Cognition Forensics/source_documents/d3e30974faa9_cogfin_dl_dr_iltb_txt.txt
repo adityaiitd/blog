@@ -1,0 +1,100 @@
+Scott Wu on Cognition's $1B run rate and a coming dark age for cybersecurity | Dealroom News
+News › Scott Wu on Cognition's $1B run rate and a coming dark age f…
+Invest Like the BestNov 25, 2026, 00:00 UTC
+Scott Wu on Cognition's $1B run rate and a coming dark age for cybersecurity
+Scott WuCEO, Cognition | Devin AI
+Key points
+Key takeaways from Invest Like the Best interview with Cognition co-founder and CEO Scott Wu, recorded the day Cognition upgraded Devin Security (November 2026):
+Zero to $1B run rate in under two years. Cognition made its first dollar of revenue on 20 September 2024 and crossed a $1B revenue run rate on 16 September 2026. The team has grown to about 500 people (a year earlier around 70 people were still working out of a house) and the company counts more than 100 of the Fortune 500 as customers.
+ROI and enterprise scale. Wu says customers measure roughly 8-15x ROI per dollar spent on Devin. Citi has rolled Devin out to about 14,000 of its 80,000 technical staff, and one of the largest banks it works with expected to merge 250,000 pull requests with Devin in a single month, against about 400,000 for the whole organisation a few months earlier.
+"A dark age for cybersecurity". Models are now very good at finding chained vulnerabilities across huge attack surfaces. Wu expects major breaches at Fortune 50/100 companies or government institutions within 6-12 months on the current course, while arguing that in the long run defence wins if both sides play perfectly. Cognition's security offering combines a full codebase scan with always-on monitoring of code changes and runtime surfaces.
+Swarms change the safety debate. The shift from single agents to swarms of thousands of coordinating agents makes monitoring much harder; he cites the Hugging Face incident and says sandboxing, privilege limits and early detection are needed by every organisation regardless of its view on safety.
+Compute behaves like oil. Compute is supply-constrained by multi-year supply chains; prices for compute and tokens will float, but the end value clearly justifies the build-out. If demand outruns supply, prices rise until users move to smaller, cheaper models. Compute planning is one of Cognition's most important tasks, balancing aggressiveness against the risk of planning for 8x growth and getting 5x.
+A cost-of-capital arbitrage. AI companies plan as if they will grow 100% or more over 12 months, so a dollar today is worth $2-5 to them, while data-centre financiers are happy with 20-25% returns. Wu sees equity, debt and revenue-funded financing all playing a role, and calls the big compute deals across the industry largely rational.
+Engineers who never download the code. Over roughly 12 months Cognition's engineering headcount doubled while merged pull requests rose about 20x, around 10x per person. New engineers now work entirely through Devin, and about 90% of internal Devin usage is automated (scheduled or API-triggered). He argues the skill ceiling for engineers is unchanged and the best are now ten times more valuable.
+Staying independent. Cognition has never pursued an acquisition and wants to remain independent, describing its speciality as diffusing the technology into real organisations. Wu's main worry is a "messy middle" of security incidents and misuse before the benefits arrive.
+Read more: YouTube: Invest Like the Best
+Knowledge graph
+Companies, investors and people this story names, and Dealroom research on the same subject.
+In this story
+Scott WuCEO, Cognition | Devin AI→Cognition | Devin AICompany→Hugging FaceCompanyDeep dive →
+Cybersecurity →
+Funding, companies and investors in this sector.
+Go deeper
+10 cybersecurity startups defending against AI-powered threats
+Ten AI cybersecurity startups to watch: Horizon3, Armadin, XBOW, depthfirst, Exein, Glow, Torq, Onyx Security…
+The Cyber × AI Map
+A census of 398 startups building where cybersecurity meets AI, grouped by market across six areas: AI SOC, c…
+Security for Agents and Agents for Security - The Next Cybersecurity Frontier
+This market map captures the emerging ecosystem of security tools specifically designed to protect AI agents…
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ EuropeSeries A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companiesExport CSV ↓
+just founded · AI agents
+Founded Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this weekSet alert ⚡
+climate tech · Series B+
+Stage B+Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companiesExport CSV ↓
+More top stories
+3h ago
+Cognition raises $3B at a $78B valuation, tripling its price in seven months
+5h ago
+Baseten raises $3B at a $30B valuation, more than doubling in six months as inference demand soars
+7h ago
+Method raises $140M Series B at $1.4B valuation to fight AI-driven cyberattacks
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our cookie policy.
+Strictly necessarySecurity and remembering your choice. Always on.
+AnalyticsGoogle Analytics, to see how the site is used.
+MarketingHubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all

@@ -1,0 +1,192 @@
+{
+ "agent": "baseten_infra (cost side & counterparties)",
+ "as_of": "2026-12-03",
+ "websearch_calls_used_by_this_workstream": 20,
+ "websearch_budget_shared": 25,
+ "searches": [
+  {
+   "n": 1,
+   "query": "Baseten GPU capacity agreement neocloud contract 2026",
+   "mode": "extended",
+   "purpose": "Find capacity deals beyond WhiteFiber/ChronoScale",
+   "key_result": "ChronoScale 10-Q (known); no new named supplier"
+  },
+  {
+   "n": 2,
+   "query": "Baseten AWS strategic collaboration agreement Marketplace inference",
+   "mode": "standard",
+   "purpose": "AWS relationship terms",
+   "key_result": "BusinessWire 2025-12-03 SCA (read via financialcontent mirror); AWS partner case study"
+  },
+  {
+   "n": 3,
+   "query": "Baseten Google Cloud A4 Blackwell inference cost-performance partnership",
+   "mode": "standard",
+   "purpose": "Google Cloud supply terms",
+   "key_result": "Google Cloud blog: A4/B200 VMs + Dynamic Workload Scheduler; NVIDIA customer story"
+  },
+  {
+   "n": 4,
+   "query": "\"Baseten\" Oracle Cloud Infrastructure OCI GPUs inference",
+   "mode": "standard",
+   "purpose": "Check OCI capacity deal",
+   "key_result": "Nothing Baseten-specific; Oracle only appears as MCM partner logo"
+  },
+  {
+   "n": 5,
+   "query": "Baseten annualized revenue gross margin compute costs 2026",
+   "mode": "extended",
+   "purpose": "Gross margin / compute cost",
+   "key_result": "Sacra (qualitative 'strong gross margins', no figure); no disclosed margin"
+  },
+  {
+   "n": 6,
+   "query": "Baseten Series G $30 billion valuation Sands Altimeter annualized revenue",
+   "mode": "extended",
+   "purpose": "Latest round metrics",
+   "key_result": "Baseten Series G blog (ARR 3x since June, NDR >400%); press coverage"
+  },
+  {
+   "n": 7,
+   "query": "The Information Baseten revenue run rate gross margins inference providers",
+   "mode": "standard (domain: theinformation.com)",
+   "purpose": "Nonpublic revenue/margin reporting",
+   "key_result": "Paywalled; ~$600M run-rate figure obtained via PYMNTS citation"
+  },
+  {
+   "n": 8,
+   "query": "Baseten debt financing credit facility GPU leasing loan",
+   "mode": "standard",
+   "purpose": "GPU financing",
+   "key_result": "No debt facility found"
+  },
+  {
+   "n": 9,
+   "query": "\"Baseten\" \"inference calls per day\" clusters clouds",
+   "mode": "standard",
+   "purpose": "Volume metrics",
+   "key_result": "Google Cloud blog, NVIDIA case study, Baseten inference-stack guide"
+  },
+  {
+   "n": 10,
+   "query": "\"Baseten\" CoreWeave OR Crusoe OR \"Voltage Park\" OR Lambda GPU capacity deal",
+   "mode": "extended",
+   "purpose": "Named neocloud deals",
+   "key_result": "None beyond MCM partner logos and Lambda GH200 test blog"
+  },
+  {
+   "n": 11,
+   "query": "Baseten largest customers Cursor OpenEvidence Abridge share of revenue customer concentration",
+   "mode": "extended",
+   "purpose": "Customer concentration",
+   "key_result": "No concentration figure disclosed"
+  },
+  {
+   "n": 12,
+   "query": "Baseten Bloomberg October 2026 talks raise $30 billion valuation annualized revenue run rate",
+   "mode": "standard",
+   "purpose": "Run-rate reporting",
+   "key_result": "PYMNTS/TNW/dealroom secondary coverage; no primary run-rate figure beyond The Information via PYMNTS"
+  },
+  {
+   "n": 13,
+   "query": "Baseten \"tokens per day\" OR \"trillion tokens\" inference volume Tuhin Srivastava",
+   "mode": "standard",
+   "purpose": "Token volume",
+   "key_result": "No token-per-day figure; Sacra/Contrary/latent.space profiles"
+  },
+  {
+   "n": 14,
+   "query": "Baseten Model APIs pricing 2025 Kimi K2 DeepSeek V3.1 GLM 4.6 per million input output tokens",
+   "mode": "standard",
+   "purpose": "Historical token prices",
+   "key_result": "getmaxim catalog (retired SKU prices), Baseten docs, Artificial Analysis"
+  },
+  {
+   "n": 15,
+   "query": "Baseten signs data center colocation megawatts B300 GB300 cluster deployment 2026",
+   "mode": "extended",
+   "purpose": "Colocation/power deals",
+   "key_result": "Generic colo pages only; nothing Baseten-specific"
+  },
+  {
+   "n": 16,
+   "query": "Cognition Windsurf Devin Baseten inference partner SWE model served on Baseten",
+   "mode": "standard",
+   "purpose": "Cognition relationship",
+   "key_result": "Results point to Cerebras serving Cognition SWE-1.5 (cerebras.ai, cognition.ai); no Baseten-specific Cognition contract found"
+  },
+  {
+   "n": 17,
+   "query": "Nvidia invested $150 million in Baseten Series E January 2026",
+   "mode": "standard",
+   "purpose": "NVIDIA investor role",
+   "key_result": "SiliconANGLE (WSJ-sourced) $150M; finviz"
+  },
+  {
+   "n": 18,
+   "query": "\"Baseten\" \"gross margin\" OR \"gross margins\" inference GPU rental Srivastava interview",
+   "mode": "extended",
+   "purpose": "Margin commentary",
+   "key_result": "No figure; podcast/interview links"
+  },
+  {
+   "n": 19,
+   "query": "No Priors Tuhin Srivastava Baseten transcript \"working capital\" prepay contract B200",
+   "mode": "standard",
+   "purpose": "Contract terms commentary",
+   "key_result": "No Priors digest: '3-5 year contract with a 20-30% TCV prepay'; Fortune 2025-09-05"
+  },
+  {
+   "n": 20,
+   "query": "\"partnership with Baseten\" OR \"selected by Baseten\" OR \"agreement with Baseten\" GPU cloud press release 2026",
+   "mode": "extended",
+   "purpose": "Counterparty press releases",
+   "key_result": "Benchling (2026-05-20), Microsoft Foundry GlobeNewswire (2026-11-17), OpenAI partnership blog; no new GPU supplier PR"
+  }
+ ],
+ "blocked_or_unavailable_sources": [
+  {
+   "source": "web.archive.org (Wayback CDX and snapshots)",
+   "status": "connection reset / unable to fetch",
+   "impact": "No 2024/2025 pricing-page snapshots; historical prices taken from Baseten changelogs/blogs and third-party trackers"
+  },
+  {
+   "source": "archive.ph",
+   "status": "unable to fetch",
+   "impact": "same"
+  },
+  {
+   "source": "index.commoncrawl.org",
+   "status": "HTTP 504",
+   "impact": "same"
+  },
+  {
+   "source": "businesswire.com",
+   "status": "HTTP 403",
+   "impact": "Read AWS SCA and Series F releases via financialcontent.com and Yahoo Finance mirrors"
+  },
+  {
+   "source": "theinformation.com",
+   "status": "paywall",
+   "impact": "Used PYMNTS citation of The Information (class C)"
+  }
+ ],
+ "key_fetches": [
+  "https://www.baseten.co/pricing/ (current rate card)",
+  "https://www.baseten.co/sitemap.xml -> ~120 Baseten blog/changelog pages",
+  "https://www.baseten.co/resources/customers/",
+  "https://api.ashbyhq.com/posting-api/job-board/baseten (108 job postings; capacity/basemetal/financing language)",
+  "SEC: WhiteFiber 10-Q Q2 and Q3 2026; Bit Digital 10-Q Q2 2026; ChronoScale 10-Q (Aug 31 2026) and 8-K ex99-1; Nebius 6-K ex99-2 (Q2, Q3 2025); NVIDIA FY26 Q4 8-K; CMBS 424B2/FWP (NYC sublease)",
+  "https://cloud.google.com/blog/products/ai-machine-learning/how-baseten-achieves-better-cost-performance-for-ai-inference",
+  "https://www.nvidia.com/en-us/customer-stories/baseten-cloud-scaling-ai-inference/",
+  "https://aws.amazon.com/partners/success/baseten-nvidia",
+  "https://research.contrary.com/company/baseten",
+  "https://sacra.com/c/baseten/",
+  "https://usagepricing.com/blueprint/baseten (pricing-page change tracker; class F)",
+  "https://www.getmaxim.ai/bifrost/model-library/provider/baseten (third-party price catalog; class F)",
+  "https://podcast-digest.pages.dev/episodes/no-priors/XAbKflCncDo (No Priors CEO interview digest)",
+  "https://www.pymnts.com/news/investment-tracker/2026/inference-firm-baseten-eyes-funding-round-at-11-billion-valuation/",
+  "https://siliconangle.com/2026/01/20/ai-inference-startup-baseten-hits-5b-valuation-300m-round-backed-nvidia/"
+ ]
+}

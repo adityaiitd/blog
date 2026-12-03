@@ -1,0 +1,69 @@
+entity_id,name,aliases,type,jurisdiction,identifiers,address,verification,source
+BT,"Baseten Labs, Inc.","Baseten; BaseTen; Baseten Labs; BaseTen Labs, Inc.",target,Delaware (2021 Form D listed California; D/A of 2021-06-28 changed to Delaware),SEC CIK 1865393,"560 Davis Street, Suite 250, San Francisco (Form D 2026); 28 2nd Street STE 300, SF (HSBC record, Feb-2026)",verified (SEC),https://data.sec.gov/submissions/CIK0001865393.json
+BT-UK,Baseten UK Limited (formerly Parsed Limited),Parsed; PARSED LIMITED,subsidiary (acquired),England & Wales,Companies House 16317595,"71-75 Shelton Street, London",verified (Companies House name change + Baseten-nominee directors; Business Wire 2025-12-10 acquisition release),https://find-and-update.company-information.service.gov.uk/company/16317595
+CG,"Cognition AI, Inc.",Cognition; Cognition Labs; Devin AI; COGNITION AI  INC.,target,Delaware (per Sacra COI listing; not independently viewed),USASpending UEI ZUFVMPJABZQ6; no SEC filer record,"San Francisco, CA",verified (USASpending recipient; fund schedules of investments),https://api.usaspending.gov/api/v2/awards/CONT_AWD_FA864926P0105_9700_-NONE-_-NONE-/
+CG-UK,Cognition Labs AI UK Ltd,,probable subsidiary,England & Wales,"Companies House 17126240 (inc. 2026-03-30, GBP 100 capital)","1 Lackington Street, London EC2A",UNVERIFIED link: sole director Emily Jill Cohen (US-resident); no PSC registrable; name pattern only,https://find-and-update.company-information.service.gov.uk/company/17126240
+EXA,"Exafunction, Inc.","Codeium; Windsurf; Codeium, Inc.",acquisition counterparty (Windsurf business acquired by Cognition July 2025),Delaware (not independently verified),no SEC or USASpending record found,"Mountain View, CA (reported)",relationship per Cognition blog 2025-07-14 'Cognition's acquisition of Windsurf',https://cognition.com/blog/windsurf
+WYFI,"WhiteFiber, Inc.",,supplier (GPU cloud),,SEC CIK 2042022; NASDAQ WYFI,,verified (SEC),https://www.sec.gov/Archives/edgar/data/2042022/000121390026088026/ea0300877-10q_whitefiber.htm
+BTBT,"Bit Digital, Inc.",,parent of WhiteFiber,,SEC CIK 1710350; NASDAQ BTBT,,verified (SEC),https://www.sec.gov/Archives/edgar/data/1710350/000121390026088709/ea0300693-10q_bitdigital.htm
+CHRN,ChronoScale Holdings Corp (fka Ekso Bionics Holdings),,supplier (AI compute capacity),,SEC CIK 1549084; NASDAQ CHRN,,verified (SEC),https://www.sec.gov/Archives/edgar/data/1549084/000162828026065876/chrn-20260831.htm
+NBIS,Nebius Group N.V.,,supplier (GPU cloud),,SEC CIK 1513845; NASDAQ NBIS,,verified (SEC),https://www.sec.gov/Archives/edgar/data/1513845/000110465925075028/tm2522866d1_ex99-2.htm
+CRWV,"CoreWeave, Inc.",,supplier (GPU cloud),,NASDAQ CRWV,,"verified (SEC 8-K, per agent extraction)",counterparty_contracts.csv
+CBRS,Cerebras Systems Inc.,,supplier (inference capacity),,,,"verified (SEC 8-K, per agent extraction)",counterparty_contracts.csv
+FW,Fireworks AI,,supplier (inference) and Devin customer,,,,named in source,counterparty_contracts.csv
+AWS,"Amazon Web Services, Inc.",,"supplier / partner (SCA, Marketplace)",,,,named in source,counterparty_contracts.csv
+GCP,Google Cloud / Google LLC,,supplier (Baseten); Windsurf license counterparty,,,,named in source,counterparty_contracts.csv
+MSFT,Microsoft Corporation (Azure / Foundry),,partner / billing intermediary,,,,named in source,counterparty_contracts.csv
+OAI,OpenAI,,partner (Baseten B2B marketplace); model supplier (Cognition),,,,named in source,counterparty_contracts.csv
+ANTH,Anthropic,,model supplier (Cognition/Windsurf),,,,named in source,counterparty_contracts.csv
+MOON,Moonshot AI (Kimi),,base-model licensor (Cognition SWE-1.7 / SWE-2),,,,named in source,counterparty_contracts.csv
+TML,Thinking Machines Lab,,base-model licensor (SWE-2 Flash),,,,named in source,counterparty_contracts.csv
+NVDA,NVIDIA Corporation,,"investor (Baseten Series E, reported $150M) / GPU vendor / partner",,SEC CIK 1045810,,verified (SEC 8-K names Baseten),https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm
+HSBC-MMF,HSBC U.S. Government Money Market Fund (Intermediary Service Class),,cash custodian (money-market fund),,N-MFP3 0001410368-26-010391,,verified (SEC),source_documents
+NAYYA,Nayya Health Inc.,,"sublessor (215 Park Ave South, NYC)",,,,verified (SEC CMBS FWP),https://www.sec.gov/Archives/edgar/data/2121298/000153949726001224/n5850_x5-annexa.htm
+TROW,T. Rowe Price Science & Technology Fund / New Horizons Fund,,investor (Baseten Series F),,,,verified (SEC N-PORT),work/nport_holdings.json
+FTAOF,First Trust Alternative Opportunities Fund (via Sapphire Opportunity Fund IV Baseten LP),,indirect investor (Baseten),,,,verified (SEC N-PORT),work/nport_holdings.json
+RVI,Robinhood Ventures Fund I,,investor (Cognition Series E),,,,verified (SEC N-CSR),https://www.sec.gov (RVI N-CSR)
+IAF,Innovation Access Fund,,investor (Cognition),,,,verified (SEC filing),work/nport_holdings.json
+IVP,IVP,,investor (Baseten),,,,named in source,evidence.csv
+SPARK,Spark Capital,,investor (Baseten),,,,named in source,evidence.csv
+BOND,BOND,,investor (Baseten),,,,named in source,evidence.csv
+CAPG,CapitalG,,investor (Baseten),,,,named in source,evidence.csv
+ALT,Altimeter Capital,,investor (Baseten),,,,named in source,evidence.csv
+CONV,Conviction Partners,,investor (Baseten),,,,named in source,evidence.csv
+SANDS,Sands Capital,,investor (Baseten),,,,named in source,evidence.csv
+WELL,Wellington Management (reported),,investor (Baseten),,,,named in source,evidence.csv
+GRL,Greylock,,investor (Baseten),,,,named in source,evidence.csv
+FF,Founders Fund,,investor (Cognition),,,,named in source,evidence.csv
+LUX,Lux Capital,,investor (Cognition),,,,named in source,evidence.csv
+8VC,8VC,,investor (Cognition),,,,named in source,evidence.csv
+GC,General Catalyst,,investor (Cognition),,,,named in source,evidence.csv
+A16Z,Andreessen Horowitz,,investor (Cognition),,,,named in source,evidence.csv
+ACCEL,Accel,,investor (Cognition),,,,named in source,evidence.csv
+LSVP,Lightspeed Venture Partners,,investor (Cognition),,,,named in source,evidence.csv
+KV,Khosla Ventures,,investor (Cognition),,,,named in source,evidence.csv
+AVENIR,Avenir Growth,,investor (Cognition),,,,named in source,evidence.csv
+PARSED,Parsed (acquired by Baseten Dec-2025),,acquisition (Baseten),,,,named in source,evidence.csv
+INFERLESS,Inferless (acquihire Feb-2026),,acquisition (Baseten),,,,named in source,evidence.csv
+BLAXEL,Blaxel (acquired Sep-2026),,acquisition (Baseten),,,,named in source,evidence.csv
+CORRIDOR,Corridor,,acquisition (Cognition),,,,named in source,counterparty_contracts.csv
+POKE,The Interaction Company of California (Poke),,acquisition (Cognition),,,,named in source,counterparty_contracts.csv
+TIERZERO,TierZero,,acquisition (Cognition),,,,named in source,counterparty_contracts.csv
+DIOXUS,Dioxus,,acquisition (Cognition),,,,named in source,counterparty_contracts.csv
+CURSOR,"Anysphere, Inc. (Cursor)",,customer (Baseten),,,,named in source,counterparty_contracts.csv
+WRITER,Writer,,customer (Baseten),,,,named in source,counterparty_contracts.csv
+OPENEV,OpenEvidence,,customer (Baseten),,,,named in source,counterparty_contracts.csv
+CANVA,Canva,,customer (Baseten),,,,named in source,counterparty_contracts.csv
+DDOG,Datadog,,customer (Baseten),,,,named in source,counterparty_contracts.csv
+HUBS,HubSpot,,customer (Baseten),,,,named in source,counterparty_contracts.csv
+COIN,Coinbase,,customer (Baseten),,,,named in source,counterparty_contracts.csv
+NOTION,Notion,,customer (Baseten),,,,named in source,counterparty_contracts.csv
+CITI,Citigroup Inc.,,customer (Cognition),,,,named in source,counterparty_contracts.csv
+GS,"The Goldman Sachs Group, Inc.",,customer (Cognition),,,,named in source,counterparty_contracts.csv
+MBG,Mercedes-Benz,,customer (Cognition),,,,named in source,counterparty_contracts.csv
+USAF,U.S. Department of the Air Force (AFRL),,customer (Cognition),,,,named in source,counterparty_contracts.csv
+INFY,Infosys Ltd,,partner (Cognition),,,,named in source,counterparty_contracts.csv
+CTSH,Cognizant,,partner (Cognition),,,,named in source,counterparty_contracts.csv
+MDB,"MongoDB, Inc.",,partner (Cognition),,,,named in source,counterparty_contracts.csv
+DAVA,Endava plc,,partner (Cognition),,,,named in source,counterparty_contracts.csv
+CARAH,Carahsoft Technology Corp.,,partner (Cognition),,,,named in source,counterparty_contracts.csv
