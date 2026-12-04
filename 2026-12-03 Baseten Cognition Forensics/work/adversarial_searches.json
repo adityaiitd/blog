@@ -1,0 +1,182 @@
+{
+ "web_search_budget": "15 WebSearch calls max; 15 used",
+ "searches": [
+  {
+   "n": 1,
+   "tool": "WebSearch",
+   "query": "Baseten annualized revenue billion Series G December 2026",
+   "purpose": "Absolute Baseten ARR/revenue (C1, C2)",
+   "result": "No absolute figure beyond $600M (Mar-2026, The Information/Sacra). No Series G revenue number."
+  },
+  {
+   "n": 2,
+   "tool": "WebSearch",
+   "query": "Baseten gross margin inference compute costs",
+   "purpose": "Disclosed Baseten GM (C3)",
+   "result": "Only the F-class Rednote/Digg rumor (17%, guide 30%->20%). Sacra asserts 'strong gross margins' with no number."
+  },
+  {
+   "n": 3,
+   "tool": "WebSearch",
+   "query": "Baseten debt financing GPU loan credit facility",
+   "purpose": "Debt that would break the HSBC cash bound (C4, C5)",
+   "result": "No debt or credit facility found. Equity rounds only."
+  },
+  {
+   "n": 4,
+   "tool": "WebSearch",
+   "query": "Cognition AI tender offer employees secondary shares 2026",
+   "purpose": "Secondary component in Cognition rounds (C14)",
+   "result": "No 2026 tender found. Only the 2025 Windsurf buyouts. NPM secondary prices."
+  },
+  {
+   "n": 5,
+   "tool": "WebSearch",
+   "query": "Cognition Devin cash burn gross margin The Information 2026",
+   "purpose": "Cognition burn/margin (C10, C11)",
+   "result": "Same $800M burn / $200M Q2 / enterprise ~50% GM, via aggregators. The Information is paywalled and was not bypassed."
+  },
+  {
+   "n": 6,
+   "tool": "WebSearch",
+   "query": "Cognition $78 billion valuation round secondary primary Bloomberg December 2026",
+   "purpose": "Primary vs secondary in the Dec round (C14)",
+   "result": "Nothing on secondary. Found Series D '$25B pre-money ($26B post)', which supports reading $48B as post-money."
+  },
+  {
+   "n": 7,
+   "tool": "WebSearch",
+   "query": "Tuhin Srivastava Sources Alex Heath Baseten revenue grown 10x tokens 40x",
+   "purpose": "Verify the secondhand Sep-2026 '~10x' quote (C1)",
+   "result": "Only the Digg/X paraphrase. Original video not reachable."
+  },
+  {
+   "n": 8,
+   "tool": "WebSearch",
+   "query": "Cognition raises $3 billion $78 billion valuation Founders Fund Lightspeed Khosla",
+   "purpose": "Dec round terms (C13, C14)",
+   "result": "Search index had no Dec-3 coverage. Earlier rounds only."
+  },
+  {
+   "n": 9,
+   "tool": "WebSearch",
+   "query": "\"Baseten\" \"HSBC Innovation Banking\"",
+   "purpose": "Banking/lending relationship behind 'HSBC FBO Baseten' (C5)",
+   "result": "No link found."
+  },
+  {
+   "n": 10,
+   "tool": "WebSearch",
+   "query": "B300 GPU rental price per hour 2026 three-year contract B200 per GPU-hour",
+   "purpose": "Market benchmark for the $4.51 committed rate (C3)",
+   "result": "B300 on-demand ~$7-9.5/hr (medians $8.31-9.50, Aug-Nov 2026). RunPod: B300 ~16% above B200. No 3-year contract quotes."
+  },
+  {
+   "n": 11,
+   "tool": "WebSearch",
+   "query": "Baseten $3 billion Series G Sands Capital Altimeter $30 billion revenue run rate tender",
+   "purpose": "Series G secondary/tender, revenue (C1, C8)",
+   "result": "No Series G tender or revenue figure in the index."
+  },
+  {
+   "n": 12,
+   "tool": "WebSearch",
+   "query": "Cognition Windsurf gross margins 2026 inference costs Anthropic models Devin profitability",
+   "purpose": "Cognition GM (C10)",
+   "result": "No 2026 GM. Windsurf pre-deal 'very negative' (2025)."
+  },
+  {
+   "n": 13,
+   "tool": "WebSearch",
+   "query": "Baseten largest customer Cursor share of revenue inference",
+   "purpose": "Concentration / revenue-quality check (C1)",
+   "result": "Only the F-class rumor (Cursor 57% Apr -> 28% Sep, ~4% GM). Newcomer: Baseten leases capacity."
+  },
+  {
+   "n": 14,
+   "tool": "WebSearch",
+   "query": "Baseten Series F second tranche $11 billion $13 billion tranche amounts closed",
+   "purpose": "Whether the remaining $403.5M of the Form D was sold (C6)",
+   "result": "Tranche sizes undisclosed. DefiLlama lists $1.61B (unverified)."
+  },
+  {
+   "n": 15,
+   "tool": "WebSearch",
+   "query": "Cognition AI Devin debt financing credit facility revolving loan 2026",
+   "purpose": "Cognition debt (C11, C14)",
+   "result": "No debt found."
+  }
+ ],
+ "fetches": [
+  {
+   "tool": "WebFetch",
+   "url": "https://thenextweb.com/news/cognition-series-e-48bn-flat-multiple",
+   "result": "Pre/post-money not stated."
+  },
+  {
+   "tool": "WebFetch",
+   "url": "https://finance.yahoo.com/sectors/technology/articles/ai-coding-startup-cognition-raises-160000229.html",
+   "result": "'$25 billion pre-money valuation ($26 billion post money)'."
+  },
+  {
+   "tool": "WebFetch",
+   "url": "https://siliconangle.com/2026/09/08/ai-coding-startup-cognition-raises-2b-at-48b-valuation-as-revenue-nears-900m/",
+   "result": "No burn/margin/primary data."
+  },
+  {
+   "tool": "WebFetch",
+   "url": "https://latent.space/wiki/baseten/",
+   "result": "Only the ~20x relative growth claim."
+  },
+  {
+   "tool": "WebFetch",
+   "url": "https://digg.com/ai/bj9z0loe",
+   "result": "'revenue has grown roughly 10x in the last 12 months' (X paraphrase of the Sources podcast)."
+  },
+  {
+   "tool": "WebFetch",
+   "url": "https://techcrunch.com/2025/08/01/more-details-emerge-on-how-windsurfs-vcs-and-founders-got-paid-from-the-google-deal/",
+   "result": "'investors opted to leave the company with over $100 million in capital'. Cognition paid ~$250M (2 sources). Cash/stock mix not stated."
+  },
+  {
+   "tool": "WebFetch",
+   "url": "https://www.businesswire.com/news/home/20260622645563/en/",
+   "result": "HTTP 403. Not bypassed."
+  },
+  {
+   "tool": "WebFetch",
+   "url": "https://www.baseten.co/blog/announcing-our-series-g/",
+   "result": "'grow ARR 3x since our last fundraise'. Series F is the prior round. No definition, margin or cash."
+  },
+  {
+   "tool": "WebFetch",
+   "url": "https://newcomer.co/p/booming-ai-revenues-boost-inference",
+   "result": "$200M -> $600M after a strong month. Baseten leases capacity."
+  },
+  {
+   "tool": "WebFetch",
+   "url": "https://techcrunch.com/2026/09/08/cognition-hits-48b-valuation-signaling-investors-believe-ai-coding-is-far-from-a-winner-take-all-market/",
+   "result": "Cluster use (training vs inference) not stated. '$4-5B annualized revenue by the end of 2026'."
+  },
+  {
+   "tool": "WebFetch",
+   "url": "https://www.pymnts.com/news/investment-tracker/2026/cognition-raises-1-billion-to-expand-ai-powered-software-engineer/",
+   "result": "$492M run-rate only."
+  },
+  {
+   "tool": "WebFetch",
+   "url": "https://winbuzzer.com/2026/05/30/cognition-raises-1b-as-devin-revenue-nears-492m-xcxwbn/",
+   "result": "No usable new data. The fetch tool reported embedded page instructions, which were ignored."
+  },
+  {
+   "tool": "curl (SEC EDGAR)",
+   "url": "https://www.sec.gov/Archives/edgar/data/798290/000120677426000612/hsbc4708944-497.htm",
+   "result": "The Nov-2026 SAI repeats the 'As of February 1, 2026' ownership table (9.38%)."
+  },
+  {
+   "tool": "curl (SEC EDGAR)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1710350/000121390026118350/ea0310144-10q_bitdigital.htm",
+   "result": "Same two-order text as the WhiteFiber Q3 10-Q. No customer name, no TCV."
+  }
+ ]
+}

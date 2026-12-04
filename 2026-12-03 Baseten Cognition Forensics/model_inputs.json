@@ -2,7 +2,7 @@
  "Baseten": {
   "valuation": {
    "value": 30000000000.0,
-   "note": "Series G 2026-12-03: $3B in two tranches at $26B and $30B (company/Bloomberg, B/C). Headline $30B; blended ~$28B."
+   "note": "Series G 2026-12-03: $3B 'fresh capital' (Bloomberg via Sacra, C) in two tranches at $26B and $30B; tranche weights undisclosed. Headline $30B used."
   },
   "scalars": {
    "haircut": {
@@ -52,7 +52,7 @@
     "high": 0.0,
     "unit": "%",
     "class": "E",
-    "note": "Net prepayments per $ of run-rate growth. CEO (May-2026, C): new B200 capacity needs 3-5 yr contracts with 20-30% TCV prepaid -> net supplier prepayments.",
+    "note": "E. Net prepayments per $ of run-rate growth. The CEO (No Priors, B) described market terms for a hypothetical ~1,000-GPU B200 order (3-5 yr, 20-30% of contract value prepaid); no Baseten prepayment is disclosed.",
     "key": true
    },
    "interest_yield": {
@@ -95,7 +95,7 @@
     "base": 5000000.0,
     "high": 6000000.0,
     "class": "C",
-    "note": "Forbes 2024-03-04 (via SiliconANGLE): revenue in the 'mid single-digit millions' for 2023; treated as the Jan-2024 run-rate."
+    "note": "Forbes 2024-03-04 (via SiliconANGLE): annual revenue 'in the mid single-digit millions' (no year stated in the quote); treated as the Jan-2024 run-rate."
    },
    {
     "month": "2025-03",
@@ -125,29 +125,29 @@
    },
    {
     "month": "2026-05",
-    "low": 750000000.0,
-    "base": 900000000.0,
-    "high": 1100000000.0,
-    "class": "D/E",
-    "note": "Series F release 2026-06-22 (B): revenue ~20x y/y; applied to modelled May/Jun-2025 base of ~$45-57M. Pre-Series-F level for the 3x claim.",
+    "low": 620000000.0,
+    "base": 720000000.0,
+    "high": 900000000.0,
+    "class": "E",
+    "note": "E. Pre-Series-F level. The company's '20x over the last year' (Series F blog, B) most likely is the same March-to-March comparison The Information reported ($600M vs ~$30M), so it adds no new level; May is extrapolated from Mar-2026 $600M at a slowing pace. Adversarial review finding #0.",
     "key": true
    },
    {
     "month": "2026-11",
-    "low": 2000000000.0,
-    "base": 2700000000.0,
-    "high": 3500000000.0,
-    "class": "D/E",
-    "note": "Series G 2026-12-03 (B): 'ARR 3x since our last fundraise'. Lower bound 3 x $600M = $1.8B. No absolute figure disclosed.",
+    "low": 1850000000.0,
+    "base": 2150000000.0,
+    "high": 2700000000.0,
+    "class": "E",
+    "note": "E. Series G 2026-12-03 (B): 'ARR 3x since our last fundraise' applied to the May anchor. Lower bound 3 x $600M = $1.8B. No absolute figure has been disclosed.",
     "key": true
    },
    {
     "month": "2027-12",
-    "low": 4000000000.0,
-    "base": 6500000000.0,
-    "high": 10000000000.0,
+    "low": 3000000000.0,
+    "base": 5000000000.0,
+    "high": 8000000000.0,
     "class": "E",
-    "note": "Projection. Fleet 'will more than double over the next six months' (job post 2026-11-25, B); capacity-constrained (529 Overloaded from 2026-12-03, B); concentration risk caps bear case.",
+    "note": "E. Projection. Fleet 'will more than double over the next six months' (job post 2026-11-25, B); capacity-constrained (529 Overloaded from 2026-12-03, B); customer concentration caps the bear case.",
     "key": true
    }
   ],
@@ -170,26 +170,26 @@
    },
    {
     "month": "2026-03",
-    "low": 0.15,
-    "base": 0.25,
-    "high": 0.35,
+    "low": 0.1,
+    "base": 0.22,
+    "high": 0.38,
     "class": "E",
-    "note": "Unit economics (D): WhiteFiber B300 at $4.51/GPU-hr vs B200 list $9.98; see GPU_Unit_Econ.",
+    "note": "E. No disclosure. Illustrative unit economics (GPU_Unit_Econ, E): WhiteFiber B300 cost $4.51/GPU-hr (D) vs B200 list $9.98; margin is set mainly by the assumed discount (15%->38%, 45%->4%).",
     "key": true
    },
    {
     "month": "2026-09",
-    "low": 0.12,
+    "low": 0.06,
     "base": 0.2,
-    "high": 0.3,
+    "high": 0.35,
     "class": "E",
-    "note": "GPU_Unit_Econ base ~19%. Unverified rumor (F, not an anchor): 17% latest quarter, guidance cut 30%->20%.",
+    "note": "E. Wide range on purpose: 2026 gross margin is undetermined. Unverified rumor (F, not an anchor): 17% latest quarter, guidance cut 30%->20%. Spot B300 capacity at ~$7-9.5/hr in Aug-Nov 2026 (review) would compress margin on capacity bought short-term.",
     "key": true
    },
    {
     "month": "2027-12",
-    "low": 0.15,
-    "base": 0.28,
+    "low": 0.1,
+    "base": 0.26,
     "high": 0.4,
     "class": "E",
     "note": "Owned 'basemetal' clusters and custom-model mix could lift margin; price competition could cap it.",
@@ -411,11 +411,11 @@
    },
    "wc_pct": {
     "low": 0.0,
-    "base": 0.05,
-    "high": 0.12,
+    "base": 0.03,
+    "high": 0.1,
     "unit": "%",
     "class": "E",
-    "note": "Net customer prepayments (enterprise annual prepay / committed credits) per $ of run-rate growth. Kept small: Devin moved to usage-based ACU pricing; calibrated so 2026 burn respects the reported 'up to $800M' (C).",
+    "note": "E. Net customer prepayments per $ of run-rate growth. Kept small: Devin is usage-priced (ACUs) and no prepayment is disclosed.",
     "key": true
    },
    "interest_yield": {
@@ -588,17 +588,17 @@
    },
    {
     "month": "2026-06",
-    "low": 0.2,
-    "base": 0.35,
+    "low": 0.1,
+    "base": 0.33,
     "high": 0.45,
     "class": "E",
-    "note": "Enterprise GM ~50% excl. training (aggregator, F - not an anchor); blended lower with self-serve; own SWE models on Cerebras/Fireworks/CoreWeave.",
+    "note": "E. No 2026 datapoint except 'enterprise ~50%' (aggregator, F). Depends on how leased-cluster cost is split between inference (COGS) and training (opex): if half of training compute were inference, 2026 GM would be about -12%.",
     "key": true
    },
    {
     "month": "2026-10",
-    "low": 0.15,
-    "base": 0.3,
+    "low": 0.05,
+    "base": 0.28,
     "high": 0.45,
     "class": "E",
     "note": "Usage price cut 30-40% (B) partly offset by own-model serving and Vera Rubin throughput (CoreWeave: 4.8x, A).",
@@ -691,35 +691,35 @@
    },
    {
     "month": "2025-12",
-    "low": 28000000.0,
-    "base": 20000000.0,
-    "high": 14000000.0,
+    "low": 30000000.0,
+    "base": 25000000.0,
+    "high": 15000000.0,
     "class": "E",
     "note": "CoreWeave bridge capacity -> 'thousands of GPUs' within 9 months (A/B)."
    },
    {
     "month": "2026-06",
-    "low": 65000000.0,
-    "base": 50000000.0,
-    "high": 35000000.0,
+    "low": 75000000.0,
+    "base": 62000000.0,
+    "high": 45000000.0,
     "class": "E",
-    "note": "Leased NVIDIA cluster 'costs hundreds of millions of dollars annually' (The Information via TechCrunch, C).",
+    "note": "E (calibrated, not observed). The leased NVIDIA cluster 'costs hundreds of millions of dollars annually' (C) and serves both inference and training; this line holds the share assumed to be training/research. Moving part of it into COGS lowers gross margin but leaves EBITDA unchanged.",
     "key": true
    },
    {
     "month": "2026-12",
-    "low": 80000000.0,
-    "base": 60000000.0,
-    "high": 45000000.0,
+    "low": 90000000.0,
+    "base": 72000000.0,
+    "high": 55000000.0,
     "class": "E",
-    "note": "Calibrated: base 2026 cash burn ~$0.5-0.6B, bear ~$0.8B (reported 'could push total cash burn to $800M', C).",
+    "note": "E (calibrated plug). Set so base 2026 cash burn lands near the only C-class figure ('could push its total cash burn to $800 million this year'), with bear beyond it.",
     "key": true
    },
    {
     "month": "2027-12",
-    "low": 130000000.0,
-    "base": 90000000.0,
-    "high": 60000000.0,
+    "low": 140000000.0,
+    "base": 100000000.0,
+    "high": 70000000.0,
     "class": "E",
     "note": "SWE-2 line on Kimi K3 (2.8T) bases; Vera Rubin clusters (CoreWeave, Nebius)."
    }
@@ -773,7 +773,7 @@
     "month": "2025-07",
     "amount": 0,
     "class": "E",
-    "note": "Windsurf: price undisclosed; ~$250M per two TechCrunch sources (C) with >$100M cash left in the entity (C); consideration mix unknown -> modelled as net-zero cash (stock deal plus acquired cash)."
+    "note": "E. Windsurf: ~$250M reported price (two TechCrunch sources, C) and >$100M cash left in the entity by its investors (C); consideration mix unknown. Base assumes cash paid roughly equals cash acquired (net 0). All-stock would be a +$100M inflow; all-cash about -$150M."
    },
    {
     "month": "2026-07",
@@ -845,9 +845,9 @@
     "label": "Dec-2026 run-rate, with model training",
     "revenue": 1260000000.0,
     "gm": 0.3,
-    "opex_pct": 0.78,
+    "opex_pct": 0.98,
     "sbc_pct": 0.14,
-    "note": "Annualized Dec-2026: $1.4B run-rate less 10% haircut. Opex = people ~$175M (14%) + non-payroll 15% + training compute ~$600M/yr (~48%). E."
+    "note": "Annualized Dec-2026: $1.4B run-rate less 10% haircut. Opex = people ~$175M (14%) + non-payroll 15% + training/research compute ~$860M/yr (~69%, the base model's Dec-2026 rate of ~$72M/month, a calibrated plug). E."
    },
    {
     "label": "Dec-2026 run-rate, ex model training",
@@ -855,7 +855,7 @@
     "gm": 0.3,
     "opex_pct": 0.3,
     "sbc_pct": 0.14,
-    "note": "Same, without discretionary training/research compute (product business on bought or open models)."
+    "note": "ASSUMPTION, not a finding: removes all compute the model books as training/research. The model has no independent split between training and inference (the leased cluster serves both), so a near-zero EBITDA here follows from the inputs. E."
    },
    {
     "label": "$5B - base, with training",

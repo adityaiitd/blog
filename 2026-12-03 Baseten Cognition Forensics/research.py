@@ -452,6 +452,8 @@ def ingest_downloads() -> None:
 # (file, index) -> overrides. Classes are only ever DOWN-graded or kept; never upgraded
 # because a claim is repeated elsewhere.
 REVIEW_OVERRIDES: dict[tuple[str, int], dict] = {
+    ("agent_baseten_fin", 58): {"classification": "F",
+                                "status": "unverified - third-party X paraphrase of a podcast; model implies ~14x Sep-25 to Sep-26"},
     # ---- Baseten
     ("agent_baseten_fin", 4): {"status": "accepted - wording 'annual revenue' may be a run-rate; base for 2024 anchor"},
     ("agent_baseten_fin", 12): {"status": "accepted - in tension with Forbes 2023 base and Mar-2025 run-rate (contradictions.md C-B2)"},
@@ -614,6 +616,7 @@ def curate() -> None:
     df["annual_value_usd"] = None
     df["value_basis"] = None
     df["counted_in_commitment_total"] = "N"
+    df["commitment_tier"] = None
     df["dedup_note"] = None
     wf1 = df.index[(df.review_ref == "agent_baseten_infra_contracts#0")][0]
     wf2 = df.index[(df.review_ref == "agent_baseten_infra_contracts#1")][0]
@@ -621,19 +624,23 @@ def curate() -> None:
     df.loc[wf1, ["tcv_estimate_usd", "annual_value_usd", "value_basis", "counted_in_commitment_total", "dedup_note"]] = [
         165_200_000, 165_200_000 / 3, "A: disclosed TCV / 3 years", "Y",
         "Also in Bit Digital 10-Q (parent of WhiteFiber) - counted once"]
+    df.loc[wf1, "commitment_tier"] = "firm (A)"
     df.loc[wf2, ["tcv_estimate_usd", "annual_value_usd", "value_basis", "counted_in_commitment_total", "dedup_note"]] = [
         round(968 * 165_200_000 / 1392), round(968 * 165_200_000 / 1392 / 3),
         "E: 968 GPUs x order-1 price per GPU (customer identity D)", "Y",
         "Same text in Bit Digital 10-Q - counted once; identity inferred"]
+    df.loc[wf2, "commitment_tier"] = "probable (D identity, E value)"
     est_gpus = 2000
     df.loc[chr_, ["tcv_estimate_usd", "annual_value_usd", "value_basis", "counted_in_commitment_total", "dedup_note"]] = [
         round(est_gpus * 165_200_000 / 1392), round(est_gpus * 165_200_000 / 1392 / 3),
-        "E (low confidence): ~4 MW IT / ~1.9 kW per GPU ~ 2,000 GPUs x WhiteFiber price per GPU; conditional on ChronoScale financing", "Y",
-        "Not yet built (completion projected Q1-2027)"]
+        "E (low confidence): ~4 MW IT / ~1.9 kW per GPU ~ 1,600-2,000 GPUs x WhiteFiber price per GPU (~$190-237M); conditional on ChronoScale financing", "contingent",
+        "Not yet built (completion projected Q1-2027); excluded from the firm/probable total"]
+    df.loc[chr_, "commitment_tier"] = "contingent (value undisclosed)"
     df.insert(0, "contract_id", [f"K{i + 1:03d}" for i in range(len(df))])
     df.to_csv(ROOT / "counterparty_contracts.csv", index=False)
     tot = df.loc[df.counted_in_commitment_total == "Y", "tcv_estimate_usd"].astype(float).sum()
-    print(f"counterparty_contracts.csv: {len(df)} rows; identifiable Baseten committed compute TCV ~${tot / 1e6:,.0f}M")
+    print(f"counterparty_contracts.csv: {len(df)} rows; Baseten firm+probable compute TCV ~${tot / 1e6:,.0f}M "
+          f"(firm A $165.2M; ChronoScale contingent, not counted)")
     log("curate", secondary=len(out), contracts=len(df), baseten_identified_tcv=tot)
 
 

@@ -136,29 +136,45 @@ def tri(rng, lo, mode, hi, size):
     return rng.triangular(lo, mode, hi, size)
 
 
+def tri_inv(u: float, lo: float, mode: float, hi: float) -> float:
+    """Inverse CDF of a triangular distribution (lo <= mode <= hi after sorting)."""
+    a, b = min(lo, mode, hi), max(lo, mode, hi)
+    c = mode
+    if b - a < 1e-12:
+        return c
+    fc = (c - a) / (b - a)
+    if u < fc:
+        return a + np.sqrt(u * (b - a) * (c - a))
+    return b - np.sqrt((1 - u) * (b - a) * (b - c))
+
+
 def monte_carlo(scen: dict[str, Scenario], n: int = 10_000, seed: int = 7,
                 rr_keys: list[str] | None = None) -> pd.DataFrame:
-    """Sample each scalar parameter from a triangular(low, base, high) distribution and each
-    run-rate / GM / headcount anchor value independently (anchors that are observed facts are
-    identical across scenarios, so they do not vary). Returns one row per iteration."""
+    """10,000 draws. Each scalar is drawn independently from triangular(low, base, high).
+    Each dated anchor PATH (run-rate, gross margin, headcount, training compute) is drawn with ONE
+    common percentile per iteration, so all anchors on a path move together (fully correlated within
+    a path; independent across paths). Observed anchors (low = base = high) stay fixed. This replaced
+    an earlier design that drew every anchor independently and understated uncertainty
+    (adversarial review, general finding #17)."""
     rng = np.random.default_rng(seed)
     lo, ba, hi = scen["low"], scen["base"], scen["high"]
     out = []
 
-    def anchor_draw(attr, i):
+    def path_draw(attr, u):
         a_lo, a_ba, a_hi = getattr(lo, attr), getattr(ba, attr), getattr(hi, attr)
-        res = []
-        for (m, v0), (_, v1), (_, v2) in zip(a_lo, a_ba, a_hi):
-            res.append((m, float(tri(rng, v0, v1, v2, 1)[0])))
-        return res
+        if attr in ("rd_compute",):
+            # for cost paths the 'low' (bear) column holds the higher value; use bull->bear ordering
+            return [(m, float(tri_inv(u, v2, v1, v0))) for (m, v0), (_, v1), (_, v2) in zip(a_lo, a_ba, a_hi)]
+        return [(m, float(tri_inv(u, v0, v1, v2))) for (m, v0), (_, v1), (_, v2) in zip(a_lo, a_ba, a_hi)]
 
     scal = {k: tri(rng, getattr(lo, k), getattr(ba, k), getattr(hi, k), n)
             for k in ["loaded_cost", "sbc_per_head", "nonpayroll_opex_pct", "capex_pct", "haircut", "wc_pct"]}
+    U = rng.random((n, 4))
     for i in range(n):
         s = Scenario(
-            rr=anchor_draw("rr", i), gm=anchor_draw("gm", i), hc=anchor_draw("hc", i),
+            rr=path_draw("rr", U[i, 0]), gm=path_draw("gm", U[i, 1]), hc=path_draw("hc", U[i, 2]),
             loaded_cost=scal["loaded_cost"][i], sbc_per_head=scal["sbc_per_head"][i],
-            nonpayroll_opex_pct=scal["nonpayroll_opex_pct"][i], rd_compute=anchor_draw("rd_compute", i),
+            nonpayroll_opex_pct=scal["nonpayroll_opex_pct"][i], rd_compute=path_draw("rd_compute", U[i, 3]),
             capex_pct=scal["capex_pct"][i], haircut=scal["haircut"][i], financing=ba.financing,
             opening_cash=ba.opening_cash, acq_cash=ba.acq_cash, interest_yield=ba.interest_yield,
             payroll_split=ba.payroll_split, wc_pct=scal["wc_pct"][i],

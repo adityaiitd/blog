@@ -1,0 +1,162 @@
+[
+ {
+  "conclusion_id": 1,
+  "verdict": "weakened",
+  "finding": "The May-2026 base anchor ($900M) applies the company's '20x' to a modelled May-2025 base (~$45.7M). The only dated 20x comparison in the record is March-2026 vs March-2025 ($600M vs ~$30M, The Information), and the Series F blog's 20x matches it exactly. If the company's 20x is that same comparison, the model counts about two extra months of 2025 growth (~1.5x). The evidence supports a pre-Series-F run-rate of about $0.6-0.75B, so '3x since our last fundraise' gives about $1.8-2.25B for Nov-2026, not $2.7B. A secondhand CEO quote (Sources podcast, Sep-2026) puts revenue growth at 'roughly 10x in the last 12 months'. The base path implies 17.6x for Sep-2026 vs Sep-2025 ($1.87B vs $106M). May anchors of $0.6-0.65B imply 11.7-12.7x. Counterpoint: Sarah Guo's '30x over the last year' (May-2026, host statement, metric unspecified) supports a higher May anchor. The $2.7B base sits at the top of the range the evidence supports, and nothing supports the $3.5B bull.",
+  "evidence": "PYMNTS relaying The Information (2026-05-27): \"That's 20 times the annualized revenue the company was bringing in in March of last year\" https://www.pymnts.com/news/investment-tracker/2026/inference-firm-baseten-eyes-funding-round-at-11-billion-valuation/ ; Baseten Series F blog: \"Over the last year, our revenue has grown 20x\" https://www.baseten.co/blog/announcing-our-series-f/ ; @rohanpaul_ai via Digg: \"revenue has grown roughly 10x in the last 12 months\" https://digg.com/ai/bj9z0loe ; Series G blog: \"grow ARR 3x since our last fundraise\" and \"Earlier this year, we raised our Series F\" https://www.baseten.co/blog/announcing-our-series-g/ ; re-run of model.run() with May/Nov anchors swapped (scratch script, no project file changed).",
+  "evidence_class": "C",
+  "recommended_change": "Re-anchor May-2026 base to about $0.7B (range $0.6-0.9B) and Nov-2026 base to about $2.1B (range $1.8-2.7B). Relabel both anchors E, not D/E. Cap the bull near $2.7-3.0B unless an absolute figure appears. State in the text that the 20x may be March-to-March."
+ },
+ {
+  "conclusion_id": 1,
+  "verdict": "upheld",
+  "finding": "No absolute Baseten ARR or revenue figure was found anywhere. Searches of Series G coverage, Sacra and aggregators found nothing beyond The Information's $200M (Dec-2025) and $600M (Mar-2026). Sacra still shows $600M (2026). The Series G blog gives only the 3x multiple and confirms that 'last fundraise' means the Series F. The finding that no absolute figure is disclosed stands.",
+  "evidence": "Saved Sacra page: \"Sacra estimates that Baseten hit $600M in annualized revenue in March 2026\" source_documents/38809ddf21b1_sacra_com_c_baseten_.html ; WebSearch #1, #11 (see work/adversarial_searches.json).",
+  "evidence_class": "B",
+  "recommended_change": "None. Keep stating that the Nov-2026 level is modelled."
+ },
+ {
+  "conclusion_id": 2,
+  "verdict": "weakened",
+  "finding": "2026 recognized revenue rests on the same anchors as conclusion 1. With evidence-consistent anchors (May $0.6/0.65/0.75B, Nov $1.8/1.95/2.25B, everything else at base), model.run() gives 2026 revenue of $923M, $989M and $1,119M. So the model's 'bear' ($0.92B) is close to the evidence-consistent central-low case, not a tail. An investor/director said in May-2026 that Baseten expected 'more than a billion dollars in revenue this year' (B, auto-transcript), which argues against much below ~$1.0B. Definitional note: Baseten's fiscal year ends in January (CNBC 2025-02-19), so any filed FY2026 figure will cover Feb-2026 to Jan-2027, not calendar 2026.",
+  "evidence": "No Priors auto-transcript: \"you're expecting to do more than a billion dollars in revenue this year\" https://podscripts.co/podcasts/no-priors-artificial-intelligence-technology-startups/baseten-ceo-tuhin-srivastava-on-the-ai-inference-crunch-custom-models-and-building-the-inference-cloud ; CNBC: \"revenue for the fiscal year that ended in January was six times more\" https://www.cnbc.com/2025/02/19/ai-inference-startup-baseten-raises-75-million.html ; model re-run (scratch).",
+  "evidence_class": "D",
+  "recommended_change": "Move the 2026 base to about $1.05-1.1B (range $0.92-1.3B). Label the period as calendar 2026 and flag the January fiscal year-end."
+ },
+ {
+  "conclusion_id": 3,
+  "verdict": "weakened",
+  "finding": "The '~19%' unit-economics margin is not a D-class result. The $4.51 cost is D, but the margin is set almost entirely by the E-class 35% list-price discount (and 92% utilization). Discounts of 15/25/35/45% give gross margins of 37.7/29.4/18.6/3.8%. The benchmark also mismatches three ways. (a) Timing: WhiteFiber service starts Nov/Q4-2026, so it affects at most two months of 2026 cost. (b) Scale: the 2,360 WhiteFiber GPUs (~$93M/yr) are about 4% of the model's Dec-2026 annualized COGS ($2.15B, ~50k GPU-equivalents). (c) Generation: a B300 cost is compared with a B200 list price. B300 is not on Baseten's price list, and RunPod prices B300 about 16% above B200. Market B300 on-demand rates were about $7-9.5/hr in Aug-Nov 2026, so short-term capacity cost roughly 2x the 36-month committed rate. That cuts the other way and supports the F-class rumor that margins fell because Baseten bought expensive short-term compute. The base path (21.7%) happens to land on the F-class rumor (17% latest quarter, guide cut to 20%), which risks anchoring to a rumor. WhiteFiber's 'aggregate revenue opportunity' may already include network and storage, so adding $0.35/hr of other cost may double count some of it.",
+  "evidence": "WhiteFiber Q2 10-Q: \"service order with a new customer, BaseTen Labs, Inc. ... 1,392 B300 GPUs ... aggregate revenue opportunity of approximately $165.2 million. The deployment and revenue generation is scheduled to begin in November 2026.\" source_documents/b6fbd84b2fb8_www_sec_gov_Archives_edgar_data_2042022_000121390026088026_ea0300877_10q_whitefiber_htm.htm ; Baseten pricing page lists B200 $9.98/hr, no B300 source_documents/3ee77894c456_www_baseten_co_pricing_.html ; WebSearch #10 (B300 on-demand median ~$8.31-9.50/hr; RunPod 'B300 costs about 16% more than a B200') https://getdeploying.com/reference/cloud-gpu/nvidia-b300 https://www.runpod.io/articles/rent/b300",
+  "evidence_class": "D",
+  "recommended_change": "Present 2026 gross margin as undetermined, with a wide range (about 5-35%). Relabel GPU_Unit_Econ as E. Report the discount sensitivity next to it. Do not describe 20-22% as derived from the WhiteFiber filing."
+ },
+ {
+  "conclusion_id": 4,
+  "verdict": "weakened",
+  "finding": "Whether 2026 EBITDA is positive or negative depends on one E-class input. EBITDA crosses zero at a flat 2026 gross margin of 19.3%, and the GM path alone moves EBITDA by -$115M/+$133M. '+$23M base' should read 'about zero, ±$130M'. Calling the burn something 'other than operating losses' is a definitional slip. The base GAAP-like operating income is -$92M and net income -$49M after $100M of SBC (bear: -$382M operating). Only pre-SBC EBITDA is breakeven. The -$134M working-capital outflow comes from an E-class wc_pct (-5% of run-rate growth). The CEO's '20-30% TCV prepay' remark described market terms for a hypothetical ~1,000-GPU B200 order, not Baseten's own contracts, and no Baseten prepayment is disclosed. WhiteFiber's 10-Qs disclose 12-month customer prepayments for other customers but none for Baseten.",
+  "evidence": "work/annual_baseten_base.csv (operating_income -91.9M, sbc 99.9M, working_capital -134.4M, capex -105.0M) ; No Priors transcript: \"if you wanted a thousand ... B-200 ... you're not getting that less than a three to five-year contract ... with probably a 20 to 30 percent TCV prepay\" (podscripts URL in evidence.csv E060) ; one-at-a-time sensitivity run via model.run() (scratch).",
+  "evidence_class": "D",
+  "recommended_change": "Reword to: 'EBITDA before SBC roughly breakeven (range about -$200M to +$150M). Operating loss after SBC about -$90M base. FCF burn mostly from assumed supplier prepayments and capex, both modelled (E).'"
+ },
+ {
+  "conclusion_id": 4,
+  "verdict": "weakened",
+  "finding": "Part D: the single assumption that most changes Baseten's 2026 EBITDA is the gross-margin anchor at 2026-09 (E; base 20%, low 12%, high 30%), worth -$74M/+$93M. The next largest are nonpayroll_opex_pct (-$53M at the low setting) and the Nov-2026 run-rate anchor (±$31-34M). Every top driver is E-class.",
+  "evidence": "One-at-a-time swaps of each model_inputs.json low/high value into the base case using model.scenario_from_inputs/run (scratch script /tmp/claude-0/s/283491293501/scratchpad/tornado.py, PYTHONDONTWRITEBYTECODE=1; no project file written).",
+  "evidence_class": "D",
+  "recommended_change": "Show this tornado next to the EBITDA conclusion. Put the GM evidence gap first in the Baseten risk section."
+ },
+ {
+  "conclusion_id": 5,
+  "verdict": "upheld",
+  "finding": "Arithmetic checks out: 9.38% x $4,116,855,585.70 = $386.16M (the 9.375-9.385% rounding band gives $385.96-386.37M). The class matches: 'Intermediary Service Share Class' in the SAI and 'Intermediary Service Class' (C000167215) in N-MFP3. The separate 'Intermediary Class' ($2.14B) is a different class and was correctly not used. The fund's January daily flows show large gross subscriptions on Jan 20 ($286M), Jan 23 ($206M) and Jan 27 ($232M). These fit Series E proceeds landing then, though they cannot be attributed. Pre-Series-E capital raised ($285M, SiliconANGLE) is below $386M, so at least part of the Series E had been funded by Feb 1. The model's Jan-2026 cash (base $510M, low $456M) is consistent with the bound. No debt facility was found, and the CEO said in May-2026 'we're not even going down to the debt', so borrowed money is unlikely to inflate the balance. Caveats: (i) 'HSBC FBO' is a bank sweep or record holding, so it is Baseten-owned cash but may include customer prepayments. The '<= ~$200M burn' is therefore a bound on cumulative FCF after working capital, not on operating losses. (ii) The record address (28 2nd St Ste 300) matches neither Form D address (575 Sutter St in 2021, 560 Davis St in 2026). This is a minor identity caveat; the holder name is explicit. (iii) The Nov-24-2026 SAI and 485BPOS repeat the same 'As of February 1, 2026' table, so they are not a newer data point.",
+  "evidence": "HSBC 497 SAI: \"As of February 1, 2026 ... Intermediary Service Share Class HSBC FBO Baseten Labs Inc 28 2 nd Street STE 300 San Francisco, CA 94105-3455 9.38%\" source_documents/1bb1e8c3f467_..._hsbc4580945_497_htm.htm ; N-MFP3 <netAssetsOfClass>4116855585.70</netAssetsOfClass> and daily flows source_documents/5a186df446ff_..._primary_doc_xml.xml ; Nov-2026 SAI re-downloaded from https://www.sec.gov/Archives/edgar/data/798290/000120677426000612/hsbc4708944-497.htm (\"As of February 1, 2026, the following persons owned of record\") ; Form D addresses source_documents/aeb3eee979a1_... and 2a0d0db9874e_...",
+  "evidence_class": "A",
+  "recommended_change": "Keep. Add the three caveats. Describe the $200M as a bound on cumulative cash burn after working capital, and note that the Nov-2026 SAI is not a new observation."
+ },
+ {
+  "conclusion_id": 6,
+  "verdict": "upheld",
+  "finding": "Form D fields verified: submissionType D, isAmendment false, first sale 2026-06-15, totalOfferingAmount 1,499,995,892, totalAmountSold 1,096,448,855, 41 investors, equity only, no sales commissions. Series F price re-derived from both T. Rowe funds: $5,000,076.95/18,651 = $268.0863 and $3,384,321.02/12,624 = $268.0863. Caveats: a Form D reports only issuer sales, so it says nothing about any concurrent secondary sales between holders. Which tranche ($11B or $13B) T. Rowe bought is unknown. The model's $403.5M Sep-2026 inflow is E. A missing D/A does not show the remainder went unsold, because Rule 503 does not require an amendment just because more of the offering is sold. Baseten filed no Form D for its Series B-E rounds, so a missing Series G Form D also proves nothing.",
+  "evidence": "source_documents/2a0d0db9874e_www_sec_gov_Archives_edgar_data_1865393_000186539326000004_primary_doc_xml.xml ; EDGAR submissions JSON lists only 3 filings (2021 D, 2021 D/A, 2026 D) source_documents/cc642516da1b_data_sec_gov_submissions_CIK0001865393_json.json ; T. Rowe N-CSRS https://www.sec.gov/Archives/edgar/data/819930/000119312526361930/d119438dncsrs.htm",
+  "evidence_class": "A",
+  "recommended_change": "Keep. Label the $403.5M second-tranche timing as E. Show cash both with and without it."
+ },
+ {
+  "conclusion_id": 7,
+  "verdict": "weakened",
+  "finding": "The arithmetic checks out: $165.2M + $114.88M + $237.36M = $517.4M, and 968 x ($165.2M/1,392) = $114.88M. The order-#2 attribution holds up as D. The Bit Digital Q3 10-Q uses the same wording, names no customer and gives no value, so it adds nothing new and is correctly counted once. But calling ~$517M 'committed' overstates it. Only $165.2M is A-class. ChronoScale is a 'strategic partnership to support the planned deployment' of ~4 MW. It is conditional on ChronoScale obtaining financing, has no disclosed value, and completes in Q1-2027, and ChronoScale's own release lists Baseten next to Nutanix (a go-to-market partner) as a partnership. Its $237M is E on top of E. The 'about 1.9 kW per GPU' basis actually computes at 2.0 kW (4 MW/2,000 GPUs). If 4 MW is gross facility power at a PUE near 1.3, about 1,600 GPUs and about $190M follow. In the other direction, WhiteFiber's September orders from unnamed new customers (1,024 B300 for 48 months; a 2,048-B300 management SOW) cannot be ruled out as Baseten, so the identifiable total could also be understated.",
+  "evidence": "WhiteFiber Q3 10-Q: \"two service orders with a new customer ... 1,392 B300 GPUs and 968 B300 GPUs, respectively\" source_documents/20e0161fc94d_..._10q_whitefiber_htm.htm ; Bit Digital Q3 10-Q (re-downloaded) identical text https://www.sec.gov/Archives/edgar/data/1710350/000121390026118350/ea0310144-10q_bitdigital.htm ; ChronoScale 10-Q: \"to support the planned deployment of approximately four megawatts ... subject to our ability to obtain financing\" source_documents/efaf5e97466a_..._chrn_20260831_htm.htm ; ChronoScale 8-K Ex.99.1: \"Our Microsoft deployment and partnerships with Nutanix and Baseten\" source_documents/4e168e2c8c99_..._ex99_1_htm.htm",
+  "evidence_class": "A",
+  "recommended_change": "Report three tiers: firm (A) $165M, probable (D/E) about $280M, contingent ChronoScale (undisclosed, conditional). Drop 'committed ~$517M'."
+ },
+ {
+  "conclusion_id": 8,
+  "verdict": "upheld",
+  "finding": "Bloomberg (as quoted on Sacra) says Baseten 'has raised $3 billion in fresh capital', which supports treating the Series G as primary. No tender or secondary component was found (WebSearch #11). $30B is the higher of two tranche prices. Pre/post-money and tranche sizes are not stated, so the model note's 'blended ~$28B' is an assumption, not a datum.",
+  "evidence": "Sacra quoting Bloomberg: \"Baseten has raised $3 billion in fresh capital at roughly double its prior valuation ... split across two tranches — one that values the startup at $26 billion and the other at a $30 billion valuation\" source_documents/38809ddf21b1_sacra_com_c_baseten_.html ; https://www.baseten.co/blog/announcing-our-series-g/",
+  "evidence_class": "C",
+  "recommended_change": "Keep $30B as the headline. Write the valuation as '$26-30B (tranche weights undisclosed)' and drop 'blended ~$28B' or mark it E."
+ },
+ {
+  "conclusion_id": 9,
+  "verdict": "upheld",
+  "finding": "'Over $1.4B' verified verbatim in the saved Dec-3 blog. The deterministic calendar-2026 figures ($653M base, $555M low, $731M high) reproduce from work/annual_cognition_*.csv. Caveats: (i) the blog's 'from nearly $900M' is the stale Sep-8 figure, since the company had already said $1B on Sep-25. (ii) The run-rate definition is undisclosed, and the run-rate rose about 40% in roughly ten weeks after a 30-40% usage price cut, which fits annualizing a recent peak period. (iii) TechCrunch (citing The Information) put the internal forecast at '$4-5 billion in annualized revenue by the end of 2026'. If that year is correct and not a typo for 2027, Cognition is far behind its own plan, and spending set against that plan would raise burn. This cannot be resolved without the paywalled source.",
+  "evidence": "Saved blog: \"our revenue run-rate has grown from nearly $900M to over $1.4B\" source_documents/ddc8a00d04f4_cognition_com_blog_cognition_at_78b.html ; TechCrunch: \"Cognition is expected to reach $4 billion to $5 billion in annualized revenue by the end of 2026\" https://techcrunch.com/2026/09/08/cognition-hits-48b-valuation-signaling-investors-believe-ai-coding-is-far-from-a-winner-take-all-market/",
+  "evidence_class": "B",
+  "recommended_change": "Keep. Widen the bear haircut to about 20% if the run-rate turns out to annualize a week or a day. Note the open question about the year of the internal forecast."
+ },
+ {
+  "conclusion_id": 10,
+  "verdict": "unresolved",
+  "finding": "No 2026 Cognition gross-margin datapoint exists; searches #5 and #12 found only the F-class 'enterprise close to 50%'. The model's 30% depends on putting the entire leased Nvidia cluster ('hundreds of millions of dollars annually') into below-gross-profit training compute ($560M in 2026). The source does not say the cluster is for training only. Cognition serves its own SWE models on rented GPUs, and CoreWeave reports 'first production workloads for Cognition' on Vera Rubin (A), so part of this spend is inference COGS. If half of the $560M were inference, 2026 GM would be about -12% rather than +30%. EBITDA is unchanged either way. The GM figure, and the claim that the product business is near breakeven, both rest on an untested allocation.",
+  "evidence": "TechCrunch: \"Cognition leases an Nvidia server cluster that costs hundreds of millions of dollars annually\" (no use stated; WebFetch check) https://techcrunch.com/2026/09/08/cognition-hits-48b-valuation-signaling-investors-believe-ai-coding-is-far-from-a-winner-take-all-market/ ; CoreWeave Q3-2026 8-K: \"the first production workloads for Cognition on the platform achieving 4.8x greater token throughput\" source_documents/a34c5238f821_www_sec_gov_Archives_edgar_data_1769628_000176962826000461_coreweave3q26earningspress_htm.htm ; work/annual_cognition_base.csv",
+  "evidence_class": "C",
+  "recommended_change": "Show 2026 GM as about -15% to +45% and state the compute-allocation assumption explicitly. Report EBITDA as the main metric, since it does not depend on the split."
+ },
+ {
+  "conclusion_id": 11,
+  "verdict": "weakened",
+  "finding": "Base 2026 FCF (-$472M) is about $330M less negative than the only C-class burn figure ('could push its total cash burn to $800 million this year', The Information via TechCrunch). Base Q2-2026 FCF (-$130M) is below the reported ~$200M Q2 burn (F). In the Monte Carlo, the p05 for 2026 FCF is -$599M, so the reported $800M sits outside the model's 90% interval. Two E-class inflows prop up the base: +$62M of interest and +$62M of customer prepayments. The training-compute anchors are explicitly 'calibrated' (a plug) to hit a burn target. So the claims that training compute is 'the main burn driver' and that the business is 'ex-training near breakeven' (base ex-training EBITDA -$30M) are circular: they reflect how the plug was set, not evidence. The base does not even meet its own note's stated target of '$0.5-0.6B' burn. Scaling training compute by 1.3x-1.6x gives 2026 FCF of -$644M to -$815M.",
+  "evidence": "TechCrunch: \"could push its total cash burn to $800 million this year\" https://techcrunch.com/2026/09/08/cognition-hits-48b-valuation-signaling-investors-believe-ai-coding-is-far-from-a-winner-take-all-market/ ; Crypto Briefing: \"burned through roughly $200 million in Q2 2026 alone\" https://cryptobriefing.com/cognition-900m-arr-800m-cash-burn/ ; work/mc_cognition.csv (fcf_2026 p05 -599M) ; model_inputs.json Cognition.rd_compute[2026-12].note \"Calibrated: base 2026 cash burn ~$0.5-0.6B\" ; scratch re-run.",
+  "evidence_class": "C",
+  "recommended_change": "Move base 2026 FCF to about -$650M to -$800M and EBITDA to about -$750M to -$900M, or justify discounting the reported figure. Restate 'ex-training near breakeven' as an assumption."
+ },
+ {
+  "conclusion_id": 11,
+  "verdict": "weakened",
+  "finding": "Part D: the single assumption that most changes Cognition's 2026 EBITDA is the training/research compute path (E, calibrated). The 2026-06 anchor alone ($50M/month base; $35-65M range) is worth ±$90M, and the whole path -$180M/+$157M. Next is the gross-margin path (-$101M/+$87M, 2026-10 anchor ±$55M), then nonpayroll_opex_pct (-$65M). The largest driver is a plug fitted to the burn number it is supposed to explain.",
+  "evidence": "One-at-a-time swaps using model.scenario_from_inputs/run (scratch script /tmp/claude-0/s/283491293501/scratchpad/tornado.py).",
+  "evidence_class": "D",
+  "recommended_change": "Report Cognition's EBITDA range as driven by training compute and say plainly that this input is calibrated, not observed."
+ },
+ {
+  "conclusion_id": 12,
+  "verdict": "refuted",
+  "finding": "The claimed inconsistency does not hold. (i) The model's own high case has cumulative FCF of -$9.7M to Sep-2025 (-$1.8M to Aug-2025), which satisfies 'under $20M'. The base's -$55M is within the model's uncertainty. (ii) TechCrunch reported that Windsurf's investors 'opted to leave the company with over $100 million in capital' before Cognition bought it for about $250M (two sources, C). If any meaningful part of that consideration was stock, Cognition gained $100M+ of cash. 'Net burn' measured as capital raised minus cash held would then be far below $20M even with -$55M of operating FCF. The model labels the deal 'net-zero cash (stock deal plus acquired cash)', which contradicts itself: a stock deal with acquired cash is a net cash inflow. The company claim is still unverifiable (B), but the model does not contradict it.",
+  "evidence": "TechCrunch 2025-08-01: \"investors opted to leave the company with over $100 million in capital\" and \"Two other sources estimated to TechCrunch that Cognition paid $250 million\" https://techcrunch.com/2025/08/01/more-details-emerge-on-how-windsurfs-vcs-and-founders-got-paid-from-the-google-deal/ ; Cognition blog: \"total net burn under $20M across the company's entire history\" https://cognition.com/blog/funding-growth-and-the-next-frontier-of-ai-coding-agents ; work/monthly_cognition_{low,base,high}.csv",
+  "evidence_class": "C",
+  "recommended_change": "Drop the inconsistency claim. Model the Windsurf deal as stock plus about $100M acquired cash (E), or show it as a scenario, and fix the acq_cash note."
+ },
+ {
+  "conclusion_id": 13,
+  "verdict": "weakened",
+  "finding": "Arithmetic verified: $7,999,998/37,679 = $212.3198 ($8,000,005/37,679 = $212.3200), and $48B/$212.32 = 226.07M shares. Reading $48B as post-money is reasonable, since Cognition's May round was explicitly '$25 billion pre-money ($26 billion post money)'. The '$330-345/share' range for the $78B round is internally inconsistent, though. Bloomberg says the $78B 'includes the money raised', so with at least $3B of new money the pre-money is at most $75B. On 226.07M shares that gives at most $331.75. $345.02 = $78B/226.07M would require $78B to be pre-money. Dilution after Series E (option-pool top-up; Dioxus and Corridor acquisitions) pushes the price lower still.",
+  "evidence": "Robinhood Ventures Fund I N-CSRS: \"Cognition AI, Inc. (Series E Preferred Stock) 37,679 9/4/2026 $ 7,999,998 $ 8,000,005\" source_documents/339f05480615_..._rvi_nxcsr93026rollforwardx_htm.htm ; Yahoo/TechCrunch: \"raised more than $1 billion at a $25 billion pre-money valuation ($26 billion post money)\" https://finance.yahoo.com/sectors/technology/articles/ai-coding-startup-cognition-raises-160000229.html ; Sacra quoting Bloomberg: \"The valuation includes the money raised.\" source_documents/a995b467e499_sacra_com_c_cognition_.html",
+  "evidence_class": "A",
+  "recommended_change": "Change the implied Dec-2026 price to about $315-332/share. Keep 226M shares, labelled D and assuming post-money."
+ },
+ {
+  "conclusion_id": 14,
+  "verdict": "weakened",
+  "finding": "'~$6.6B+' ($6,596M = 21+175+400+1,000+2,000+3,000) excludes the Mar-2025 round. The model's financing schedule totals $6,796M, including a $200M E-class assumption for that round, so the conclusion and the model disagree by $200M. No round discloses a primary/secondary split. Searches #4, #6 and #8 found no tender or secondary component, and Bloomberg's 'valuation includes the money raised' fits primary capital. The $78B valuation stands as a post-money headline.",
+  "evidence": "work/annual_cognition_base.csv (financing 2024 196M, 2025 600M, 2026 6,000M) ; evidence.csv E317 ; Cognition blog: \"Cognition has raised over $3 billion at a $78 billion valuation\" source_documents/ddc8a00d04f4_cognition_com_blog_cognition_at_78b.html",
+  "evidence_class": "B",
+  "recommended_change": "Report total primary capital as '$6.6-6.8B (primary assumed; Mar-2025 amount undisclosed)' and make the model and the text use the same figure."
+ },
+ {
+  "conclusion_id": "general",
+  "verdict": "weakened",
+  "finding": "Monte Carlo design understates uncertainty. Each dated anchor (run-rate, GM, headcount, compute) is drawn independently every iteration, so errors on adjacent anchors partly cancel. Cognition's 2026 FCF p05-p95 (-$599M to -$383M) excludes the only reported burn figure (~$800M). Baseten's 2026 revenue p05-p95 ($1.14-1.48B) is much narrower than its own deterministic bear-bull ($0.92-1.74B), and Cognition's exit run-rate p05-p95 is just $1.47-1.53B.",
+  "evidence": "model.py monte_carlo(): anchor_draw() samples tri(...) independently per anchor ; work/mc_baseten.csv, work/mc_cognition.csv",
+  "evidence_class": "D",
+  "recommended_change": "Draw one percentile per scenario path (fully correlated anchors) or a correlated copula. Until then, cite the deterministic bear/base/bull ranges and not the Monte Carlo intervals."
+ },
+ {
+  "conclusion_id": "general",
+  "verdict": "weakened",
+  "finding": "Some anchor notes and class labels in model_inputs.json misstate their source or class. (a) Baseten rr 2026-05 'D/E' is a B multiple applied to an E base, so E. It applies the 20x to May-2025 although the only dated 20x is March-to-March. (b) Baseten gm 2026-03 'Unit economics (D)': the calculation depends on an E discount and E utilization, so E. (c) Baseten wc_pct cites the CEO as 'C'. The source is the CEO on a podcast (B, E060), and he described market terms for a hypothetical order, not Baseten's contracts. (d) Baseten valuation note 'blended ~$28B': tranche sizes are undisclosed (E164 says 'unknowable'). (e) Cognition rd_compute 2026-06 presents the leased Nvidia cluster as training compute, but TechCrunch does not say what it is used for. Evidence note E247 says 'inference + model training'. (f) Cognition rd_compute 2026-12 claims 'base 2026 cash burn ~$0.5-0.6B', but the base output is $472M. (g) Cognition acq_cash 2025-07 'net-zero cash (stock deal plus acquired cash)' contradicts itself. (h) Baseten rr 2024-01 says Forbes revenue was 'for 2023', but the quote gives no year. (i) evidence.csv E090 (Baseten '~10x') is a third-party X paraphrase yet is classed B; it should be C/F.",
+  "evidence": "model_inputs.json (Baseten.rr, Baseten.gm, Baseten.scalars.wc_pct, Baseten.valuation, Cognition.rd_compute, Cognition.acq_cash) ; evidence.csv E060, E090, E164, E247 ; SiliconANGLE: \"Its annual revenue is reportedly in the 'mid single-digit millions.'\"",
+  "evidence_class": "B",
+  "recommended_change": "Correct the classes and notes as listed. Reclassify E090 to C or F."
+ },
+ {
+  "conclusion_id": "general",
+  "verdict": "upheld",
+  "finding": "Double-counting checks pass. Baseten's pre-Series-E total ($20M + $40M + $75M + $150M = $285M) matches SiliconANGLE's '$285 million over five rounds'. $585M + $1.5B = $2.085B matches '>$2B raised to date', and adding the $3B Series G matches '>$5B'. Bit Digital and WhiteFiber are counted once. Sacra's $200M/$600M is a re-statement of The Information and is correctly marked duplicate. The $4.51/GPU-hr figure re-derives ($165.2M / (1,392 x 36 x 730.5h) = $4.5128). No unit errors were found in the D-class figures.",
+  "evidence": "evidence.csv E048, E067, E113 ; counterparty_contracts.csv K001-K003 ; arithmetic recomputed in scratch script /tmp/claude-0/s/283491293501/scratchpad/alt.py",
+  "evidence_class": "D",
+  "recommended_change": "None."
+ }
+]

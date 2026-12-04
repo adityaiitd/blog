@@ -426,7 +426,7 @@ def build(inputs: dict, mc_summary: dict[str, pd.DataFrame], evidence: pd.DataFr
 
     # ---------------------------------------------------------- GPU_Unit_Econ
     gu = wb.create_sheet("GPU_Unit_Econ")
-    gu["A1"] = "Baseten dedicated-GPU unit economics (per GPU-hour)"
+    gu["A1"] = "Baseten dedicated-GPU unit economics (per GPU-hour) - CLASS E (modelled): price, discount and utilization are assumptions"
     gu["A1"].font = TITLE
     ue = inputs["_gpu"]
     items = [("Wholesale cost per B300 GPU-hour (WhiteFiber TCV / GPU-hours)", ue["cost_per_hr"], USD + ".00", "A/D: $165.2M / (1,392 GPUs x 36 mo x 730.5 h) - WhiteFiber 10-Q Aug-2026"),
@@ -480,6 +480,19 @@ def build(inputs: dict, mc_summary: dict[str, pd.DataFrame], evidence: pd.DataFr
     gu["A24"] = "Revenue needed to earn the modeled gross margin on it"
     gu["B24"] = "=B22*8766*B7*B9"
     gu["B24"].number_format = USD
+    gu["A26"] = "Sensitivity: gross margin by enterprise discount to list (other inputs as above)"
+    gu["A26"].font = BOLD
+    gu["A27"] = "Discount"
+    gu["B27"] = "Gross margin"
+    for i, dsc in enumerate([0.15, 0.25, 0.35, 0.45], start=28):
+        c = gu.cell(row=i, column=1, value=dsc)
+        c.font = BLUE
+        c.number_format = PCT
+        c = gu.cell(row=i, column=2, value=f"=IF($B$5*(1-A{i})=0,0,1-(($B$3+$B$4)/$B$7)/($B$5*(1-A{i})))")
+        c.font = BLACK
+        c.number_format = PCT
+    gu["A33"] = ("Reading: the result swings from about 38% to about 4% across plausible discounts. The realized price is "
+                 "not disclosed, so this sheet bounds the margin; it does not measure it (adversarial review).")
     gu.column_dimensions["A"].width = 70
     gu.column_dimensions["B"].width = 14
     gu.column_dimensions["C"].width = 70
@@ -534,13 +547,16 @@ def build(inputs: dict, mc_summary: dict[str, pd.DataFrame], evidence: pd.DataFr
              "=" + mref("Baseten", "Run-rate (annualized)", 29) + "/" + mref("Baseten", "Run-rate (annualized)", 17), "ratio"),
             ("Baseten", "Run-rate growth Apr-2025 -> Apr-2026 (x)", "B-: No Priors May-2026 '30x in the last 12 months'", 30,
              "=" + mref("Baseten", "Run-rate (annualized)", 27) + "/" + mref("Baseten", "Run-rate (annualized)", 15), "ratio"),
+            ("Baseten", "Run-rate growth Sep-2025 -> Sep-2026 (x)", "F: X paraphrase of Sources podcast '~10x' (unverified)", 10,
+             "=" + mref("Baseten", "Run-rate (annualized)", 32) + "/" + mref("Baseten", "Run-rate (annualized)", 20), "ratio"),
             ("Baseten", "Run-rate growth May-2026 -> Nov-2026 (x)", "B: Series G 'ARR 3x since our last fundraise'", 3,
              "=" + mref("Baseten", "Run-rate (annualized)", 34) + "/" + mref("Baseten", "Run-rate (annualized)", 28), "ratio"),
         ]
     if "Cognition" in refs:
         checks += [
-            ("Cognition", "Cumulative free cash flow Jan-2024..Sep-2025 vs 'total net burn under $20M across the company's entire history'",
-             "B: Cognition blog 2025-09-08 (self-reported)", -20_000_000, "=" + msum("Cognition", "Free cash flow", 0, 20), ">="),
+            ("Cognition", "Cumulative free cash flow Jan-2024..Sep-2025 vs 'total net burn under $20M across the company's entire history' "
+             "(info only: Windsurf brought acquired cash and the bull case passes, so this is not a contradiction)",
+             "B: Cognition blog 2025-09-08 (self-reported)", -20_000_000, "=" + msum("Cognition", "Free cash flow", 0, 20), "info"),
             ("Cognition", "2026 free cash flow vs 'could push total cash burn to $800 million this year'",
              "C: The Information 2026-08-27 via TechCrunch (projection)", -800_000_000, "=" + msum("Cognition", "Free cash flow", 24, 35), ">="),
             ("Cognition", "Q2-2026 free cash flow vs 'burned roughly $200 million in Q2 2026'",
