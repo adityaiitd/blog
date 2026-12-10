@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hard-Tech Atlas</title>
+<meta name="claude:search" content="An interactive atlas of the hard-engineering economy: defense, space, semiconductors, power grid and heavy machinery. Click through budget treemaps, eight supply-chain trees from finished machine down to raw metals and gases, a company screener, money and insurance flows, a country tile map, and a ranked list of business entry wedges with a growth simulator. Blueprint-blue header, plain-language explanations on every card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an analyst terminal that still explains itself to a 10-year-old, plain sentence first, numbers second
+   IDEA an engineering drawing set: blueprint title band, one sheet per question, parts drawn as a bill of materials
+   PICTURE on each sheet the real chart: the longest factory queues, budget treemap, tier-by-tier part tree, cash-gap timeline, wedge ranking
+   COLOUR white drafting paper, blueprint blue band, one safety red for chokepoints; regimes red / blue / teal with text labels
+   TYPE Barlow Semi Condensed (drawing lettering) for titles and figures + Inter for text and tables
+   LAYOUT blue band with title and sheet tabs; below, finding and figures left, chart right; phone stacks title, chart, controls */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#0f1720,#e7edf6);--mute:light-dark(#4b5869,#9db0c8);
+--rule:light-dark(#dbe2ec,#24324a);--panel:light-dark(#f1f5fb,#111b2e);--panel2:light-dark(#e6edf7,#16223a);
+--band:light-dark(#1446a6,#0e2c66);--bandink:#ffffff;--bandmute:#c9d8f6;
+--hot:light-dark(#d4361c,#ff6d4d);--lock:light-dark(#c62f2d,#f26766);--us:light-dark(#1f66c9,#5d9ef2);--ally:light-dark(#00806a,#2fc4a2);
+--c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);--c4:light-dark(#f2a600,#d28e05);
+--c5:light-dark(#ee7fac,#e24d8b);--c6:light-dark(#008a17,#0aac23);--c7:light-dark(#6a4ce2,#9887ef);--c8:light-dark(#ec4647,#eb6263);
+--disp:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:700;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,34px);font-weight:700;text-wrap:balance}
+h3{font-size:21px;font-weight:600}
+p{margin:.4em 0}
+.band{padding:clamp(22px,3.2vw,44px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--bandink);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px;padding-bottom:0}
+.brand{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.brand b{font-family:var(--disp);font-size:22px;letter-spacing:.01em}
+.brand small{color:var(--bandmute);font-size:14px}
+.find{position:relative;width:min(380px,100%)}
+.find input{width:100%;height:44px;border-radius:8px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;padding:0 12px;font-size:16px}
+.find input::placeholder{color:#d6e2fb}
+.find input:focus{outline:2px solid #fff;outline-offset:1px}
+.hits{position:absolute;z-index:30;left:0;right:0;top:48px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.18);overflow:hidden}
+.hits button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;cursor:pointer;border-bottom:1px solid var(--rule)}
+.hits button:hover,.hits button:focus{background:var(--panel)}
+.hits small{color:var(--mute);margin-left:6px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-top:18px}
+nav a{flex:none;color:var(--bandink);text-decoration:none;padding:11px 16px 12px;border-radius:8px 8px 0 0;font-weight:600;font-size:15px;white-space:nowrap;background:rgba(255,255,255,.08)}
+nav a:hover{background:rgba(255,255,255,.18)}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav a span{opacity:.7;font-weight:500;margin-right:6px}
+.kid{font-size:clamp(18px,2vw,21px);line-height:1.45;max-width:62ch}
+.lede{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end;margin-bottom:22px}
+.simple{border-left:4px solid var(--hot);padding:2px 0 2px 14px;margin:10px 0 0}
+.simple b{display:block;font-size:13px;color:var(--mute);font-weight:600;margin-bottom:2px}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+.grid2b{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:start}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fig1{background:var(--panel);border-radius:10px;padding:14px 16px;cursor:pointer;border:1px solid transparent;text-align:left}
+.fig1:hover{border-color:var(--rule)}
+.fig1 .n{font-family:var(--disp);font-weight:700;font-size:clamp(34px,4vw,48px);line-height:1;white-space:nowrap}
+.fig1 .c{font-size:15px;color:var(--mute);margin-top:6px}
+.panel{background:var(--panel);border-radius:10px;padding:16px 18px}
+.sec{margin-top:36px}
+.sec>h2{margin-bottom:6px}
+.rows{display:grid;gap:4px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.2em;gap:10px;align-items:center;padding:5px 6px;border-radius:6px;cursor:pointer;border:0;background:none;text-align:left;width:100%}
+.row:hover,.row:focus-visible{background:var(--panel)}
+.row .nm{font-size:15px;line-height:1.25}
+.row .nm small{display:block;color:var(--mute);font-size:13px}
+.track{height:18px;background:var(--panel2);border-radius:4px;position:relative;overflow:hidden}
+.bar{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+.val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap;border:1.5px solid currentColor;line-height:1.4}
+.b-LOCKED{color:var(--lock)}.b-ATTACKABLE_US{color:var(--us)}.b-ATTACKABLE_ALLIED{color:var(--ally)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{background:var(--panel);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card .k{font-size:18px;line-height:1.4;font-weight:500}
+.card .x{font-size:14px;color:var(--mute)}
+.card a,.go{color:var(--us);font-weight:600;text-decoration:none;font-size:15px}
+.card a:hover,.go:hover{text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--rule);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:15px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.row:focus-visible,.lk:focus-visible,button:focus-visible{outline:2px solid var(--us);outline-offset:2px}
+.lk{border:0;background:none;padding:0;color:var(--us);font-weight:600;cursor:pointer;text-align:left;font-size:inherit}
+.lk:hover{text-decoration:underline}
+.fig{position:relative;min-height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:3px;font-family:Inter,system-ui,sans-serif}
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);padding:7px 10px;border-radius:6px;font-size:14px;max-width:280px;line-height:1.35}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.crumbs button{border:0;background:var(--panel);border-radius:6px;padding:8px 12px;min-height:40px;cursor:pointer;font-weight:600}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mute);white-space:nowrap;position:sticky;top:0;background:var(--bg);cursor:pointer;user-select:none}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--panel)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
+.filters label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:600}
+.filters select,.filters input{height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);padding:0 10px;font-size:16px;min-width:9em}
+.chain{position:relative;margin-top:16px}
+.chain>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px;position:relative;z-index:1}
+.colh{font-family:var(--disp);font-weight:600;font-size:17px;margin-bottom:8px;line-height:1.15}
+.colh small{display:block;font-family:Inter,system-ui,sans-serif;font-size:13px;color:var(--mute);font-weight:500}
+.node{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--rule);border-left:5px solid var(--rule);border-radius:8px;padding:8px 10px;margin-bottom:10px;cursor:pointer;transition:opacity .2s}
+.node b{display:block;font-size:14px;line-height:1.25;font-weight:600}
+.node small{display:block;font-size:13px;color:var(--mute);margin-top:3px}
+.node.LOCKED{border-left-color:var(--lock)}.node.ATTACKABLE_US{border-left-color:var(--us)}.node.ATTACKABLE_ALLIED{border-left-color:var(--ally)}
+.node.sys{border:2px solid var(--ink);background:var(--panel)}
+.node.dim,.edge.dim{opacity:.18}
+.node.sel{box-shadow:0 0 0 3px var(--hot)}
+.edge{fill:none;stroke:var(--mute);stroke-width:1.5;opacity:.55}
+.edge.on{stroke:var(--hot);stroke-width:2.5;opacity:1}
+.goes{display:none}
+.drawer{position:fixed;z-index:40;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);border-left:1px solid var(--rule);box-shadow:-12px 0 32px rgba(0,0,0,.18);overflow-y:auto;padding:0 22px 40px}
+.dtop{position:sticky;top:0;background:var(--bg);display:flex;gap:8px;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--rule);margin-bottom:14px;z-index:2}
+.dtop button{border:1px solid var(--rule);background:var(--bg);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin:14px 0}
+.facts div{background:var(--panel);border-radius:8px;padding:8px 10px}
+.facts b{display:block;font-family:var(--disp);font-size:24px;line-height:1.1;white-space:nowrap}
+.facts span{font-size:13px;color:var(--mute)}
+dl{margin:8px 0;display:grid;gap:10px}
+dt{font-size:13px;font-weight:600;color:var(--mute)}
+dd{margin:2px 0 0}
+ul.tight{margin:4px 0;padding-left:1.1em}
+ul.tight li{margin:2px 0}
+.compass{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:". n ." "w c e" ". s .";gap:8px;margin:12px 0;font-size:14px}
+.compass>div{background:var(--panel);border-radius:8px;padding:8px 10px}
+.compass .c{grid-area:c;background:var(--ink);color:var(--bg);display:grid;place-items:center;text-align:center;font-weight:700;font-family:var(--disp);font-size:18px}
+.compass h4{margin:0 0 4px;font-size:13px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-auto-rows:minmax(84px,auto);gap:8px}
+.tile{border:1.5px solid var(--rule);border-radius:10px;background:var(--panel);padding:8px;cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+.tile b{font-family:var(--disp);font-size:24px;line-height:1}
+.tile span{font-size:13px;line-height:1.2}
+.tile small{font-size:13px;color:var(--mute);white-space:nowrap}
+.tile:hover,.tile[aria-pressed=true]{border-color:var(--ink);background:var(--panel2)}
+.sliders{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 18px;margin:10px 0}
+.sl{display:grid;gap:2px;font-size:14px}
+.sl span{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.sl output{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+input[type=range]{width:100%;height:32px;accent-color:var(--band);margin:0}
+.big{font-family:var(--disp);font-weight:700;font-size:clamp(44px,6vw,72px);line-height:1;white-space:nowrap}
+.yr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;height:210px;margin:14px 0 6px;border-bottom:1px solid var(--rule)}
+.yr div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px}
+.yr i{display:block;border-radius:4px 4px 0 0;min-height:2px}
+.yr i+i{border-radius:0;margin-top:0}
+.yrl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;text-align:center;font-size:13px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{border-top:4px solid var(--band);padding-top:10px}
+.step .big{font-size:36px}
+pre{background:var(--panel);padding:14px;border-radius:8px;font-size:13px;overflow-x:auto;line-height:1.45}
+code{overflow-wrap:anywhere}
+.btn{border:0;background:var(--band);color:#fff;border-radius:8px;min-height:44px;padding:0 16px;font-weight:600;cursor:pointer}
+.btn.alt{background:var(--panel2);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--mute);align-items:center}
+.gap{position:relative;height:20px;background:var(--panel2);border-radius:4px}
+.gap i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--hot)}
+.gap em{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.axis{position:relative;height:18px;font-size:13px;color:var(--mute)}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+#loading{padding:40px max(5vw,16px)}
+.view[hidden]{display:none}
+footer{border-top:1px solid var(--rule);margin-top:40px;padding-top:16px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.grid2,.grid2b{grid-template-columns:minmax(0,1fr)}.lede{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr);gap:4px}.chain>svg{display:none}.goes{display:block}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{grid-column:auto!important;grid-row:auto!important}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.row{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.6em}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.compass{grid-template-columns:minmax(0,1fr);grid-template-areas:"c" "n" "w" "e" "s"}.hide-s{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top band">
+ <div class="wrap">
+  <div class="brand"><div><b>Hard-Tech Atlas</b> <small>Defense, space, chips, grid and heavy machines, December 2026</small></div>
+   <div class="find"><input id="q" type="search" placeholder="Find a company, part or country" autocomplete="off" aria-label="Find a company, part or country"><div class="hits" id="hits" hidden></div></div></div>
+  <h1 id="headline">The world wants more machines than it can build. A few small parts decide who waits.</h1>
+  <nav id="nav" aria-label="Sheets">
+   <a href="#start"><span>1</span>Start here</a><a href="#money"><span>2</span>Where the money goes</a><a href="#chains"><span>3</span>Supply chains</a><a href="#companies"><span>4</span>Companies</a><a href="#plumbing"><span>5</span>Who pays, banks, insures</a><a href="#countries"><span>6</span>Countries</a><a href="#wedges"><span>7</span>Where to enter</a><a href="#data"><span>8</span>Data</a>
+  </nav>
+ </div>
+</header>
+
+<main class="band"><div class="wrap">
+<div id="loading"><p class="kid">Opening the atlas. Every card has a one-line plain explanation first, then the expert numbers.</p><p class="mute" id="loadmsg">Loading data…</p></div>
+
+<section class="view" id="v-start" hidden>
+ <div class="lede"><div><p class="kid" id="startKid"></p></div></div>
+ <div class="grid2">
+  <div><div class="figs" id="figs"></div>
+   <div class="panel" style="margin-top:14px"><h3>Three kinds of parts</h3>
+    <dl id="regimeKey"></dl></div></div>
+  <div><h2>The longest lines in the world's factories</h2>
+   <p class="mute small">Weeks you wait if you order today. Click any part to see who makes it and why it is stuck.</p>
+   <div class="rows" id="waitRows" style="margin-top:12px"></div></div>
+ </div>
+ <div class="sec"><h2>What to remember</h2><p class="mute">Big idea first, expert numbers underneath.</p><div class="cards" id="takeaways" style="margin-top:12px"></div></div>
+</section>
+
+<section class="view" id="v-money" hidden>
+ <div class="lede"><div><h2>Follow the money from the budget to the part</h2>
+  <div class="simple"><b>The simple version</b>Countries and companies spend giant piles of money every year. Click a box to see what it is spent on. Bigger box, more money.</div></div>
+  <div class="chips" id="moneyTabs"></div></div>
+ <div class="grid2b">
+  <div><div class="crumbs" id="crumbs"></div><div class="fig" id="tmFig"><svg id="tm" role="img" aria-label="Treemap of spending"></svg></div></div>
+  <div class="panel"><h3 id="tmTitle"></h3><p class="small" id="tmPlain"></p><div class="rows" id="tmRows" style="margin-top:10px"></div></div>
+ </div>
+ <div class="sec"><h2>Every sector: how much is spent, how much is waiting</h2><p class="mute small">Backlog is work already ordered but not yet built. Wait is how long a new buyer queues.</p>
+  <div class="scroll"><table class="stack" id="secTable"></table></div></div>
+</section>
+
+<section class="view" id="v-chains" hidden>
+ <div class="lede"><div><h2>Take one machine apart, all the way down to the raw metal</h2>
+  <div class="simple"><b>The simple version</b>A submarine or a chip factory is built from big pieces, which are built from smaller pieces, which come from raw stuff like titanium or helium. Somewhere down the chain one piece is slow. That piece decides how fast everything gets built.</div></div></div>
+ <div class="chips" id="sysTabs"></div>
+ <div class="panel" style="margin-top:14px" id="sysHead"></div>
+ <div class="filters"><div class="chips" id="regFilter"></div><span class="small mute">Lines show which part goes into which. Click a part to light up its path.</span></div>
+ <div class="chain" id="chain"><svg id="chainSvg" aria-hidden="true"></svg><div class="cols" id="cols"></div></div>
+</section>
+
+<section class="view" id="v-companies" hidden>
+ <div class="lede"><div><h2>The giants and the gatekeepers</h2>
+  <div class="simple"><b>The simple version</b>Giants build the whole plane or ship. Gatekeepers make one special part nobody else can. The gatekeepers often keep more of each dollar.</div></div></div>
+ <div class="grid2">
+  <div><h3>Profit kept per dollar of sales, by tier</h3><p class="small mute">Median EBITDA margin of the companies in this atlas.</p><div class="rows" id="marginRows" style="margin-top:10px"></div></div>
+  <div><h3>Who is in the atlas</h3><div class="figs" id="coFigs" style="margin-top:10px"></div></div>
+ </div>
+ <div class="filters" id="coFilters"></div>
+ <p class="small mute" id="coCount"></p>
+ <div class="scroll" style="max-height:70vh"><table id="coTable"></table></div>
+</section>
+
+<section class="view" id="v-plumbing" hidden>
+ <div class="lede"><div><h2>Small suppliers pay first and get paid last</h2>
+  <div class="simple"><b>The simple version</b>Imagine you bake cakes. You must buy flour today, but the customer pays you months after the party. If you have no savings, you cannot take the order. That gap is where most small factories get stuck.</div></div></div>
+ <div class="grid2b">
+  <div><h3>The cash gap, part by part</h3><p class="small mute">Red is the time a supplier's own cash is stuck between paying for material and being paid by the customer.</p><div id="gapRows" style="margin-top:12px"></div></div>
+  <div class="panel"><h3>How the money moves</h3><dl id="plumbKey"></dl></div>
+ </div>
+ <div class="sec"><h2>Who pays</h2><p class="mute small">Contract types and when the cash actually arrives.</p><div class="cards" id="vehicles" style="margin-top:12px"></div></div>
+ <div class="sec"><h2>Who banks</h2><p class="mute small">Government and private lenders that can fund the gap.</p><div class="cards" id="rails" style="margin-top:12px"></div></div>
+ <div class="sec"><h2>Who insures</h2><p class="mute small">Policies that let a young company promise what a giant would promise.</p><div class="cards" id="wraps" style="margin-top:12px"></div></div>
+ <div class="sec"><h2>Every money and risk link in the atlas</h2><div class="chips" id="flowTabs" style="margin:10px 0"></div><div class="scroll"><table class="stack" id="flowTable"></table></div></div>
+</section>
+
+<section class="view" id="v-countries" hidden>
+ <div class="lede"><div><h2>Which country can build what, and under which rules</h2>
+  <div class="simple"><b>The simple version</b>Some parts can only be made in the US by people with security passes. Others can be made by friendly countries, which is often faster and cheaper. Click a country to see what it is good at.</div></div></div>
+ <div class="tiles" id="tiles"></div>
+ <div class="sec"><h2>Side by side</h2><div class="scroll"><table class="stack" id="ctyTable"></table></div></div>
+</section>
+
+<section class="view" id="v-wedges" hidden>
+ <div class="lede"><div><h2>Twenty ways in, ranked</h2>
+  <div class="simple"><b>The simple version</b>A wedge is a small first business that can grow into a big one. Move the sliders to say what matters most to you and the ranking changes.</div></div></div>
+ <details class="panel" open><summary style="cursor:pointer;font-weight:600">What matters to you (weights)</summary><div class="sliders" id="weights"></div><button class="btn alt" id="wReset" type="button">Reset weights</button></details>
+ <div class="rows" id="wedgeRows" style="margin-top:16px"></div>
+ <div class="sec" id="simSec"><h2>Simulator: how fast to $100M, and how much cash it takes</h2>
+  <div class="simple"><b>The simple version</b>Pick a wedge, then change the numbers. The bars show sales each year. The lender pays for most of the materials, so you need less of your own money.</div>
+  <div class="grid2" style="margin-top:16px">
+   <div><label class="filters" style="margin-top:0"><span class="small mute" style="font-weight:600">Wedge</span></label><select id="simWedge" style="height:44px;width:100%;border:1px solid var(--rule);border-radius:8px;background:var(--bg);padding:0 10px;font-size:16px"></select>
+    <div class="sliders" id="simInputs" style="grid-template-columns:minmax(0,1fr)"></div></div>
+   <div><div class="panel"><span class="small mute">Annual sales pass $100M in</span><div class="big" id="simBig"></div><p class="small" id="simSub"></p>
+    <div class="yr" id="simBars"></div><div class="yrl"><span>Year 1</span><span>Year 2</span><span>Year 3</span><span>Year 4</span><span>Year 5</span></div>
+    <div class="legend" style="margin-top:8px"><span><i class="dot" style="background:var(--c1)"></i>Built and sold</span><span><i class="dot" style="background:var(--c2)"></i>Bought (roll-up)</span></div>
+    <div class="facts" id="simFacts"></div><p class="small mute" id="simMath"></p></div></div>
+  </div></div>
+ <div class="sec"><h2>The playbook: one engine, two divisions</h2><div id="playbook"></div></div>
+</section>
+
+<section class="view" id="v-data" hidden>
+ <div class="lede"><div><h2>The data behind every sheet</h2>
+  <div class="simple"><b>The simple version</b>Everything on these pages comes from one file. You can copy it and load it into your own tools.</div></div></div>
+ <div class="figs" id="dataFigs" style="grid-template-columns:repeat(auto-fit,minmax(10em,1fr))"></div>
+ <div class="sec grid2"><div><h3>Sources and caveats</h3><div id="sources" class="small"></div><h3 style="margin-top:20px">Side note: drilling and fuel cells</h3><div id="subsurface" class="small"></div></div>
+  <div><h3>Schema</h3><p class="small mute">The graph has five main lists. Ids connect them.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0"><button class="btn" id="copyJson" type="button">Copy full JSON</button><button class="btn alt" id="copySchema" type="button">Copy schema</button><span class="small mute" id="copyMsg" role="status"></span></div><pre><code id="schema"></code></pre></div></div>
+</section>
+
+<footer>Figures are rounded public numbers and estimates as of late 2026, marked per record. Not investment advice. Check filings before acting on any number.</footer>
+</div></main>
+
+<aside class="drawer" id="drawer" hidden aria-label="Details"><div class="dtop"><button id="dBack" type="button">Back</button><button id="dClose" type="button">Close</button></div><div id="dBody"></div></aside>
+<div class="tip" id="tip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>typeof v==='number'&&isFinite(v);
+const fmtB=v=>!num(v)?'n/a':v>=1000?'$'+(v/1000).toFixed(v>=10000?0:1)+'T':v>=10?'$'+Math.round(v)+'B':v>=1?'$'+v.toFixed(1)+'B':'$'+Math.round(v*1000)+'M';
+const fmtM=v=>!num(v)?'n/a':v>=1000?'$'+(v/1000).toFixed(1)+'B':'$'+(v>=10?Math.round(v):v.toFixed(1))+'M';
+const pct=v=>num(v)?Math.round(v)+'%':'n/a';
+const list=a=>Array.isArray(a)?a:(a?[a]:[]);
+const PILLAR={Power_Grid:['Power grid','--c4'],Heavy_Machinery_Aero:['Engines, planes and heavy machines','--c1'],Defense_Hypersonics:['Defense and hypersonics','--c2'],Space_Systems:['Space','--c3'],Semiconductors_Test:['Chips and chip testing','--c5'],Specialty_Gases_Materials:['Gases and special materials','--c6']};
+const PORDER=['Heavy_Machinery_Aero','Defense_Hypersonics','Space_Systems','Power_Grid','Semiconductors_Test','Specialty_Gases_Materials'];
+const TIER={EndBuyer_Gov:['Buyer','The government or company that pays for the finished thing'],Tier1_Prime:['Tier 1','Builds the whole machine'],Tier2_SubPrime:['Tier 2','Builds the big modules'],Tier3_Chokepoint:['Tier 3','Makes the hard little part'],Tier0_RawChemEnergetic:['Tier 0','Raw metal, gas or chemical']};
+const TORDER=['EndBuyer_Gov','Tier1_Prime','Tier2_SubPrime','Tier3_Chokepoint','Tier0_RawChemEnergetic'];
+const REG={LOCKED:['Locked','Needs a security pass or an exact copy of a secret recipe. Only cleared factories, mostly in the US, can make it.'],ATTACKABLE_US:['Open in the US','Many small American shops could make it if someone pays for the material up front and checks every part.'],ATTACKABLE_ALLIED:['Open with allies','Friendly countries like Japan, Korea, Mexico or Germany can make it to a common standard, often faster.']};
+const SEC={Commercial_Global:'Sells worldwide',Copy_Exact_Fab:'Copy-exact fab lock',ITAR_DFARS_US:'US rules (ITAR, DFARS)',AUKUS_NATO_Allied:'Allied (NATO, AUKUS)'};
+const FLOW={PREPAYMENT_OR_CONTRACT:'Who pays',BANK_SPV_OR_OSC_CREDIT:'Who banks',INSURANCE_OR_WARRANTY:'Who insures',PHYSICAL_BOM:'Parts'};
+const pdot=p=>`<i class="dot" style="background:var(${(PILLAR[p]||[,'--mute'])[1]})"></i>`;
+const badge=r=>REG[r]?`<span class="badge b-${r}">${r==='LOCKED'?'&#9679; ':''}${REG[r][0]}</span>`:'';
+let A,I={co:{},node:{},sys:{},ent:{},cty:{},w:{}};
+const done={};
+function lk(id,label){const k=I.co[id]?'co':I.node[id]?'node':I.sys[id]?'sys':I.ent[id]?'ent':I.cty[id]?'cty':I.w[id]?'w':null;const o=k&&I[k][id];const t=label||(o&&o.name)||id;return k?`<button class="lk" type="button" data-k="${k}" data-id="${esc(id)}">${esc(t)}</button>`:esc(t)}
+const median=a=>{a=a.filter(num).sort((x,y)=>x-y);if(!a.length)return null;const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+
+/* ---------- loading ---------- */
+async function load(){
+ const res=await fetch('hard_tech_atlas.json');
+ if(!res.ok)throw new Error('HTTP '+res.status);
+ const rd=res.body.getReader();const parts=[];let got=0;
+ for(;;){const {done:d,value}=await rd.read();if(d)break;parts.push(value);got+=value.length;$('#loadmsg').textContent='Loading data… '+Math.round(got/1024)+' KB received'}
+ A=JSON.parse(await new Blob(parts).text());
+ for(const c of A.companies||[])I.co[c.id]=c;
+ for(const n of A.bottleneck_nodes||[])I.node[n.id]=n;
+ for(const s of A.systems||[])I.sys[s.id]=s;
+ for(const e of A.entities||[])I.ent[e.id]=e;
+ for(const c of A.countries||[])I.cty[c.id]=c;
+ for(const w of A.wedges||[])I.w[w.id]=w;
+ score();$('#loading').hidden=true;route();
+}
+
+/* ---------- routing ---------- */
+const VIEWS=['start','money','chains','companies','plumbing','countries','wedges','data'];
+const R={},RE={};
+function route(){if(!A)return;let h=location.hash.slice(1);if(!VIEWS.includes(h))h='start';
+ for(const v of VIEWS)$('#v-'+v).hidden=v!==h;
+ $$('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+h?'page':'false'));
+ try{if(!done[h]){R[h]();done[h]=1}else if(RE[h])RE[h]()}catch(e){console.error(e);$('#v-'+h).insertAdjacentHTML('beforeend','<p class="mute">This sheet hit an error: '+esc(e.message)+'</p>')}}
+addEventListener('hashchange',route);
+
+/* ---------- drawer ---------- */
+const stack=[];
+function openD(k,id,push=true){const o=I[k]&&I[k][id];if(!o)return;if(push)stack.push([k,id]);$('#dBody').innerHTML=D[k](o);$('#drawer').hidden=false;$('#dBack').style.visibility=stack.length>1?'visible':'hidden';$('#drawer').scrollTop=0;$('#dClose').focus()}
+function closeD(){$('#drawer').hidden=true;stack.length=0}
+$('#dClose').addEventListener('click',closeD);
+$('#dBack').addEventListener('click',()=>{stack.pop();const t=stack[stack.length-1];t?openD(t[0],t[1],false):closeD()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#drawer').hidden)closeD();$('#hits').hidden=true}});
+document.addEventListener('click',e=>{if(!e.target.closest('.find'))$('#hits').hidden=true;const b=e.target.closest('[data-k]');if(b){e.preventDefault();openD(b.dataset.k,b.dataset.id);$('#hits').hidden=true}});
+const facts=a=>`<div class="facts">${a.filter(x=>x[1]!==null&&x[1]!==undefined&&x[1]!=='n/a').map(([l,v])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>`;
+const dlist=a=>`<dl>${a.filter(x=>x[1]&&(!Array.isArray(x[1])||x[1].length)).map(([t,v,raw])=>`<div><dt>${esc(t)}</dt><dd>${raw?v:Array.isArray(v)?`<ul class="tight">${v.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:esc(v)}</dd></div>`).join('')}</dl>`;
+const src=o=>o.as_of||o.confidence?`<p class="small mute">${esc(o.confidence==='reported'?'Reported':'Estimate')}${o.as_of?', '+esc(o.as_of):''}</p>`:'';
+function upOf(id){return (A.flows||[]).filter(f=>f.flow_type==='PHYSICAL_BOM'&&f.to_id===id)}
+function downOf(id){return (A.flows||[]).filter(f=>f.flow_type==='PHYSICAL_BOM'&&f.from_id===id)}
+const D={
+ node:n=>`<p class="small mute">${esc((TIER[n.tier]||[''])[0])}: ${esc((TIER[n.tier]||['',''])[1])}</p><h2>${esc(n.name)}</h2><p class="kid" style="margin-top:10px">${esc(n.plain)}</p><p>${badge(n.regime)}</p><p class="small">${esc(n.regime_reason)}</p>
+  ${facts([['weeks to get one',num(n.wait_weeks)?n.wait_weeks+' wk':null],['short of demand',num(n.capacity_deficit_pct)?n.capacity_deficit_pct+'%':null],['sold per year',num(n.annual_market_usd_b)?fmtB(n.annual_market_usd_b):null],['buyout price',num(n.acquisition_multiple_ev_ebitda)?n.acquisition_multiple_ev_ebitda+'x EBITDA':null]])}
+  ${dlist([['Why it is stuck',n.why_choked],['Who makes it',list(n.sole_source_owners).map(x=>lk(x)).join(', '),1],['Certificates needed',n.cert_required],['How we would prove every unit is good',n.kla_verification_method],['How we would insure it or keep spares',n.hot_swap_or_insurance_mechanism],['Goes into',downOf(n.id).map(f=>lk(f.to_id)+(f.terms_summary?` <span class="mute small">(${esc(f.terms_summary)})</span>`:'')).join('<br>'),1],['Made from',upOf(n.id).map(f=>lk(f.from_id)).join('<br>'),1],['Used in',list(n.system_ids).map(x=>lk(x)).join(', '),1],['Domestic melt or ITAR locked',n.domestic_melt_or_itar_locked===true?'Yes':n.domestic_melt_or_itar_locked===false?'No':null]])}${src(n)}`,
+ sys:s=>`<p class="small mute">Flagship system</p><h2>${esc(s.name)}</h2><p class="kid" style="margin-top:10px">${esc(s.plain)}</p><p>${esc(s.expert_summary)}</p>${facts([['cost per unit',num(s.unit_cost_usd_m)?fmtM(s.unit_cost_usd_m):null],['months to deliver',num(s.lead_time_months)?s.lead_time_months+' mo':null]])}${dlist([['Biggest chokepoint',lk(s.headline_chokepoint),1],['Who builds it',list(s.tier1_owners).map(x=>lk(x)).join(', '),1],['Who buys it',list(s.end_buyers)]])}<p><a class="go" href="#chains" data-sys="${esc(s.id)}">Open its supply chain</a></p>`,
+ co:c=>{const owns=(A.bottleneck_nodes||[]).filter(n=>list(n.sole_source_owners).includes(c.id));const fl=(A.flows||[]).filter(f=>f.flow_type!=='PHYSICAL_BOM'&&(f.from_id===c.id||f.to_id===c.id));
+  const cell=(t,a)=>`<h4>${t}</h4>${a.length?a.map(f=>`<div>${lk(f.id)}${f.t?` <span class="mute">${esc(f.t)}</span>`:''}</div>`).join(''):'<span class="mute">None mapped</span>'}`;
+  const pay=fl.filter(f=>f.flow_type==='PREPAYMENT_OR_CONTRACT'&&f.to_id===c.id).map(f=>({id:f.from_id,t:f.terms_summary})),paid=fl.filter(f=>f.flow_type==='PREPAYMENT_OR_CONTRACT'&&f.from_id===c.id).map(f=>({id:f.to_id,t:f.terms_summary})),bank=fl.filter(f=>f.flow_type==='BANK_SPV_OR_OSC_CREDIT').map(f=>({id:f.from_id===c.id?f.to_id:f.from_id,t:f.terms_summary})),ins=fl.filter(f=>f.flow_type==='INSURANCE_OR_WARRANTY').map(f=>({id:f.from_id===c.id?f.to_id:f.from_id,t:f.terms_summary}));
+  return `<p class="small mute">${pdot(c.pillar)}${esc((PILLAR[c.pillar]||[c.pillar])[0])}, ${esc((TIER[c.tier]||[''])[0])}, ${esc(c.size_class||'')}</p><h2>${esc(c.name)}</h2><p class="small mute">${esc([c.ticker,c.status,c.hq_country].filter(Boolean).join(', '))}</p><p class="kid" style="margin-top:10px">${esc(c.plain)}</p>
+  ${facts([['market value',num(c.market_cap_usd_b)?fmtB(c.market_cap_usd_b):null],['sales per year',num(c.revenue_usd_b)?fmtB(c.revenue_usd_b):null],['orders waiting',num(c.backlog_usd_b)?fmtB(c.backlog_usd_b):null],['years of work booked',num(c.backlog_years)?c.backlog_years.toFixed(1)+' yr':null],['growth per year',num(c.growth_cagr_pct)?pct(c.growth_cagr_pct):null],['EBITDA margin',num(c.ebitda_margin_pct)?pct(c.ebitda_margin_pct):null]])}
+  <h3 style="margin-top:6px">Money map</h3><div class="compass"><div style="grid-area:n">${cell('Who banks them',bank)}</div><div style="grid-area:w">${cell('Who pays them',pay)}</div><div class="c">${esc(c.name)}</div><div style="grid-area:e">${cell('Who they pay',paid)}</div><div style="grid-area:s">${cell('Who insures them',ins)}</div></div>
+  ${dlist([['Chokepoints they control',owns.map(n=>lk(n.id)).join(', '),1],['Key programs',list(c.key_programs)],['Funded and banked by',list(c.financiers)],['What slows them down',list(c.upstream_bottlenecks)],['Main buyers',list(c.downstream_buyers)],['Factories in',list(c.mfg_countries).map(x=>lk(x)).join(', '),1],['Security rules',SEC[c.security_regime]]])}${src(c)}`},
+ ent:e=>{const fl=(A.flows||[]).filter(f=>f.from_id===e.id||f.to_id===e.id);return `<p class="small mute">${esc((e.kind||'').replace(/_/g,' '))}${e.country?', '+esc(e.country):''}</p><h2>${esc(e.name)}</h2><p class="kid" style="margin-top:10px">${esc(e.plain)}</p>${dlist([['Links in the atlas',fl.map(f=>`${esc(FLOW[f.flow_type]||'')}: ${lk(f.from_id)} to ${lk(f.to_id)}${f.terms_summary?` <span class="mute small">${esc(f.terms_summary)}</span>`:''}`).join('<br>'),1]])}`},
+ cty:c=>{const cos=(A.companies||[]).filter(x=>x.hq_country===c.id).sort((a,b)=>(b.market_cap_usd_b||0)-(a.market_cap_usd_b||0));return `<p class="small mute">${esc(c.bloc)}</p><h2>${esc(c.name)}</h2><p class="kid" style="margin-top:10px">${esc(c.plain)}</p><p><b>${esc(c.verdict)}</b></p>${facts([['defense spend',num(c.defense_spend_usd_b)?fmtB(c.defense_spend_usd_b):null],['companies here',cos.length||null]])}${dlist([['Good at',list(c.tier2_strengths)],['Spare or fast capacity',list(c.idle_or_fast_capacity)],['Legal borders',list(c.legal_borders)],['Tariffs and trade rules',list(c.tariffs_and_trade)],['Government money on offer',list(c.gov_credit)],['Best wedges here',list(c.best_wedges).map(x=>lk(x)).join(', '),1],['Headquartered here',cos.map(x=>lk(x.id)).join(', '),1]])}`},
+ w:w=>`<p class="small mute">${esc(w.division==='Cleared_Defense_Space'?'Division B: cleared defense and space':'Division A: commercial power, compute and chips')}</p><h2>${esc(w.name)}</h2><p class="kid" style="margin-top:10px">${esc(w.plain)}</p>${facts([['score',num(w._score)?Math.round(w._score):null],['average deal',fmtM(w.avg_deal_usd_m)],['deals to $100M',w.deals_to_100m],['months to first sale',w.months_to_first_rev],['months to $100M',w.months_to_100m],['gross margin',pct(w.gross_margin_pct)],['equity needed',fmtM(w.equity_required_usd_m)],['year-3 EBITDA',pct(w.yr3_ebitda_margin_pct)]])}${dlist([['Why now',w.why_now],['First customer move',w.first_customer_move],['Who buys',list(w.target_customers)],['Where it can be built',list(w.allowed_geographies)],['How the lender SPV works',w.credit_spv_structure],['What to buy later',list(w.future_mna_chokepoints).map(x=>lk(x)).join(', '),1],['Risks',w.risks],['Repeat purchase',w.recurring?'Yes, recurring':'Mostly one-off']])}<p><button class="btn" type="button" data-sim="${esc(w.id)}">Run it in the simulator</button></p>`
+};
+document.addEventListener('click',e=>{const s=e.target.closest('[data-sim]');if(s){closeD();state.sim=s.dataset.sim;location.hash='wedges';setTimeout(()=>{$('#simWedge').value=state.sim;simPreset();$('#simSec').scrollIntoView({behavior:'smooth'})},60)}const g=e.target.closest('[data-sys]');if(g){state.sys=g.dataset.sys;closeD();if(done.chains)R.chains();}});
+const state={sys:null,reg:null,sel:null,mkey:'defense',focus:[],flowT:'PREPAYMENT_OR_CONTRACT',sort:['market_cap_usd_b',-1],sim:null};
+
+/* ---------- search ---------- */
+$('#q').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();const h=$('#hits');if(q.length<2||!A){h.hidden=true;return}
+ const pool=[...(A.companies||[]).map(o=>['co',o,o.ticker]),...(A.bottleneck_nodes||[]).map(o=>['node',o,'part']),...(A.systems||[]).map(o=>['sys',o,'machine']),...(A.countries||[]).map(o=>['cty',o,'country']),...(A.wedges||[]).map(o=>['w',o,'wedge']),...(A.entities||[]).map(o=>['ent',o,(o.kind||'').replace(/_/g,' ')])];
+ const r=pool.filter(([,o,t])=>(o.name+' '+(t||'')+' '+o.id).toLowerCase().includes(q)).slice(0,9);
+ h.innerHTML=r.length?r.map(([k,o,t])=>`<button type="button" data-k="${k}" data-id="${esc(o.id)}">${esc(o.name)}<small>${esc(t||'')}</small></button>`).join(''):'<p style="padding:10px 12px;margin:0" class="mute">Nothing found</p>';h.hidden=false});
+
+/* ---------- 1 start ---------- */
+R.start=()=>{
+ const bw=A.budget_waterfall||{};const t=(A.takeaways||[]);
+ $('#startKid').textContent=(t[0]&&t[0].kid)||'';
+ const F=[['defense','spent on armies, navies and missiles every year','money'],['space','the whole space economy each year','money'],['semis','the chip world, from factories to gases','money'],['industrial','machines already ordered and waiting to be built','money']];
+ $('#figs').innerHTML=F.map(([k,c])=>bw[k]?`<button class="fig1" type="button" data-mk="${k}"><div class="n">${fmtB(bw[k].value_usd_b)}</div><div class="c">${esc(c)}</div></button>`:'').join('');
+ $$('#figs [data-mk]').forEach(b=>b.addEventListener('click',()=>{state.mkey=b.dataset.mk;state.focus=[];location.hash='money';if(done.money)R.money()}));
+ $('#regimeKey').innerHTML=Object.keys(REG).map(r=>`<div><dt>${badge(r)}</dt><dd class="small">${esc(REG[r][1])} <span class="mute">${(A.bottleneck_nodes||[]).filter(n=>n.regime===r).length} parts in the atlas.</span></dd></div>`).join('');
+ const top=(A.bottleneck_nodes||[]).filter(n=>num(n.wait_weeks)).sort((a,b)=>b.wait_weeks-a.wait_weeks).slice(0,14);const mx=top.length?top[0].wait_weeks:1;
+ $('#waitRows').innerHTML=top.map(n=>`<button class="row" type="button" data-k="node" data-id="${esc(n.id)}"><span class="nm">${esc(n.name)}<small>${badge(n.regime)} ${list(n.sole_source_owners).length} maker${list(n.sole_source_owners).length===1?'':'s'}</small></span><span class="track"><span class="bar" style="width:${(n.wait_weeks/mx*100).toFixed(1)}%;background:${n.regime==='LOCKED'?'var(--lock)':n.regime==='ATTACKABLE_US'?'var(--us)':'var(--ally)'}"></span></span><span class="val">${n.wait_weeks} wk</span></button>`).join('');
+ $('#takeaways').innerHTML=t.map(x=>`<div class="card"><div class="k">${esc(x.kid)}</div><div class="x">${esc(x.expert)}</div>${VIEWS.includes(x.view)&&x.view!=='start'?`<a href="#${x.view}">Show me</a>`:''}</div>`).join('');
+};
+
+/* ---------- 2 money ---------- */
+const MK=[['defense','Defense'],['space','Space'],['semis','Chips'],['industrial','Industrial orders']];
+R.money=()=>{
+ $('#moneyTabs').innerHTML=MK.filter(([k])=>A.budget_waterfall&&A.budget_waterfall[k]).map(([k,l])=>`<button class="chip" type="button" aria-pressed="${k===state.mkey}" data-m="${k}">${l}</button>`).join('');
+ $$('#moneyTabs [data-m]').forEach(b=>b.addEventListener('click',()=>{state.mkey=b.dataset.m;state.focus=[];R.money()}));
+ drawTM();
+ const secs=(A.sectors||[]).slice().sort((a,b)=>PORDER.indexOf(a.pillar)-PORDER.indexOf(b.pillar)||(b.global_annual_spend_usd_b||0)-(a.global_annual_spend_usd_b||0));
+ $('#secTable').innerHTML=`<thead><tr><th>Sector</th><th class="n">Spent per year</th><th class="n">Backlog</th><th class="n">Wait</th><th>In plain words</th></tr></thead><tbody>${secs.map(s=>`<tr><td>${pdot(s.pillar)}<b>${esc(s.name)}</b><div class="small mute">${esc(s.expert_note)}</div></td><td class="n">${fmtB(s.global_annual_spend_usd_b)}</td><td class="n">${fmtB(s.total_backlog_usd_b)}</td><td class="n">${num(s.avg_wait_months)?s.avg_wait_months+' mo':'n/a'}</td><td class="small">${esc(s.plain)}</td></tr>`).join('')}</tbody>`;
+};
+RE.money=()=>drawTM();
+function tmNode(){let n=A.budget_waterfall[state.mkey];for(const f of state.focus){const c=(n.children||[]).find(x=>x.name===f);if(!c)break;n=c}return n}
+function drawTM(){
+ const s=$('#tm');const node=tmNode();if(!node)return;
+ $('#crumbs').innerHTML=[A.budget_waterfall[state.mkey].name,...state.focus].map((x,i)=>`<button type="button" data-lv="${i}">${esc(x)}</button>`).join('<span class="mute">›</span>');
+ $$('#crumbs [data-lv]').forEach(b=>b.addEventListener('click',()=>{state.focus=state.focus.slice(0,+b.dataset.lv);drawTM()}));
+ const kids=node.children||[];const tot=node.value_usd_b||kids.reduce((a,c)=>a+(c.value_usd_b||0),0);
+ $('#tmTitle').textContent=`${node.name}: ${fmtB(tot)} a year`;$('#tmPlain').textContent=node.plain||'Click a box or a row to look inside it.';
+ $('#tmRows').innerHTML=kids.slice().sort((a,b)=>(b.value_usd_b||0)-(a.value_usd_b||0)).map(c=>`<button class="row" type="button" data-z="${esc(c.name)}" ${c.children&&c.children.length?'':'disabled'} style="${c.children&&c.children.length?'':'cursor:default'}"><span class="nm">${esc(c.name)}${c.plain?`<small>${esc(c.plain)}</small>`:''}</span><span class="track"><span class="bar" style="width:${tot?((c.value_usd_b||0)/tot*100).toFixed(1):0}%;background:var(--band)"></span></span><span class="val">${fmtB(c.value_usd_b)}</span></button>`).join('');
+ $$('#tmRows [data-z]').forEach(b=>b.addEventListener('click',()=>{if(b.disabled)return;state.focus.push(b.dataset.z);drawTM()}));
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ if(!window.d3){s.innerHTML=`<text x="12" y="24" fill="var(--mute)">Chart library did not load. The list beside it has the same numbers.</text>`;return}
+ const leaf=d=>!d.children||!d.children.length;
+ const root=d3.hierarchy({name:node.name,children:kids.map(c=>({...c,children:(c.children||[]).map(g=>({...g,children:undefined}))}))}).sum(d=>leaf(d)?Math.max(0,d.value_usd_b||0):0).sort((a,b)=>b.value-a.value);
+ d3.treemap().size([W,H]).paddingOuter(2).paddingTop(d=>d.depth===1&&d.children?22:2).paddingInner(2).round(true)(root);
+ const order=kids.map(c=>c.name);const col=n=>{let d=n;while(d.depth>1)d=d.parent;const i=order.indexOf(d.data.name);return i>=0&&i<8?`var(--c${i+1})`:'var(--mute)'};
+ const nodes=root.descendants().filter(d=>d.depth>0&&d.depth<=2);
+ s.innerHTML=nodes.map((d,i)=>{const w=d.x1-d.x0,h=d.y1-d.y0,c=col(d),isG=d.depth===1&&d.children;
+  const lab=isG?(w>70?`<text x="${d.x0+6}" y="${d.y0+15}" font-size="13" font-weight="600" fill="var(--ink)">${esc(d.data.name.length*7>w-60?d.data.name.slice(0,Math.max(3,Math.floor((w-60)/7)))+'…':d.data.name)} ${fmtB(d.value)}</text>`:'')
+   :(w>74&&h>36?`<text x="${d.x0+6}" y="${d.y0+17}" font-size="13" font-weight="600" fill="var(--ink)">${esc(d.data.name.length*7.2>w-10?d.data.name.slice(0,Math.max(3,Math.floor((w-10)/7.2)))+'…':d.data.name)}</text><text x="${d.x0+6}" y="${d.y0+33}" font-size="13" fill="var(--ink)">${fmtB(d.value)}</text>`:'');
+  return `<g data-i="${i}" style="cursor:pointer"><rect x="${d.x0}" y="${d.y0}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" rx="4" fill="color-mix(in srgb, ${c} ${isG?14:30}%, var(--bg))" stroke="${c}" stroke-width="${isG?0:1}"></rect>${lab}</g>`}).join('');
+ const tip=$('#tip');
+ $$('g',s).forEach(g=>{const d=nodes[+g.dataset.i];
+  g.addEventListener('mousemove',e=>{const p=d.parent&&d.parent.value?Math.round(d.value/d.parent.value*100):100;tip.innerHTML=`<b>${esc(d.data.name)}</b><br>${fmtB(d.value)}, ${p}% of ${esc(d.parent.data.name)}${d.data.plain?'<br>'+esc(d.data.plain):''}`;tip.hidden=false;tip.style.left=Math.min(e.clientX+14,innerWidth-290)+'px';tip.style.top=(e.clientY+14)+'px'});
+  g.addEventListener('mouseleave',()=>tip.hidden=true);
+  g.addEventListener('click',()=>{tip.hidden=true;let t=d;while(t.depth>1)t=t.parent;const orig=kids.find(k=>k.name===t.data.name);if(orig&&orig.children&&orig.children.length){state.focus.push(orig.name);drawTM()}})});
+}
+const tmRO=new ResizeObserver(()=>{if(done.money&&!$('#v-money').hidden)drawTM()});tmRO.observe($('#tmFig'));
+
+/* ---------- 3 chains ---------- */
+function sysSet(sid){const s=new Set((A.bottleneck_nodes||[]).filter(n=>list(n.system_ids).includes(sid)).map(n=>n.id));let grow=true;
+ while(grow){grow=false;for(const f of A.flows||[])if(f.flow_type==='PHYSICAL_BOM'&&(s.has(f.to_id)||f.to_id===sid)&&I.node[f.from_id]&&!s.has(f.from_id)){s.add(f.from_id);grow=true}}return s}
+const COLN=['Finished machine','Tier 1','Tier 2','Tier 3','Tier 0'],COLS=['','Big modules','Sub-assemblies','The hard little part','Raw metal, gas, chemical'];
+const tcol=t=>({Tier1_Prime:1,Tier2_SubPrime:2,Tier3_Chokepoint:3,Tier0_RawChemEnergetic:4})[t]||2;
+R.chains=()=>{
+ const sy=A.systems||[];if(!state.sys||!I.sys[state.sys])state.sys=sy[0]&&sy[0].id;if(!state.sys)return;
+ $('#sysTabs').innerHTML=sy.map(s=>`<button class="chip" type="button" aria-pressed="${s.id===state.sys}" data-s="${esc(s.id)}">${esc(s.short||s.name)}</button>`).join('');
+ $$('#sysTabs [data-s]').forEach(b=>b.addEventListener('click',()=>{state.sys=b.dataset.s;state.sel=null;R.chains()}));
+ const S=I.sys[state.sys],set=sysSet(S.id),ns=[...set].map(id=>I.node[id]);
+ const cnt=r=>ns.filter(n=>n.regime===r).length;const longest=ns.filter(n=>num(n.wait_weeks)).sort((a,b)=>b.wait_weeks-a.wait_weeks)[0];
+ $('#sysHead').innerHTML=`<div class="grid2b" style="gap:18px"><div><h3>${esc(S.name)}</h3><p class="kid" style="margin-top:6px">${esc(S.plain)}</p><p class="small">${esc(S.expert_summary)}</p></div><div>${facts([['cost each',num(S.unit_cost_usd_m)?fmtM(S.unit_cost_usd_m):null],['months to deliver',num(S.lead_time_months)?S.lead_time_months+' mo':null],['parts mapped',ns.length],['longest wait',longest?longest.wait_weeks+' wk':null]])}<p class="small">In this machine ${cnt('LOCKED')} parts are locked, ${cnt('ATTACKABLE_US')} are open to US shops and ${cnt('ATTACKABLE_ALLIED')} are open to allies.${longest?` Longest line: ${lk(longest.id)}.`:''}</p></div></div>`;
+ $('#regFilter').innerHTML=`<button class="chip" type="button" aria-pressed="${!state.reg}" data-r="">All parts</button>`+Object.keys(REG).map(r=>`<button class="chip" type="button" aria-pressed="${state.reg===r}" data-r="${r}">${REG[r][0]}</button>`).join('');
+ $$('#regFilter [data-r]').forEach(b=>b.addEventListener('click',()=>{state.reg=b.dataset.r||null;R.chains()}));
+ // order columns by barycentre of consumers
+ const pos={[S.id]:0};const cols=[[S],[],[],[],[]];for(const n of ns)cols[tcol(n.tier)].push(n);
+ const cons=id=>(A.flows||[]).filter(f=>f.flow_type==='PHYSICAL_BOM'&&f.from_id===id&&(set.has(f.to_id)||f.to_id===S.id)).map(f=>f.to_id);
+ for(let k=1;k<5;k++){cols[k].forEach(n=>{const p=cons(n.id).map(x=>pos[x]).filter(num);n._b=p.length?p.reduce((a,b)=>a+b,0)/p.length:99});cols[k].sort((a,b)=>a._b-b._b||(b.wait_weeks||0)-(a.wait_weeks||0));cols[k].forEach((n,i)=>pos[n.id]=i)}
+ $('#cols').innerHTML=cols.map((c,k)=>`<div><div class="colh">${COLN[k]}<small>${COLS[k]}</small></div>${c.map(n=>k===0?`<button class="node sys" type="button" data-n="${esc(n.id)}"><b>${esc(n.short||n.name)}</b><small>${esc((n.end_buyers||[]).slice(0,2).join(', '))}</small></button>`:`<button class="node ${esc(n.regime)}" type="button" data-n="${esc(n.id)}"><b>${esc(n.name)}</b><small>${num(n.wait_weeks)?n.wait_weeks+' wk wait':''}${list(n.sole_source_owners).length?`, ${list(n.sole_source_owners).length} maker${list(n.sole_source_owners).length===1?'':'s'}`:''}</small><small>${esc(REG[n.regime]?REG[n.regime][0]:'')}</small><small class="goes">Goes into: ${esc(cons(n.id).map(x=>(I.node[x]||I.sys[x]||{name:x}).short||(I.node[x]||I.sys[x]||{name:x}).name).join(', '))}</small></button>`).join('')}</div>`).join('');
+ $$('#cols [data-n]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.n;state.sel=state.sel===id?null:id;paint();if(I.node[id])openD('node',id);else openD('sys',id)}));
+ requestAnimationFrame(()=>{drawLinks();paint()});
+};
+RE.chains=()=>drawLinks();
+function chainEdges(){const set=sysSet(state.sys);return (A.flows||[]).filter(f=>f.flow_type==='PHYSICAL_BOM'&&set.has(f.from_id)&&(set.has(f.to_id)||f.to_id===state.sys))}
+function drawLinks(){const svg=$('#chainSvg'),box=$('#chain').getBoundingClientRect();if(!box.width||getComputedStyle(svg).display==='none'){svg.innerHTML='';return}
+ const el=id=>$(`#cols [data-n="${CSS.escape(id)}"]`);
+ svg.innerHTML=`<defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="currentColor"/></marker></defs>`+chainEdges().map(f=>{const a=el(f.from_id),b=el(f.to_id);if(!a||!b)return '';const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();const x1=ra.left-box.left,y1=ra.top+ra.height/2-box.top,x2=rb.right-box.left,y2=rb.top+rb.height/2-box.top,dx=Math.max(20,(x1-x2)/2);
+  return `<path class="edge" data-f="${esc(f.from_id)}" data-t="${esc(f.to_id)}" d="M${x1},${y1} C${x1-dx},${y1} ${x2+dx},${y2} ${x2+2},${y2}"><title>${esc(f.terms_summary||'')}</title></path>`}).join('')}
+function paint(){const E=chainEdges();const on=new Set();const lit=new Set();
+ if(state.sel){const up=[state.sel],dn=[state.sel];lit.add(state.sel);
+  while(up.length){const x=up.pop();for(const f of E)if(f.to_id===x&&!lit.has(f.from_id)){lit.add(f.from_id);up.push(f.from_id)}}
+  while(dn.length){const x=dn.pop();for(const f of E)if(f.from_id===x&&!lit.has(f.to_id)){lit.add(f.to_id);dn.push(f.to_id)}}
+  for(const f of E)if(lit.has(f.from_id)&&lit.has(f.to_id))on.add(f.from_id+'>'+f.to_id)}
+ $$('#cols [data-n]').forEach(b=>{const id=b.dataset.n,n=I.node[id];const dimR=state.reg&&n&&n.regime!==state.reg;b.classList.toggle('dim',!!(dimR||(state.sel&&!lit.has(id))));b.classList.toggle('sel',id===state.sel)});
+ $$('#chainSvg .edge').forEach(p=>{const k=p.dataset.f+'>'+p.dataset.t;p.classList.toggle('on',on.has(k));p.classList.toggle('dim',!!(state.sel&&!on.has(k)))})}
+const chRO=new ResizeObserver(()=>{if(done.chains&&!$('#v-chains').hidden){drawLinks();paint()}});chRO.observe($('#chain'));
+
+/* ---------- 4 companies ---------- */
+const COLS4=[['name','Company'],['hq_country','HQ'],['tier','Tier'],['market_cap_usd_b','Value',1],['revenue_usd_b','Sales',1],['backlog_usd_b','Backlog',1],['backlog_years','Backlog yrs',1],['growth_cagr_pct','Growth',1],['ebitda_margin_pct','EBITDA',1],['security_regime','Rules']];
+R.companies=()=>{
+ const C=A.companies||[];
+ $('#marginRows').innerHTML=TORDER.map(t=>{const m=median(C.filter(c=>c.tier===t).map(c=>c.ebitda_margin_pct));return m===null?'':[t,m]}).filter(Boolean).map(([t,m])=>`<div class="row" style="cursor:default"><span class="nm">${esc(TIER[t][0])}<small>${esc(TIER[t][1])}</small></span><span class="track"><span class="bar" style="width:${Math.min(100,m/60*100).toFixed(1)}%;background:${t==='Tier3_Chokepoint'?'var(--hot)':'var(--band)'}"></span></span><span class="val">${Math.round(m)}%</span></div>`).join('');
+ const tit=C.filter(c=>c.size_class==='Titan').length,gk=C.filter(c=>c.size_class==='Gatekeeper').length;
+ $('#coFigs').innerHTML=[[C.length,'companies mapped'],[tit,'titans worth $30B or more'],[gk,'gatekeepers worth $1B to $30B'],[fmtB(C.reduce((a,c)=>a+(c.backlog_usd_b||0),0)),'of orders waiting across them']].map(([n,c])=>`<div class="fig1" style="cursor:default"><div class="n">${esc(n)}</div><div class="c">${esc(c)}</div></div>`).join('');
+ const uniq=k=>[...new Set(C.map(c=>c[k]).filter(Boolean))].sort();
+ const sel=(id,l,opts)=>`<label>${l}<select id="${id}"><option value="">All</option>${opts.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>`;
+ $('#coFilters').innerHTML=`<label>Search<input id="fq" type="search" placeholder="Name or ticker"></label>`+sel('fp','Pillar',PORDER.map(p=>[p,PILLAR[p][0]]))+sel('ft','Tier',TORDER.map(t=>[t,TIER[t][0]+': '+TIER[t][1]]))+sel('fc','Country',uniq('hq_country').map(c=>[c,(I.cty[c]&&I.cty[c].name)||c]))+sel('fs','Size',[['Titan','Titans ($30B+)'],['Gatekeeper','Gatekeepers ($1B to $30B)'],['Specialist','Specialists (under $1B)']])+sel('fr','Rules',Object.entries(SEC));
+ $$('#coFilters select,#coFilters input').forEach(x=>x.addEventListener('input',coTable));coTable()};
+function coTable(){const q=($('#fq').value||'').toLowerCase(),f={pillar:$('#fp').value,tier:$('#ft').value,hq_country:$('#fc').value,size_class:$('#fs').value,security_regime:$('#fr').value};
+ let rows=(A.companies||[]).filter(c=>(!q||(c.name+' '+(c.ticker||'')).toLowerCase().includes(q))&&Object.entries(f).every(([k,v])=>!v||c[k]===v));
+ const [sk,sd]=state.sort;rows.sort((a,b)=>{const x=a[sk],y=b[sk];if(num(x)||num(y))return((num(x)?x:-1e9)-(num(y)?y:-1e9))*sd;return String(x||'').localeCompare(String(y||''))*sd});
+ $('#coCount').textContent=`${rows.length} of ${(A.companies||[]).length} companies. Click a column to sort, a row to open the company.`;
+ $('#coTable').innerHTML=`<thead><tr>${COLS4.map(([k,l,n])=>`<th class="${n?'n':''} ${k==='security_regime'||k==='tier'?'hide-s':''}" data-s="${k}" aria-sort="${sk===k?(sd>0?'ascending':'descending'):'none'}">${l}${sk===k?(sd>0?' ↑':' ↓'):''}</th>`).join('')}</tr></thead><tbody>${rows.map(c=>`<tr data-k="co" data-id="${esc(c.id)}"><td>${pdot(c.pillar)}<b>${esc(c.name)}</b>${c.ticker?` <span class="mute small">${esc(c.ticker)}</span>`:''}</td><td>${esc(c.hq_country)}</td><td class="hide-s">${esc((TIER[c.tier]||[''])[0])}</td><td class="n">${fmtB(c.market_cap_usd_b)}</td><td class="n">${fmtB(c.revenue_usd_b)}</td><td class="n">${fmtB(c.backlog_usd_b)}</td><td class="n">${num(c.backlog_years)?c.backlog_years.toFixed(1):'n/a'}</td><td class="n">${pct(c.growth_cagr_pct)}</td><td class="n">${pct(c.ebitda_margin_pct)}</td><td class="hide-s small">${esc(SEC[c.security_regime]||'')}</td></tr>`).join('')}</tbody>`;
+ $$('#coTable th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.s;state.sort=[k,state.sort[0]===k?-state.sort[1]:(COLS4.find(c=>c[0]===k)[2]?-1:1)];coTable()}))}
+
+/* ---------- 5 plumbing ---------- */
+R.plumbing=()=>{const P=A.plumbing||{};
+ const G=list(P.cash_gap_examples);const mx=Math.max(240,...G.map(g=>g.get_paid_day||0));const mn=Math.min(0,...G.map(g=>g.pay_supplier_day||0));const sp=mx-mn;const X=d=>((d-mn)/sp*100).toFixed(1);
+ $('#gapRows').innerHTML=G.map(g=>`<div style="display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin-bottom:10px"><div class="small"><b>${esc(g.part)}</b><div class="mute">${num(g.cash_tied_pct)?g.cash_tied_pct+'% of the price paid up front':''}</div></div><div class="gap" title="${esc(g.plain)}"><i style="left:${X(g.pay_supplier_day)}%;width:${(X(g.get_paid_day)-X(g.pay_supplier_day)).toFixed(1)}%"></i><em style="left:${X(0)}%"></em></div><div class="val">${num(g.get_paid_day)&&num(g.pay_supplier_day)?g.get_paid_day-g.pay_supplier_day+' days':''}</div></div>`).join('')+`<div style="display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.5em;gap:10px"><span></span><div class="axis">${[mn,0,60,120,180,240,300,360].filter((d,i,a)=>d>=mn&&d<=mx&&a.indexOf(d)===i).map(d=>`<span style="left:${X(d)}%">${d===0?'order':'day '+d}</span>`).join('')}</div><span></span></div>`+(G[0]?`<p class="small">${esc(G[0].plain)}</p>`:'');
+ $('#plumbKey').innerHTML=[['Who pays','The buyer, often a government, signs a contract. Some contracts pay as you go, others only when the thing is finished.'],['Who banks','Lenders cover the gap. Government lenders like the Office of Strategic Capital lend cheaper when the part matters for defense.'],['Who insures','Insurers promise to pay if a machine breaks or arrives late. That promise lets a small company sell like a big one.'],['Our trick','Prove every part is good with test data, keep spare units ready to swap, and wrap the deal in insurance. That replaces a giant balance sheet.']].map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('');
+ const card=(o,f)=>`<div class="card"><h3>${esc(o.name)}</h3><div class="k" style="font-size:16px">${esc(o.plain)}</div>${dlist(f)}</div>`;
+ $('#vehicles').innerHTML=list(P.contract_vehicles).map(o=>card(o,[['Who pays',o.who_pays],['Who gets it',o.who_gets],['When cash arrives',o.cash_timing],['Margin or fee',o.margin_or_fee],['Where suppliers choke',o.where_suppliers_suffocate]])).join('');
+ $('#rails').innerHTML=list(P.credit_rails).map(o=>card(o,[['Provider',o.provider],['Size',num(o.size_usd_b)?fmtB(o.size_usd_b):o.size_usd_b],['Who qualifies',o.who_qualifies],['Terms',o.terms],['How we would use it',o.use_for_us]])).join('');
+ $('#wraps').innerHTML=list(P.insurance_wraps).map(o=>card(o,[['Carriers',o.carriers],['Covers',o.covers],['Premium',num(o.premium_rate_pct)?o.premium_rate_pct+'% of insured value':o.premium_rate_pct],['What it replaces',o.what_replaces_balance_sheet]])).join('');
+ flowTable()};
+function flowTable(){const T=['PREPAYMENT_OR_CONTRACT','BANK_SPV_OR_OSC_CREDIT','INSURANCE_OR_WARRANTY'];
+ $('#flowTabs').innerHTML=T.map(t=>`<button class="chip" type="button" aria-pressed="${state.flowT===t}" data-ft="${t}">${FLOW[t]} (${(A.flows||[]).filter(f=>f.flow_type===t).length})</button>`).join('');
+ $$('#flowTabs [data-ft]').forEach(b=>b.addEventListener('click',()=>{state.flowT=b.dataset.ft;flowTable()}));
+ const rows=(A.flows||[]).filter(f=>f.flow_type===state.flowT).sort((a,b)=>(b.bottleneck_severity_1_10||0)-(a.bottleneck_severity_1_10||0));
+ const h=state.flowT==='PREPAYMENT_OR_CONTRACT'?['Payer','Paid']:state.flowT==='BANK_SPV_OR_OSC_CREDIT'?['Lender','Borrower']:['Insurer','Insured'];
+ $('#flowTable').innerHTML=`<thead><tr><th>${h[0]}</th><th>${h[1]}</th><th>Terms</th><th class="n">Pressure</th></tr></thead><tbody>${rows.map(f=>`<tr style="cursor:default"><td>${lk(f.from_id)}</td><td>${lk(f.to_id)}</td><td class="small">${esc(f.terms_summary)}</td><td class="n">${num(f.bottleneck_severity_1_10)?f.bottleneck_severity_1_10+'/10':''}</td></tr>`).join('')}</tbody>`}
+
+/* ---------- 6 countries ---------- */
+R.countries=()=>{const C=A.countries||[];const mnx=Math.min(...C.map(c=>c.tile?c.tile.x:1)),mny=Math.min(...C.map(c=>c.tile?c.tile.y:1));const ox=mnx<1?1-mnx:0,oy=mny<1?1-mny:0;
+ $('#tiles').innerHTML=C.map(c=>`<button class="tile" type="button" data-k="cty" data-id="${esc(c.id)}" style="${c.tile?`grid-column:${c.tile.x+ox};grid-row:${c.tile.y+oy}`:''}"><b>${esc(c.id)}</b><span>${esc(c.name)}</span><small>${num(c.defense_spend_usd_b)?fmtB(c.defense_spend_usd_b)+' defense':''}</small></button>`).join('');
+ $('#ctyTable').innerHTML=`<thead><tr><th>Country</th><th>Bloc</th><th class="n">Defense</th><th>Best at</th><th>Verdict</th></tr></thead><tbody>${C.map(c=>`<tr data-k="cty" data-id="${esc(c.id)}"><td><b>${esc(c.name)}</b></td><td class="small">${esc(c.bloc)}</td><td class="n">${fmtB(c.defense_spend_usd_b)}</td><td class="small">${esc(list(c.tier2_strengths).slice(0,3).join('; '))}</td><td class="small">${esc(c.verdict)}</td></tr>`).join('')}</tbody>`};
+
+/* ---------- 7 wedges ---------- */
+const WK=[['speed','Fast to first $10M','months_to_10m',-1,1.5],['cert','Few certificates to win','cert_friction_months',-1,1],['queue','Saves buyers the most waiting','buyer_queue_saved_months',1,1],['margin','High gross margin','gross_margin_pct',1,1],['repeat','Customers buy again','consumable_repeatability_1_10',0,1],['insure','Easy to insure, spares fit','insurability_1_10',0,.75],['spv','Lender SPV fits','spv_synergy_1_10',0,1],['rollup','Roll-up of 50%-margin parts','rollup_potential_1_10',0,1.25],['fit','Fits a build-for-decades founder','thesis_fit_1_10',0,1]];
+const wts={};const resetW=()=>WK.forEach(k=>wts[k[0]]=k[4]);resetW();
+function score(){const W=A.wedges||[];const rng={};for(const [k,,f,d] of WK)if(d){const v=W.map(w=>w[f]).filter(num);rng[k]=[Math.min(...v),Math.max(...v)]}
+ for(const w of W){let s=0,t=0;for(const [k,,f,d] of WK){const v=w[f];if(!num(v))continue;const sub=d===0?v:d>0?10*(v-rng[k][0])/((rng[k][1]-rng[k][0])||1):10*(rng[k][1]-v)/((rng[k][1]-rng[k][0])||1);s+=sub*wts[k];t+=wts[k]}w._score=t?s/t*10:0}}
+R.wedges=()=>{
+ $('#weights').innerHTML=WK.map(([k,l])=>`<label class="sl"><span>${l}<output id="o-${k}">${wts[k]}</output></span><input type="range" id="w-${k}" min="0" max="3" step="0.25" value="${wts[k]}"></label>`).join('');
+ WK.forEach(([k])=>$('#w-'+k).addEventListener('input',e=>{wts[k]=+e.target.value;$('#o-'+k).textContent=wts[k];wRows()}));
+ $('#wReset').addEventListener('click',()=>{resetW();WK.forEach(([k])=>{$('#w-'+k).value=wts[k];$('#o-'+k).textContent=wts[k]});wRows()});
+ wRows();
+ $('#simWedge').innerHTML=(A.wedges||[]).map(w=>`<option value="${esc(w.id)}">${esc(w.name)}</option>`).join('');
+ if(state.sim)$('#simWedge').value=state.sim;$('#simWedge').addEventListener('change',simPreset);simPreset();playbook()};
+function wRows(){score();const W=(A.wedges||[]).slice().sort((a,b)=>b._score-a._score);
+ $('#wedgeRows').innerHTML=W.map((w,i)=>`<button class="row" type="button" data-k="w" data-id="${esc(w.id)}" style="grid-template-columns:2.2em minmax(0,18em) minmax(0,1fr) 3.4em"><span class="val" style="text-align:left">${i+1}</span><span class="nm">${esc(w.name)}<small>${w.division==='Cleared_Defense_Space'?'Division B, cleared defense and space':'Division A, commercial power, compute and chips'}, ${num(w.months_to_100m)?w.months_to_100m+' months to $100M':''}</small></span><span class="track"><span class="bar" style="width:${w._score.toFixed(1)}%;background:${w.division==='Cleared_Defense_Space'?'var(--c2)':'var(--c1)'}"></span></span><span class="val">${Math.round(w._score)}</span></button>`).join('')+`<div class="legend" style="margin-top:6px"><span><i class="dot" style="background:var(--c1)"></i>Division A: commercial</span><span><i class="dot" style="background:var(--c2)"></i>Division B: cleared defense and space</span><span>Score out of 100</span></div>`}
+const SI=[['deal','Average deal size','$M',.1,50,.1],['n1','Deals in year 1','',1,200,1],['g','Deals grow each year by','x',1,4,.05],['gm','Gross margin','%',10,80,1],['up','Cash paid up front for materials','% of deal',0,80,1],['cyc','Months until the customer pays','mo',1,18,1],['adv','Lender SPV covers','% of that cash',0,95,1],['acq','EBITDA bought each year (from year 2)','$M',0,60,1],['mult','Price paid per $1 of EBITDA','x',4,20,.5],['opex','Fixed team and overhead, year 1','$M',1,40,1]];
+const sim={};
+function simPreset(){const w=I.w[$('#simWedge').value];if(!w)return;state.sim=w.id;const D=w.avg_deal_usd_m||5,T=w.months_to_100m||48,m0=w.months_to_first_rev||9;const n1=Math.max(1,Math.ceil((w.deals_to_100m||20)/6));
+ const yrs=Math.max(1,(T-m0)/12-.5);let g=Math.pow(100/(n1*D),1/yrs);g=Math.min(4,Math.max(1.1,g));const lev=w.spv_leverage_x||3;
+ Object.assign(sim,{deal:+D.toFixed(1),n1,g:+g.toFixed(2),gm:w.gross_margin_pct||35,up:45,cyc:6,adv:Math.round(lev/(1+lev)*100),acq:Math.round((w.rollup_potential_1_10||5)*1.5),mult:12,opex:Math.max(3,Math.round((w.equity_required_usd_m||20)/4)),m0});
+ $('#simInputs').innerHTML=SI.map(([k,l,u,mn,mx,st])=>`<label class="sl"><span>${l}<output id="so-${k}"></output></span><input type="range" id="s-${k}" min="${mn}" max="${mx}" step="${st}" value="${sim[k]}"></label>`).join('');
+ SI.forEach(([k,,u])=>{const i=$('#s-'+k);const o=$('#so-'+k);const put=()=>{sim[k]=+i.value;o.textContent=(u==='$M'?'$'+sim[k]+'M':sim[k]+(u?' '+u:''));runSim()};i.addEventListener('input',put);o.textContent=(u==='$M'?'$'+sim[k]+'M':sim[k]+(u?' '+u:''))});runSim()}
+function runSim(){const s=sim;const Y=[],Aq=[];let hit=null;
+ for(let y=1;y<=5;y++){Y.push(s.n1*s.deal*Math.pow(s.g,y-1));Aq.push(y>=2?(s.acq*(y-1))/0.45:0)}
+ for(let t=0;t<=120;t++){const org=s.n1*s.deal*Math.pow(s.g,t/12-.5),acq=t>=12?s.acq*Math.floor(t/12)/0.45:0;if(org+acq>=100){hit=s.m0+t;break}}
+ const wc=y=>(Y[y]+Aq[y])*s.up/100*s.cyc/12;let eq=0,peak=0,cum=0;
+ for(let y=0;y<5;y++){const rev=Y[y],e=rev*s.gm/100-(s.opex*Math.pow(1.3,y)+rev*.08);cum+=e;peak=Math.max(peak,wc(y)*s.adv/100)}
+ const minCum=(()=>{let c=0,m=0;for(let y=0;y<5;y++){c+=Y[y]*s.gm/100-(s.opex*Math.pow(1.3,y)+Y[y]*.08);m=Math.min(m,c)}return -m})();
+ const wcEq=Math.max(...[0,1,2,3,4].map(y=>wc(y)*(1-s.adv/100)));const maEq=s.acq*s.mult*0.4*2;eq=minCum+wcEq+maEq;
+ const y3=Y[2]*s.gm/100-(s.opex*Math.pow(1.3,2)+Y[2]*.08),a3=s.acq*2;const m3=(y3+a3)/((Y[2]+Aq[2])||1)*100;
+ $('#simBig').textContent=hit?`${hit} months`:'over 10 years';
+ $('#simSub').textContent=hit?`About ${(hit/12).toFixed(1)} years from day one, counting ${s.m0} months to the first sale.`:'Raise deal size, deal growth or the roll-up to get there.';
+ const mx=Math.max(...Y.map((v,i)=>v+Aq[i]),100);
+ $('#simBars').innerHTML=Y.map((v,i)=>`<div><span class="val" style="text-align:center">${fmtM(v+Aq[i])}</span><i style="height:${(Aq[i]/mx*170).toFixed(1)}px;background:var(--c2)"></i><i style="height:${(v/mx*170).toFixed(1)}px;background:var(--c1)"></i></div>`).join('');
+ $('#simFacts').innerHTML=[['own cash needed',fmtM(eq)],['peak lender SPV debt',fmtM(peak)],['year-3 EBITDA margin',Math.round(m3)+'%'],['year-5 sales',fmtM(Y[4]+Aq[4])]].map(([l,v])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+ $('#simMath').textContent=`How it is worked out: sales = deals × deal size, growing ${s.g}x a year. Materials cash = sales × ${s.up}% × ${s.cyc}/12; the lender funds ${s.adv}% of it. Own cash = worst running loss (${fmtM(minCum)}) + uncovered materials (${fmtM(wcEq)}) + 40% equity on roll-ups bought in years 2 and 3 (${fmtM(maEq)}). Bought companies run at 45% EBITDA margin.`}
+function playbook(){const P=A.playbook||{};
+ $('#playbook').innerHTML=`<div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">${list(P.divisions).map(d=>`<div class="panel"><h3>${esc(d.name)}</h3><p>${esc(d.what)}</p>${dlist([['Customers',list(d.customers)],['First wedges',list(d.first_wedges).map(x=>lk(x)).join('<br>'),1]])}</div>`).join('')}</div>
+ <h3 style="margin-top:24px">The shared engine both divisions use</h3><div class="cards" style="margin-top:10px">${list(P.shared_engine).map(e=>`<div class="card"><b>${esc(e.name)}</b><div class="k" style="font-size:16px">${esc(e.plain)}</div><div class="x">${esc(e.what)}</div></div>`).join('')}</div>
+ <h3 style="margin-top:24px">From zero to a billion</h3><div class="steps" style="margin-top:12px">${list(P.phases).map(p=>`<div class="step"><div class="big">${esc(p.revenue_target)}</div><b>${esc(p.name)}</b> <span class="mute small">${esc(p.months)}</span><p class="small">${esc(p.plain)}</p><ul class="tight small">${list(p.moves).map(m=>`<li>${esc(m)}</li>`).join('')}</ul></div>`).join('')}</div>`}
+
+/* ---------- 8 data ---------- */
+const SCHEMA=`sectors[]: { id, name, pillar, global_annual_spend_usd_b, total_backlog_usd_b, avg_wait_months, budget_breakdown_json, plain }
+companies[]: { id, name, ticker, status, hq_country, mfg_countries[], market_cap_usd_b, revenue_usd_b, backlog_usd_b, backlog_years,
+  growth_cagr_pct, gross_margin_pct, ebitda_margin_pct, pillar, tier, security_regime, size_class,
+  financiers[], key_programs[], upstream_bottlenecks[], downstream_buyers[], plain, as_of, confidence }
+systems[]: { id, name, short, pillar, unit_cost_usd_m, lead_time_months, end_buyers[], tier1_owners[], headline_chokepoint, plain, expert_summary }
+bottleneck_nodes[]: { id, name, system_ids[], pillar, tier, annual_market_usd_b, capacity_deficit_pct, wait_weeks, cert_required,
+  sole_source_owners[], domestic_melt_or_itar_locked, synthetic_tier1_attackable, regime, regime_reason,
+  kla_verification_method, hot_swap_or_insurance_mechanism, acquisition_multiple_ev_ebitda, why_choked, plain }
+flows[]: { from_id, to_id, flow_type: PHYSICAL_BOM | PREPAYMENT_OR_CONTRACT | BANK_SPV_OR_OSC_CREDIT | INSURANCE_OR_WARRANTY,
+  terms_summary, bottleneck_severity_1_10 }
+wedges[]: { id, name, division, allowed_geographies[], target_customers[], avg_deal_usd_m, deals_to_100m, months_to_first_rev,
+  gross_margin_pct, recurring, credit_spv_structure, future_mna_chokepoints[], total_score, ... }
+also: entities[], countries[], budget_waterfall{}, plumbing{}, playbook{}, takeaways[], meta{}`;
+R.data=()=>{const m=A.meta||{};
+ $('#dataFigs').innerHTML=[['companies',(A.companies||[]).length],['parts and chokepoints',(A.bottleneck_nodes||[]).length],['flagship machines',(A.systems||[]).length],['links between them',(A.flows||[]).length],['countries',(A.countries||[]).length],['entry wedges',(A.wedges||[]).length]].map(([l,n])=>`<div class="fig1" style="cursor:default"><div class="n">${n}</div><div class="c">${l}</div></div>`).join('');
+ $('#sources').innerHTML=`<p>${esc(m.sources_note)}</p><p class="mute">${esc(m.caveat||'')}</p><p class="mute">Data as of ${esc(m.as_of||'')}.</p>`;
+ const sb=A.subsurface_reference||{};$('#subsurface').innerHTML=`<p>${esc(sb.plain||'')}</p>${dlist(Object.entries(sb).filter(([k,v])=>k!=='plain'&&(typeof v==='string'||Array.isArray(v))).map(([k,v])=>[k.replace(/_/g,' '),Array.isArray(v)?v.map(x=>typeof x==='string'?x:Object.values(x).join(': ')):v]))}`;
+ $('#schema').textContent=SCHEMA;
+ const cp=(t,msg)=>navigator.clipboard.writeText(t).then(()=>$('#copyMsg').textContent=msg,()=>$('#copyMsg').textContent='Copy was blocked by the browser.');
+ $('#copyJson').addEventListener('click',()=>cp(JSON.stringify(A,null,1),'Copied the full atlas JSON.'));
+ $('#copySchema').addEventListener('click',()=>cp(SCHEMA,'Copied the schema.'))};
+
+load().catch(e=>{$('#loadmsg').textContent='The data file did not load ('+e.message+'). If you opened this file from disk, serve the folder instead, for example with python3 -m http.server.'});
+}
+</script>
+</body>
+</html>
