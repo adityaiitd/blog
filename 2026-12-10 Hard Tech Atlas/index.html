@@ -121,7 +121,7 @@ tbody tr:hover{background:var(--panel)}
 .node.sel{box-shadow:0 0 0 3px var(--hot)}
 .edge{fill:none;stroke:var(--mute);stroke-width:1.5;opacity:.55}
 .edge.on{stroke:var(--hot);stroke-width:2.5;opacity:1}
-.goes{display:none}
+.node .goes{display:none}
 .drawer{position:fixed;z-index:40;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--bg);border-left:1px solid var(--rule);box-shadow:-12px 0 32px rgba(0,0,0,.18);overflow-y:auto;padding:0 22px 40px}
 .dtop{position:sticky;top:0;background:var(--bg);display:flex;gap:8px;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--rule);margin-bottom:14px;z-index:2}
 .dtop button{border:1px solid var(--rule);background:var(--bg);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;font-weight:600}
@@ -157,7 +157,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--band);margin:0}
 .yrl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;text-align:center;font-size:13px;color:var(--mute)}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .step{border-top:4px solid var(--band);padding-top:10px}
-.step .big{font-size:36px}
+.step .big{font-size:clamp(24px,3vw,32px);white-space:normal;text-wrap:balance;margin-bottom:6px}
 pre{background:var(--panel);padding:14px;border-radius:8px;font-size:13px;overflow-x:auto;line-height:1.45}
 code{overflow-wrap:anywhere}
 .btn{border:0;background:var(--band);color:#fff;border-radius:8px;min-height:44px;padding:0 16px;font-weight:600;cursor:pointer}
@@ -172,7 +172,7 @@ code{overflow-wrap:anywhere}
 .view[hidden]{display:none}
 footer{border-top:1px solid var(--rule);margin-top:40px;padding-top:16px;font-size:14px;color:var(--mute)}
 @media(max-width:900px){.grid2,.grid2b{grid-template-columns:minmax(0,1fr)}.lede{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr);gap:4px}.chain>svg{display:none}.goes{display:block}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{grid-column:auto!important;grid-row:auto!important}}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr);gap:4px}.chain>svg{display:none}.node .goes{display:block}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{grid-column:auto!important;grid-row:auto!important}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.row{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.6em}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.compass{grid-template-columns:minmax(0,1fr);grid-template-areas:"c" "n" "w" "e" "s"}.hide-s{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -446,7 +446,7 @@ R.chains=()=>{
  const pos={[S.id]:0};const cols=[[S],[],[],[],[]];for(const n of ns)cols[tcol(n.tier)].push(n);
  const cons=id=>(A.flows||[]).filter(f=>f.flow_type==='PHYSICAL_BOM'&&f.from_id===id&&(set.has(f.to_id)||f.to_id===S.id)).map(f=>f.to_id);
  for(let k=1;k<5;k++){cols[k].forEach(n=>{const p=cons(n.id).map(x=>pos[x]).filter(num);n._b=p.length?p.reduce((a,b)=>a+b,0)/p.length:99});cols[k].sort((a,b)=>a._b-b._b||(b.wait_weeks||0)-(a.wait_weeks||0));cols[k].forEach((n,i)=>pos[n.id]=i)}
- $('#cols').innerHTML=cols.map((c,k)=>`<div><div class="colh">${COLN[k]}<small>${COLS[k]}</small></div>${c.map(n=>k===0?`<button class="node sys" type="button" data-n="${esc(n.id)}"><b>${esc(n.short||n.name)}</b><small>${esc((n.end_buyers||[]).slice(0,2).join(', '))}</small></button>`:`<button class="node ${esc(n.regime)}" type="button" data-n="${esc(n.id)}"><b>${esc(n.name)}</b><small>${num(n.wait_weeks)?n.wait_weeks+' wk wait':''}${list(n.sole_source_owners).length?`, ${list(n.sole_source_owners).length} maker${list(n.sole_source_owners).length===1?'':'s'}`:''}</small><small>${esc(REG[n.regime]?REG[n.regime][0]:'')}</small><small class="goes">Goes into: ${esc(cons(n.id).map(x=>(I.node[x]||I.sys[x]||{name:x}).short||(I.node[x]||I.sys[x]||{name:x}).name).join(', '))}</small></button>`).join('')}</div>`).join('');
+ $('#cols').innerHTML=cols.map((c,k)=>`<div><div class="colh">${COLN[k]}<small>${COLS[k]}</small></div>${c.map(n=>k===0?`<button class="node sys" type="button" data-n="${esc(n.id)}"><b>${esc(n.short||n.name)}</b><small>${esc((n.end_buyers||[]).slice(0,2).join(', '))}</small></button>`:`<button class="node ${esc(n.regime)}" type="button" data-n="${esc(n.id)}"><b>${esc(n.name)}</b><small>${[num(n.wait_weeks)?n.wait_weeks+' wk wait':'',list(n.sole_source_owners).length?`${list(n.sole_source_owners).length} maker${list(n.sole_source_owners).length===1?'':'s'}`:'',REG[n.regime]?REG[n.regime][0]:''].filter(Boolean).map(esc).join(', ')}</small><small class="goes">Goes into: ${esc(cons(n.id).map(x=>(I.node[x]||I.sys[x]||{name:x}).short||(I.node[x]||I.sys[x]||{name:x}).name).join(', '))}</small></button>`).join('')}</div>`).join('');
  $$('#cols [data-n]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.n;state.sel=state.sel===id?null:id;paint();if(I.node[id])openD('node',id);else openD('sys',id)}));
  requestAnimationFrame(()=>{drawLinks();paint()});
 };
